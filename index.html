@@ -1,0 +1,2801 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PRISM-ACCESS">
+<meta name="theme-color" content="#0f294a">
+<title>PRISM-ACCESS — Clinical Research Companion (Offline AAC &amp; Accessible Consent)</title>
+<style>
+  :root {
+    --navy: #0f294a;
+    --navy-light: #1e3a8a;
+    --teal: #0b5e56;
+    --amber: #8a3b00;
+    --crimson: #991b1b;
+    --green: #15803d;
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #94a3b8;
+    --tint-blue: #eff6ff;
+    --tint-teal: #f0fdfa;
+    --tint-amber: #fffbeb;
+    --tint-red: #fef2f2;
+    --tint-green: #f0fdf4;
+    --radius: 12px;
+  }
+
+  body.high-contrast {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #000000;
+    --muted: #000000;
+    --border: #000000;
+  }
+
+  body.large-text {
+    font-size: 118%;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.4;
+    overflow-x: hidden;
+  }
+
+  /* Sticky Top App Header & Persistent Safety Bar */
+  .app-shell-top {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: var(--navy);
+    color: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 41, 74, 0.25);
+  }
+
+  .brand-bar {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .prism-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #38bdf8, #34d399, #fbbf24);
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    margin: 0;
+  }
+  .brand-sub {
+    font-size: 0.74rem;
+    opacity: 0.9;
+    display: block;
+  }
+
+  .utility-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .util-btn {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .util-btn:hover, .util-btn.active {
+    background: #ffffff;
+    color: var(--navy);
+  }
+  .util-btn.offline-highlight {
+    background: #10b981;
+    color: #052e16;
+    border-color: #6ee7b7;
+  }
+
+  /* Persistent 4-Button Procedural Autonomy Safety Bar */
+  .safety-bar-wrap {
+    background: #091a32;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 8px 12px;
+  }
+  .safety-bar {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 640px) {
+    .safety-bar {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+  }
+
+  .safety-btn {
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+    padding: 9px 8px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 46px;
+    text-align: center;
+    transition: transform 0.08s ease;
+  }
+  .safety-btn:active { transform: scale(0.97); }
+  .btn-stop { background: #dc2626; color: #ffffff; }
+  .btn-show { background: #1d4ed8; color: #ffffff; }
+  .btn-slow { background: #d97706; color: #ffffff; }
+  .btn-break { background: #0d9488; color: #ffffff; }
+
+  /* 10-Second Silent Wait Timer Strip */
+  .timer-strip {
+    display: none;
+    background: #fef3c7;
+    color: #78350f;
+    border-bottom: 2px solid #f59e0b;
+    padding: 8px 14px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .timer-strip.visible { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+  .timer-progress {
+    width: 160px;
+    height: 10px;
+    background: #fde68a;
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid #b45309;
+  }
+  .timer-fill {
+    height: 100%;
+    background: #b45309;
+    width: 100%;
+    transition: width 0.25s linear;
+  }
+
+  /* Navigation Tabs */
+  .nav-tabs-wrap {
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+  }
+  .nav-tabs {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 6px 10px;
+  }
+  @media (max-width: 640px) {
+    .nav-tabs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .tab-btn {
+    background: #f8fafc;
+    color: var(--text);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 10px 8px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: 46px;
+    text-align: center;
+  }
+  .tab-btn.active {
+    background: var(--tint-blue);
+    color: var(--navy);
+    border-color: var(--navy);
+  }
+
+  /* Main Container */
+  .main-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 12px 48px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Responsive Cards & Grids (Tablet Side-by-Side vs Phone Single-Column) */
+  .card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+  .card-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0;
+  }
+  .card-title.teal { color: var(--teal); }
+
+  .tablet-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 768px) {
+    .tablet-two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Procedure Setup & Explanation Grid */
+  .proc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 820px) {
+    .proc-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .proc-grid { grid-template-columns: 1fr; }
+  }
+
+  .proc-card {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .proc-card.included {
+    background: var(--tint-blue);
+    border-color: var(--navy);
+  }
+  .proc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 0.94rem;
+  }
+  .proc-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .pill-toggle {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    background: #ffffff;
+    color: var(--text);
+    min-height: 38px;
+  }
+  .pill-toggle.on {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+  .pill-learn {
+    flex: 1.2;
+    border: 1.5px solid var(--teal);
+    border-radius: 8px;
+    padding: 7px 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    background: var(--tint-teal);
+    color: var(--teal);
+    min-height: 38px;
+  }
+
+  /* Consent Teach-Back Choices */
+  .consent-body {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin: 0 0 10px;
+  }
+  .teach-q {
+    font-weight: 800;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    color: var(--navy);
+  }
+  .choice-stack {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .choice-btn {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--text);
+    padding: 11px 14px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .choice-btn.selected-good {
+    background: var(--tint-green);
+    border-color: var(--green);
+    color: #14532d;
+  }
+  .choice-btn.selected-retry {
+    background: var(--tint-amber);
+    border-color: var(--amber);
+    color: #7c2d12;
+  }
+  .choice-btn.selected-no {
+    background: var(--tint-red);
+    border-color: var(--crimson);
+    color: #7f1d1d;
+  }
+
+  .reteach-box {
+    display: none;
+    margin-top: 10px;
+    border: 2px dashed var(--amber);
+    background: var(--tint-amber);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.92rem;
+  }
+  .reteach-box.visible { display: block; }
+
+  /* Active Speech Banner */
+  .speech-banner {
+    background: var(--navy);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .speech-banner.teal { background: var(--teal); }
+  .speech-output {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  /* Sentences & Communication Tiles */
+  .sentence-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 680px) {
+    .sentence-list { grid-template-columns: 1fr; }
+  }
+  .sentence-btn {
+    border: 2px solid var(--navy);
+    background: var(--tint-blue);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sentence-btn.teal {
+    border-color: var(--teal);
+    background: var(--tint-teal);
+  }
+  .sentence-btn:active { transform: scale(0.98); }
+
+  .tile-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 768px) {
+    .tile-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 460px) {
+    .tile-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .comm-tile-btn {
+    border: 2.5px solid var(--text);
+    background: #ffffff;
+    color: var(--text);
+    border-radius: 12px;
+    padding: 14px 8px;
+    min-height: 92px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .comm-tile-btn:active { background: var(--tint-blue); transform: scale(0.97); }
+  .comm-tile-btn.active-tile { background: var(--tint-blue); border-color: var(--navy); }
+  .tile-emoji { font-size: 1.85rem; line-height: 1; }
+  .tile-label { font-size: 0.98rem; font-weight: 800; }
+
+  /* Somatic Mapper */
+  .somatic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+  .som-btn {
+    border: 2px solid var(--border);
+    background: #ffffff;
+    border-radius: 9px;
+    padding: 9px 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .som-btn.selected {
+    background: var(--tint-amber);
+    border-color: var(--amber);
+    color: #7c2d12;
+  }
+
+  /* Forms & Passport */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  .field-group label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+    color: var(--navy);
+  }
+  .field-group input, .field-group select, .field-group textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-family: inherit;
+    background: #ffffff;
+    color: var(--text);
+  }
+
+  .download-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .download-grid { grid-template-columns: 1fr; }
+  }
+  .dl-btn {
+    border: 2px solid var(--navy);
+    background: var(--tint-blue);
+    color: var(--navy);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dl-btn.primary {
+    background: var(--navy);
+    color: #ffffff;
+  }
+  .dl-btn.teal {
+    border-color: var(--teal);
+    background: var(--tint-teal);
+    color: var(--teal);
+  }
+
+  .audit-preview {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    white-space: pre-wrap;
+    max-height: 280px;
+    overflow-y: auto;
+    margin-top: 10px;
+  }
+
+  /* Modals & Full-Screen Autonomy Overlay */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.75);
+    z-index: 1000;
+    padding: 14px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    background: #ffffff;
+    color: var(--text);
+    border: 3px solid var(--navy);
+    border-radius: 14px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 18px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  .explain-block {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    background: #f8fafc;
+  }
+  .explain-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 5px;
+    font-size: 0.94rem;
+  }
+  .explain-body { font-size: 0.92rem; }
+  .mini-speak-btn {
+    border: 1.5px solid var(--navy);
+    background: #ffffff;
+    color: var(--navy);
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .explain-screen {
+    background: #fef2f2;
+    border-color: #b91c1c;
+  }
+  .explain-screen .explain-header { color: #991b1b; }
+  .screen-q-item {
+    background: #ffffff;
+    border: 1.5px solid #fecaca;
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-top: 7px;
+  }
+  .screen-q-text {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .screen-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .scr-pill {
+    border: 1.5px solid var(--border);
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .scr-pill.sel-yes { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+  .scr-pill.sel-no { background: #15803d; color: #fff; border-color: #15803d; }
+  .scr-pill.sel-unsure { background: #b45309; color: #fff; border-color: #b45309; }
+  .screen-alert-box {
+    display: none;
+    margin-top: 8px;
+    background: #fee2e2;
+    border: 1.5px solid #b91c1c;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #7f1d1d;
+  }
+  .screen-alert-box.visible { display: block; }
+
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1.5px solid #e2e8f0;
+  }
+</style>
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22PRISM-ACCESS%20Clinical%20Research%20Companion%22%2C%22short_name%22%3A%22PRISM-ACCESS%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f294a%22%2C%22theme_color%22%3A%22%230f294a%22%7D"><link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22PRISM-ACCESS%20Clinical%20Research%20Companion%22%2C%22short_name%22%3A%22PRISM-ACCESS%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f294a%22%2C%22theme_color%22%3A%22%230f294a%22%7D"></head>
+<body>
+
+<header class="app-shell-top">
+  <div class="brand-bar">
+    <div class="brand-title-wrap">
+      <div class="prism-badge" aria-hidden="true">P</div>
+      <div>
+        <h1 class="brand-name">PRISM-ACCESS</h1>
+        <span class="brand-sub">Clinical Research Companion • Offline AAC &amp; Accessible Consent</span>
+      </div>
+    </div>
+    <div class="utility-controls">
+      <button type="button" class="util-btn offline-highlight" onclick="switchTab('passport')">⬇️ Offline &amp; Print Kits</button>
+      <button type="button" class="util-btn" onclick="startWaitTimer(10)">⏱️ 10s Wait</button>
+      <button type="button" class="util-btn active" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice: ON</button>
+      <button type="button" class="util-btn" id="largeTextBtn" onclick="toggleLargeText()">A+ Large Text</button>
+      <button type="button" class="util-btn" id="contrastBtn" onclick="toggleContrast()">◐ High Contrast</button>
+    </div>
+  </div>
+
+  <div class="safety-bar-wrap" role="region" aria-label="Persistent Procedural Autonomy Controls">
+    <div class="safety-bar">
+      <button type="button" class="safety-btn btn-stop" onclick="triggerAutonomySignal('STOP / PAUSE', 'Stop right now. Everything pauses immediately.')">🛑 STOP / PAUSE</button>
+      <button type="button" class="safety-btn btn-show" onclick="triggerAutonomySignal('SHOW ME FIRST', 'Show me on a model or your hand first before touching me.')">👀 SHOW ME FIRST</button>
+      <button type="button" class="safety-btn btn-slow" onclick="triggerAutonomySignal('TOO FAST', 'Too fast. Please slow down and give me ten seconds.'); startWaitTimer(10);">🐢 TOO FAST</button>
+      <button type="button" class="safety-btn btn-break" onclick="triggerAutonomySignal('SENSORY BREAK', 'I need a sensory break. Lower lights or offer headphones.')">🎧 SENSORY BREAK</button>
+    </div>
+  </div>
+
+  <div class="timer-strip" id="waitTimerStrip" role="status" aria-live="polite">
+    <span id="waitTimerLabel">Silent Wait Rule Active: 10s remaining</span>
+    <div class="timer-progress"><div class="timer-fill" id="waitTimerFill"></div></div>
+    <button type="button" class="mini-speak-btn" onclick="stopWaitTimer()">Done</button>
+  </div>
+
+  <nav class="nav-tabs-wrap" aria-label="Main Application Sections">
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn" data-tab="consent" onclick="switchTab('consent')">1. Consent Check</button>
+      <button type="button" class="tab-btn" data-tab="participant" onclick="switchTab('participant')">2. Participant Board</button>
+      <button type="button" class="tab-btn" data-tab="staff" onclick="switchTab('staff')">3. Staff &amp; Parent Board</button>
+      <button type="button" class="tab-btn active" data-tab="passport" onclick="switchTab('passport')">4. Passport &amp; Offline Kit</button>
+    </div>
+  </nav>
+</header>
+
+<main class="main-wrap">
+
+  <!-- =======================================================================
+       TAB 1: CHUNK-AND-CHECK INFORMED CONSENT & TEST EXPLANATIONS
+       ======================================================================= -->
+  <section class="tab-panel" id="tab-consent">
+    <div class="card">
+      <div class="card-header-row">
+        <h2 class="card-title">Today's Visit Procedures (Tap "Learn &amp; Safety Screen" for Details)</h2>
+        <span style="font-size:0.82rem;font-weight:700;color:var(--muted);">Toggle on only today's steps</span>
+      </div>
+      <div class="proc-grid" id="procedureGrid"><div class="proc-card included">
+        <div class="proc-top">
+          <span>📱 Tablet Games</span>
+          <span style="font-size:0.74rem;color:var(--navy);">TODAY</span>
+        </div>
+        <div class="proc-actions">
+          <button type="button" class="pill-toggle on" onclick="toggleProcedure('tablet')">✓ Included</button>
+          <button type="button" class="pill-learn" onclick="openTestModal('tablet')">ℹ️ Learn &amp; Screen</button>
+        </div>
+      </div><div class="proc-card included">
+        <div class="proc-top">
+          <span>🩺 Vital Signs</span>
+          <span style="font-size:0.74rem;color:var(--navy);">TODAY</span>
+        </div>
+        <div class="proc-actions">
+          <button type="button" class="pill-toggle on" onclick="toggleProcedure('vitals')">✓ Included</button>
+          <button type="button" class="pill-learn" onclick="openTestModal('vitals')">ℹ️ Learn &amp; Screen</button>
+        </div>
+      </div><div class="proc-card">
+        <div class="proc-top">
+          <span>🩹 Blood Draw</span>
+          <span style="font-size:0.74rem;color:var(--muted);">Not Today</span>
+        </div>
+        <div class="proc-actions">
+          <button type="button" class="pill-toggle " onclick="toggleProcedure('blood')">+ Include</button>
+          <button type="button" class="pill-learn" onclick="openTestModal('blood')">ℹ️ Learn &amp; Screen</button>
+        </div>
+      </div><div class="proc-card">
+        <div class="proc-top">
+          <span>🧪 Saliva Swab</span>
+          <span style="font-size:0.74rem;color:var(--muted);">Not Today</span>
+        </div>
+        <div class="proc-actions">
+          <button type="button" class="pill-toggle " onclick="toggleProcedure('saliva')">+ Include</button>
+          <button type="button" class="pill-learn" onclick="openTestModal('saliva')">ℹ️ Learn &amp; Screen</button>
+        </div>
+      </div><div class="proc-card">
+        <div class="proc-top">
+          <span>🧲 MRI / Brain Scan</span>
+          <span style="font-size:0.74rem;color:var(--muted);">Not Today</span>
+        </div>
+        <div class="proc-actions">
+          <button type="button" class="pill-toggle " onclick="toggleProcedure('mri')">+ Include</button>
+          <button type="button" class="pill-learn" onclick="openTestModal('mri')">ℹ️ Learn &amp; Screen</button>
+        </div>
+      </div><div class="proc-card">
+        <div class="proc-top">
+          <span>🎧 EEG Sensor Cap</span>
+          <span style="font-size:0.74rem;color:var(--muted);">Not Today</span>
+        </div>
+        <div class="proc-actions">
+          <button type="button" class="pill-toggle " onclick="toggleProcedure('eeg')">+ Include</button>
+          <button type="button" class="pill-learn" onclick="openTestModal('eeg')">ℹ️ Learn &amp; Screen</button>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="tablet-two-col">
+      <!-- Step 1 -->
+      <div class="card">
+        <div class="card-header-row">
+          <h3 class="card-title">Step 1 of 4: Why We Are Doing This Study</h3>
+          <button type="button" class="mini-speak-btn" onclick="speakText('Step 1. Doctors and scientists want to learn how to help people like you. This is a science study, not a regular doctor checkup. Is this a regular doctor checkup, or a science study to help learn?')">🔊 Listen</button>
+        </div>
+        <p class="consent-body">Doctors and scientists want to learn how to help people like you. This is a <strong>science study</strong>, not a regular doctor checkup.</p>
+        <div class="teach-q">Check Understanding: Is this a regular doctor checkup, or a science study to help learn?</div>
+        <div class="choice-stack" id="step1Choices">
+          <button type="button" class="choice-btn" onclick="recordConsentStep(1, 'Science study to help learn', 'good', this)">🔬 Science study to help learn</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(1, 'Regular doctor checkup', 'retry', this)">🩺 Regular doctor checkup</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(1, 'Explain again please', 'retry', this)">🔄 Explain again please</button>
+        </div>
+        <div class="reteach-box" id="reteach-1">
+          <strong>Visual Re-Teach:</strong> At a regular checkup, a doctor checks if you are sick. Today, you are helping scientists learn new things so they can help many people. Let's try again together.
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="card">
+        <div class="card-header-row">
+          <h3 class="card-title">Step 2 of 4: What Will Happen Today</h3>
+          <button type="button" class="mini-speak-btn" onclick="speakText('Step 2. Today we will only do the steps you see on screen, and we will show you each tool first. Will we do any surprise tests that we did not show you first?')">🔊 Listen</button>
+        </div>
+        <p class="consent-body" id="activeStepsSummary">Today's active steps: Tablet Games, Vital Signs. We will show you each tool on a model first.</p>
+        <div class="teach-q">Check Understanding: Will we do any surprise tests that we did not show you first?</div>
+        <div class="choice-stack" id="step2Choices">
+          <button type="button" class="choice-btn" onclick="recordConsentStep(2, 'No surprises — only what you show me', 'good', this)">✅ No surprises — only what you show me</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(2, 'Yes, surprise tests', 'retry', this)">❓ Yes, surprise tests</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(2, 'Show me the steps again', 'retry', this)">👀 Show me the steps again</button>
+        </div>
+        <div class="reteach-box" id="reteach-2">
+          <strong>Visual Re-Teach:</strong> Zero surprises. Before anything touches you, you can tap <strong>SHOW ME FIRST</strong> and we will demonstrate it on a doll or our own hand.
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="card">
+        <div class="card-header-row">
+          <h3 class="card-title">Step 3 of 4: Good Things &amp; Hard Things</h3>
+          <button type="button" class="mini-speak-btn" onclick="speakText('Step 3. Being in this study might not help your body directly. Some parts might feel uncomfortable, loud, or take extra time. Could part of this study feel uncomfortable or take extra time?')">🔊 Listen</button>
+        </div>
+        <p class="consent-body">Being in this study might not help your body directly. Some parts might feel uncomfortable, loud, or take extra time.</p>
+        <div class="teach-q">Check Understanding: Could part of this study feel uncomfortable or take extra time?</div>
+        <div class="choice-stack" id="step3Choices">
+          <button type="button" class="choice-btn" onclick="recordConsentStep(3, 'Yes, it might', 'good', this)">👍 Yes, it might</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(3, 'No, never', 'retry', this)">🚫 No, never</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(3, 'I have a question', 'retry', this)">💬 I have a question</button>
+        </div>
+        <div class="reteach-box" id="reteach-3">
+          <strong>Visual Re-Teach:</strong> Some tools (like an arm cuff squeeze or loud camera) can feel uncomfortable or take extra time. You can ask for a break anytime.
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="card">
+        <div class="card-header-row">
+          <h3 class="card-title">Step 4 of 4: You Are the Boss of Your Body</h3>
+          <button type="button" class="mini-speak-btn" onclick="speakText('Step 4. You get to choose. You can say No right now. Even if you say Yes today, you can say Stop anytime and nobody will be mad. If you say Yes now, what happens if you want to stop later?')">🔊 Listen</button>
+        </div>
+        <p class="consent-body">You get to choose. You can say <strong>NO</strong> right now. Even if you say <strong>YES</strong> today, you can say <strong>STOP</strong> anytime and nobody will be mad.</p>
+        <div class="teach-q">Check Understanding: If you say YES now, what happens if you want to stop later?</div>
+        <div class="choice-stack" id="step4Choices">
+          <button type="button" class="choice-btn" onclick="recordConsentStep(4, 'We stop right away', 'good', this)">🛑 We stop right away</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(4, 'Have to finish', 'retry', this)">🔒 Have to finish</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(4, 'Tell me more', 'retry', this)">🔄 Tell me more</button>
+        </div>
+        <div class="reteach-box" id="reteach-4">
+          <strong>Visual Re-Teach:</strong> You never have to finish. Saying STOP or taking a break is always okay and nobody will be upset with you.
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 Decision -->
+    <div class="card">
+      <div class="card-header-row">
+        <h3 class="card-title">Step 5: Your Choice (Pick What You Want Right Now)</h3>
+        <span id="finalDecisionBadge" style="font-size:0.84rem;font-weight:800;color:var(--navy);">Awaiting participant choice</span>
+      </div>
+      <div class="tablet-two-col" id="step5Choices">
+        <button type="button" class="choice-btn" onclick="recordFinalDecision('YES — I want to join this study', 'good', this)">✅ YES — I want to join this study</button>
+        <button type="button" class="choice-btn" onclick="recordFinalDecision('THINK ABOUT IT — I want more time', 'retry', this)">🤔 THINK ABOUT IT — I want more time</button>
+        <button type="button" class="choice-btn" onclick="recordFinalDecision('LEARN MORE — I have questions', 'retry', this)">❓ LEARN MORE — I have questions</button>
+        <button type="button" class="choice-btn" onclick="recordFinalDecision('NO — I do not want to join', 'no', this)">❌ NO — I do not want to join</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       TAB 2: PARTICIPANT COMMUNICATION BOARD & SOMATIC MAPPER
+       ======================================================================= -->
+  <section class="tab-panel" id="tab-participant">
+    <div class="speech-banner">
+      <div class="speech-output" id="participantSpeechOut">Tap any sentence or word tile to speak</div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="util-btn active" onclick="speakText(document.getElementById('participantSpeechOut').textContent)">🔊 Speak Again</button>
+        <button type="button" class="util-btn" id="boardModeToggle" onclick="toggleFullBoard()">Show Full Board (+8 Words)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-row">
+        <h2 class="card-title">Clinical Study Sentences (1-to-1 Match with Screen 2A)</h2>
+        <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Wait 10s silently after selection</span>
+      </div>
+      <div class="sentence-list" id="participantSentences"><button type="button" class="sentence-btn"><span style="font-size:1.35rem;">👀</span><span>Show me the tool first</span></button><button type="button" class="sentence-btn"><span style="font-size:1.35rem;">✋</span><span>I need a break</span></button><button type="button" class="sentence-btn"><span style="font-size:1.35rem;">❓</span><span>I have a question</span></button><button type="button" class="sentence-btn"><span style="font-size:1.35rem;">💬</span><span>Ask me yes or no questions</span></button><button type="button" class="sentence-btn"><span style="font-size:1.35rem;">🤕</span><span>Something hurts or feels weird</span></button><button type="button" class="sentence-btn"><span style="font-size:1.35rem;">🔊</span><span>It is too loud or too bright</span></button><button type="button" class="sentence-btn"><span style="font-size:1.35rem;">🏁</span><span>I am all done for today</span></button><button type="button" class="sentence-btn"><span style="font-size:1.35rem;">🚻</span><span>I need the bathroom</span></button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-row">
+        <h2 class="card-title">Core Communication Tiles (1-to-1 Match with Screens 2B &amp; 2C)</h2>
+        <span id="boardModeLabel" style="font-size:0.8rem;font-weight:800;color:var(--navy);">Quick Study Board (12 Core Tiles)</span>
+      </div>
+      <div class="tile-grid" id="participantTilesGrid"><button type="button" class="comm-tile-btn"><span class="tile-emoji">✅</span><span class="tile-label">Yes</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">❌</span><span class="tile-label">No</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">🛑</span><span class="tile-label">Stop</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">⏸️</span><span class="tile-label">Wait</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">👀</span><span class="tile-label">Show Me</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">🤝</span><span class="tile-label">Help</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">🤔</span><span class="tile-label">Think</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">🎧</span><span class="tile-label">Quiet</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">💧</span><span class="tile-label">Water</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">🚽</span><span class="tile-label">Bathroom</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">👍</span><span class="tile-label">Ready</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">🏁</span><span class="tile-label">All Done</span></button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-row">
+        <h2 class="card-title">Real-Time Body &amp; Sensory Check (1-to-1 Match with Screen 2C)</h2>
+        <button type="button" class="mini-speak-btn" onclick="speakSomaticSelection()">🔊 Speak Body Check</button>
+      </div>
+      <div class="tablet-two-col">
+        <div>
+          <div class="teach-q">1. Where on your body?</div>
+          <div class="somatic-grid" id="bodyZoneGrid"><button type="button" class="som-btn">🧠 Head</button><button type="button" class="som-btn">👂 Ears</button><button type="button" class="som-btn">👀 Eyes</button><button type="button" class="som-btn">💪 Arm / Hand</button><button type="button" class="som-btn">🫁 Chest</button><button type="button" class="som-btn">🤢 Stomach</button><button type="button" class="som-btn">🦵 Leg / Foot</button><button type="button" class="som-btn">🧍 Whole Body</button></div>
+        </div>
+        <div>
+          <div class="teach-q">2. How does it feel right now?</div>
+          <div class="somatic-grid" id="sensationGrid"><button type="button" class="som-btn">⚡ Hurts / Pinches</button><button type="button" class="som-btn">🗜️ Tight / Squeeze</button><button type="button" class="som-btn">🪶 Itchy / Tingly</button><button type="button" class="som-btn">💫 Dizzy / Sick</button><button type="button" class="som-btn">🔊 Too Loud</button><button type="button" class="som-btn">☀️ Too Bright</button><button type="button" class="som-btn">🌊 Overwhelmed</button><button type="button" class="som-btn">✅ Feels Okay</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       TAB 3: STAFF & PARENT DUAL-DEVICE MODELING BOARD
+       ======================================================================= -->
+  <section class="tab-panel" id="tab-staff">
+    <div class="speech-banner teal">
+      <div class="speech-output" id="staffSpeechOut">Dual-Device Modeling: Keep participant's own AAC device in their hands</div>
+      <button type="button" class="util-btn active" onclick="speakText(document.getElementById('staffSpeechOut').textContent)">🔊 Speak Again</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header-row">
+        <h2 class="card-title teal">Staff &amp; Parent Modeling Prompts (1-to-1 Match with Screen 3)</h2>
+        <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Never take participant's personal AAC</span>
+      </div>
+      <div class="sentence-list" id="staffSentences"><button type="button" class="sentence-btn teal"><span style="font-size:1.35rem;">🗣️</span><span>I am speaking directly to you. Take your time.</span></button><button type="button" class="sentence-btn teal"><span style="font-size:1.35rem;">👀</span><span>First I will show you on my hand, then you decide.</span></button><button type="button" class="sentence-btn teal"><span style="font-size:1.35rem;">⏳</span><span>I will wait ten seconds so you have plenty of time.</span></button><button type="button" class="sentence-btn teal"><span style="font-size:1.35rem;">🛑</span><span>You can tap STOP anytime and we will pause right away.</span></button><button type="button" class="sentence-btn teal"><span style="font-size:1.35rem;">💬</span><span>Let's do one yes or no question at a time.</span></button><button type="button" class="sentence-btn teal"><span style="font-size:1.35rem;">🎧</span><span>Would you like headphones or dimmer lights?</span></button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-row">
+        <h2 class="card-title teal">Core Modeling Tiles (1-to-1 Match with Screen 3)</h2>
+      </div>
+      <div class="tile-grid" id="staffTilesGrid"><button type="button" class="comm-tile-btn"><span class="tile-emoji">👀</span><span class="tile-label">Look First</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">⏳</span><span class="tile-label">No Rush</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">1️⃣</span><span class="tile-label">First / Then</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">🛑</span><span class="tile-label">Your Stop</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">👏</span><span class="tile-label">Thank You</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">🌿</span><span class="tile-label">Break?</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">🧭</span><span class="tile-label">Your Choice</span></button><button type="button" class="comm-tile-btn"><span class="tile-emoji">🏁</span><span class="tile-label">Step Done</span></button></div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       TAB 4: PASSPORT, 1-TAP OFFLINE KITS & IRB AUDIT LOG
+       ======================================================================= -->
+  <section class="tab-panel active" id="tab-passport">
+    <div class="card">
+      <div class="card-header-row">
+        <h2 class="card-title">1-Tap Offline Clinic Kit &amp; Home-Screen Install</h2>
+        <span style="font-size:0.8rem;font-weight:800;color:var(--green);">Works 100% Offline • Zero Wi-Fi Needed</span>
+      </div>
+      <div class="download-grid">
+        <button type="button" class="dl-btn primary" onclick="downloadSelfOffline()">
+          <span style="font-size:1.4rem;">💾</span>
+          <span><strong>Save App Offline (.HTML)</strong><br><small>Store standalone PRISM-ACCESS app on iPad, phone, or clinic PC</small></span>
+        </button>
+        <button type="button" class="dl-btn teal" onclick="downloadKit5x7()">
+          <span style="font-size:1.4rem;">🪪</span>
+          <span><strong>Download 5"×7" Laminated Print Kit (.HTML)</strong><br><small>Double-sided chairside cards with built-in QR code generator</small></span>
+        </button>
+        <button type="button" class="dl-btn" onclick="downloadLargePrint()">
+          <span style="font-size:1.4rem;">🔍</span>
+          <span><strong>Download Large-Print App Screens (.HTML)</strong><br><small>APH &amp; Section 508 8.5"×11" &amp; 11"×17" 1-to-1 replicas</small></span>
+        </button>
+        <button type="button" class="dl-btn" onclick="promptPwaInstall()">
+          <span style="font-size:1.4rem;">📲</span>
+          <span><strong>Add to Home Screen (PWA Mode)</strong><br><small>Install full-screen on iPad/iPhone/Android without App Store</small></span>
+        </button>
+      </div>
+      <div class="reteach-box visible" id="pwaHelpBox" style="margin-top:10px;">
+        <strong>2-Tap Home Screen Install:</strong> On <strong>iPad / iPhone (Safari)</strong>, tap the <strong>Share</strong> icon and choose <strong>Add to Home Screen</strong>. On <strong>Android / Chrome / Edge</strong>, tap the browser menu (<strong>⋮</strong>) and choose <strong>Install App</strong> or <strong>Add to Home screen</strong>.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-row">
+        <h2 class="card-title">Individualized Communication Passport</h2>
+        <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Auto-updates IRB session record</span>
+      </div>
+      <div class="form-grid">
+        <div class="field-group">
+          <label for="passSubjectId">Participant Subject ID / Initials</label>
+          <input type="text" id="passSubjectId" placeholder="e.g., SUBJ-001" oninput="updateAuditPreview()">
+        </div>
+        <div class="field-group">
+          <label for="passProtocolId">Study Protocol / IRB Number</label>
+          <input type="text" id="passProtocolId" placeholder="e.g., IRB-2026-0412" oninput="updateAuditPreview()">
+        </div>
+        <div class="field-group">
+          <label for="passYesSignal">How Participant Signals YES</label>
+          <input type="text" id="passYesSignal" placeholder="e.g., Tablet tap, eye-gaze up, thumbs up" oninput="updateAuditPreview()">
+        </div>
+        <div class="field-group">
+          <label for="passNoSignal">How Participant Signals NO / STOP</label>
+          <input type="text" id="passNoSignal" placeholder="e.g., STOP tile, arm push, shaking head" oninput="updateAuditPreview()">
+        </div>
+        <div class="field-group">
+          <label for="passWaitTime">Minimum Silent Wait Time Needed</label>
+          <select id="passWaitTime" onchange="updateAuditPreview()">
+            <option value="10 seconds">10 seconds (Standard AAC Pause)</option>
+            <option value="15 seconds">15 seconds (Extended Motor Planning)</option>
+            <option value="30 seconds">30 seconds (Complex Processing)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="passSensory">Sensory Triggers &amp; Accommodations</label>
+          <input type="text" id="passSensory" placeholder="e.g., Noise-reducing headphones, dim lights, show model first" oninput="updateAuditPreview()">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-row">
+        <h2 class="card-title">IRB Verification &amp; Safety Screening Audit Record (.TXT)</h2>
+        <button type="button" class="dl-btn primary" style="min-height:38px;padding:7px 12px;font-size:0.82rem;" onclick="downloadIrbLog()">📄 Download IRB Log (.TXT)</button>
+      </div>
+      <div class="audit-preview" id="auditLogPreview">======================================================================
+PRISM-ACCESS — ACCESSIBLE INFORMED CONSENT &amp; AUTONOMY VERIFICATION LOG
+Tool Suite: PRISM-ACCESS (Leroy's Prism) | Version 1.5.0
+Generated: 12/6/2026, 6:07:52 PM
+======================================================================
+
+1. PROTOCOL &amp; COMMUNICATION PASSPORT:
+  Subject ID / Initials : [Not Entered]
+  Protocol / IRB Number : [Not Entered]
+  Today's Active Steps  : Tablet Games, Vital Signs
+  Participant YES Cue   : [Not Entered]
+  Participant NO/STOP   : [Not Entered]
+  Minimum Wait Time     : 10 seconds
+  Sensory Accommodations: [Not Entered]
+
+2. CHUNK-AND-CHECK INFORMED CONSENT / ASSENT VERIFICATION:
+  Step 1 (Study Purpose): Pending
+  Step 2 (Visit Steps)  : Pending
+  Step 3 (Risks/Time)   : Pending
+  Step 4 (Right to Stop): Pending
+  Step 5 Final Choice   : Not recorded yet
+
+3. TEST SAFETY &amp; ELIGIBILITY SCREENING RESPONSES:
+  (No procedure screening questions answered yet)
+
+4. TIMESTAMPED SESSION &amp; AUTONOMY LOG:
+  [06:06:52 PM] SESSION_STARTED: PRISM-ACCESS v1.5.0 Offline Clinical Research Companion initialized
+  [06:07:52 PM] OFFLINE_DOWNLOAD: Saved PRISM_ACCESS_Laminated_Kit_5x7.html</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =========================================================================
+     INTERACTIVE TEST EXPLANATION & SAFETY SCREENING MODAL
+     ========================================================================= -->
+<div class="modal-backdrop" id="testDetailModal" role="dialog" aria-modal="true" aria-labelledby="testModalTitle">
+  <div class="modal-box">
+    <div class="card-header-row">
+      <div>
+        <h2 class="card-title" id="testModalTitle">Procedure Details</h2>
+        <span id="testModalDuration" style="font-size:0.82rem;font-weight:700;color:var(--muted);"></span>
+      </div>
+      <button type="button" class="mini-speak-btn" onclick="speakCurrentTestAll()">🔊 Read All</button>
+    </div>
+
+    <div class="explain-block">
+      <div class="explain-header">
+        <span>1. What Is Going to Happen</span>
+        <button type="button" class="mini-speak-btn" onclick="speakCurrentTestPart('whatHappens')">🔊 Listen</button>
+      </div>
+      <div class="explain-body" id="modalWhatHappens"></div>
+    </div>
+
+    <div class="explain-block">
+      <div class="explain-header">
+        <span>2. What You Might Feel</span>
+        <button type="button" class="mini-speak-btn" onclick="speakCurrentTestPart('whatFeel')">🔊 Listen</button>
+      </div>
+      <div class="explain-body" id="modalWhatFeel"></div>
+    </div>
+
+    <div class="explain-block explain-used">
+      <div class="explain-header">
+        <span>3. How It Will Be Used (If Allowed in Research)</span>
+        <button type="button" class="mini-speak-btn" onclick="speakCurrentTestPart('howUsed')">🔊 Listen</button>
+      </div>
+      <div class="explain-body" id="modalHowUsed"></div>
+    </div>
+
+    <div class="explain-block explain-screen">
+      <div class="explain-header">
+        <span>4. Needed Safety &amp; Eligibility Screening</span>
+        <button type="button" class="mini-speak-btn" onclick="speakCurrentTestScreenings()">🔊 Listen</button>
+      </div>
+      <div style="font-size:0.84rem;font-weight:600;color:#7f1d1d;margin-bottom:4px;">
+        Answer with participant, parent, or coordinator (logs directly to IRB safety record):
+      </div>
+      <div id="modalScreeningsList"></div>
+      <div class="screen-alert-box" id="modalScreenAlert">
+        ⚠️ <strong>Clinician Safety Review Needed:</strong> One or more items were marked <em>Yes</em> or <em>Not Sure</em>. Study staff must verify safety clearance before starting this procedure.
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="pill-toggle" id="modalToggleIncludeBtn" onclick="toggleCurrentModalTestInclusion()">Include in Today's Visit</button>
+      <button type="button" class="dl-btn primary" style="min-height:40px;padding:8px 16px;" onclick="closeTestModal()">Done / Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================================
+     AUTONOMY SIGNAL OVERLAY MODAL
+     ========================================================================= -->
+<div class="modal-backdrop" id="autonomyModal" role="dialog" aria-modal="true" aria-labelledby="autonomyModalTitle">
+  <div class="modal-box" style="text-align:center;border-width:4px;">
+    <h2 id="autonomyModalTitle" style="font-size:1.5rem;margin:0 0 8px;color:var(--crimson);">STOP / PAUSE</h2>
+    <p id="autonomyModalBody" style="font-size:1.1rem;font-weight:700;margin:0 0 16px;">Everything pauses right now.</p>
+    <button type="button" class="dl-btn primary" style="margin:0 auto;justify-content:center;" onclick="closeAutonomyModal()">Acknowledge &amp; Resume When Ready</button>
+  </div>
+</div>
+
+<script>
+  const EMBEDDED_5X7_KIT_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRISM-ACCESS — 5x7 Double-Sided Laminated Clinical Research Inclusion Kit</title>
+<style>
+  :root {
+    --navy: #0f294a;
+    --teal: #0b5e56;
+    --amber: #8a3b00;
+    --crimson: #991b1b;
+    --ink: #0f172a;
+    --muted: #334155;
+    --border: #475569;
+    --tint-blue: #eff6ff;
+    --tint-teal: #f0fdfa;
+    --tint-amber: #fffbeb;
+    --tint-red: #fef2f2;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { margin: 0; padding: 20px; background: #e2e8f0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); line-height: 1.3; }
+  .print-toolbar { max-width: 7.5in; margin: 0 auto 20px; background: #ffffff; border: 2px solid var(--navy); border-radius: 12px; padding: 14px 18px; }
+  .toolbar-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .print-toolbar h1 { font-size: 1rem; margin: 0 0 4px; color: var(--navy); }
+  .print-toolbar p { font-size: 0.82rem; margin: 0; color: var(--muted); }
+  .qr-config { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; padding-top: 10px; border-top: 1px solid #cbd5e1; }
+  @media (max-width: 640px) { .toolbar-top, .qr-config { grid-template-columns: 1fr; display: grid; } }
+  .qr-config label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .qr-config input { width: 100%; padding: 7px 9px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 0.82rem; }
+  .print-btn { background: var(--navy); color: #ffffff; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 700; font-size: 0.88rem; cursor: pointer; white-space: nowrap; }
+  .update-btn { background: var(--teal); color: #ffffff; border: none; border-radius: 7px; padding: 8px 12px; font-weight: 700; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
+  .card-sheet { width: 5in; min-height: 7in; background: #ffffff; border: 2px solid var(--ink); margin: 0 auto 24px; padding: 0.22in; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 14px rgba(0,0,0,0.15); page-break-after: always; break-after: page; }
+  .card-sheet:last-of-type { page-break-after: auto; break-after: auto; }
+  .card-header { background: var(--navy); color: #ffffff; padding: 7px 10px; border-radius: 6px; margin-bottom: 7px; }
+  .card-header.teal { background: var(--teal); }
+  .card-header.ink { background: var(--ink); }
+  .card-kicker { font-size: 7.3pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.94; }
+  .card-title { font-size: 11.5pt; font-weight: 800; margin: 2px 0 0; }
+  .section-box { border: 1.5px solid var(--border); border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; background: #ffffff; }
+  .section-box.blue { background: var(--tint-blue); border-color: var(--navy); }
+  .section-box.teal { background: var(--tint-teal); border-color: var(--teal); }
+  .section-box.amber { background: var(--tint-amber); border-color: var(--amber); }
+  .section-heading { font-size: 8.6pt; font-weight: 800; text-transform: uppercase; color: var(--navy); margin: 0 0 3px; letter-spacing: 0.3px; }
+  .section-heading.teal { color: var(--teal); }
+  .section-heading.amber { color: var(--amber); }
+  ul.tight-list { margin: 0; padding-left: 14px; font-size: 8.1pt; }
+  ul.tight-list li { margin-bottom: 3px; }
+  ul.tight-list li:last-child { margin-bottom: 0; }
+  .comm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 6px; }
+  .comm-tile { border: 2px solid var(--ink); border-radius: 8px; padding: 7px 6px; text-align: center; background: #ffffff; }
+  .comm-tile.stop { background: var(--tint-red); border-color: var(--crimson); color: var(--crimson); }
+  .comm-tile.show { background: var(--tint-blue); border-color: var(--navy); color: var(--navy); }
+  .comm-tile.break { background: var(--tint-teal); border-color: var(--teal); color: var(--teal); }
+  .comm-tile.slow { background: var(--tint-amber); border-color: var(--amber); color: var(--amber); }
+  .tile-emoji { font-size: 15pt; display: block; line-height: 1.1; margin-bottom: 2px; }
+  .tile-word { font-size: 10pt; font-weight: 800; display: block; }
+  .tile-sub { font-size: 7.2pt; color: var(--ink); display: block; margin-top: 1px; }
+  .write-line { border-bottom: 1.5px dashed var(--ink); height: 15px; margin-top: 3px; }
+  .qr-footer { border-top: 1.5px solid var(--border); padding-top: 5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .qr-item { display: flex; align-items: center; gap: 6px; flex: 1; }
+  .qr-box { width: 44px; height: 44px; border: 1px solid #0f172a; background: #ffffff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .qr-box svg { width: 42px; height: 42px; display: block; }
+  .qr-meta { font-size: 6.6pt; line-height: 1.22; color: var(--ink); word-break: break-all; }
+  .qr-meta strong { display: block; font-size: 7pt; color: var(--navy); }
+  .card-footer { border-top: 1px solid var(--border); padding-top: 4px; font-size: 6.9pt; color: var(--muted); display: flex; justify-content: space-between; }
+  @page { size: 5in 7in; margin: 0; }
+  @media print { body { background: #ffffff; padding: 0; } .print-toolbar { display: none !important; } .card-sheet { margin: 0; border: none; box-shadow: none; width: 5in; height: 7in; } }
+</style>
+</head>
+<body>
+<div class="print-toolbar" role="region" aria-label="Print and QR Code Setup">
+  <div class="toolbar-top">
+    <div>
+      <h1>PRISM-ACCESS — 5"&times;7" Laminated Clinical Inclusion Kit (Section 508 Print Packet)</h1>
+      <p>Print double-sided (flip on long edge) on cardstock, then matte-laminate (anti-glare) for dry-erase clinic use.</p>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save as 5"&times;7" PDF</button>
+  </div>
+  <div class="qr-config">
+    <div><label for="appUrlInput">Live App URL (GitHub Pages)</label><input type="url" id="appUrlInput" value="https://leroysprism.github.io/prism-access/"></div>
+    <div><label for="doiUrlInput">Print Kit / Zenodo DOI Link</label><input type="url" id="doiUrlInput" value="https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html"></div>
+    <button type="button" class="update-btn" onclick="refreshAllQrCodes()">Update QR Codes</button>
+  </div>
+</div>
+<article class="card-sheet" aria-label="Card 1 Front: Study Coordinator Chairside Guide">
+  <div>
+    <header class="card-header"><div class="card-kicker">PRISM-ACCESS &bull; Card 1A &bull; Study Team Chairside Guide</div><h2 class="card-title">Communicating With Nonspeaking Participants</h2></header>
+    <section class="section-box blue"><h3 class="section-heading">1. Before the Visit Starts (3 Minutes)</h3><ul class="tight-list"><li><strong>Protect Personal AAC:</strong> Never move, take, or reprogram the participant's own device. Open <em>PRISM-ACCESS</em> on a clinic tablet/phone for staff modeling.</li><li><strong>Check the Passport:</strong> Confirm how the participant signals <em>YES</em>, <em>NO/STOP</em>, pain, and sensory triggers before entering the exam room.</li><li><strong>Match Today's Steps:</strong> Toggle on only today's procedures in Tab 1 so visual consent cards match the exact visit.</li></ul></section>
+    <section class="section-box"><h3 class="section-heading">2. Accessible Informed Consent &amp; Assent</h3><ul class="tight-list"><li><strong>Speak Directly to the Participant:</strong> Sit at eye level and address the participant directly, not solely the parent or support partner.</li><li><strong>Chunk-and-Check Verification:</strong> Present one plain-language card at a time. If an answer is missed or <em>"Explain Again"</em> is tapped, read the <strong>Visual Re-Teach</strong> box calmly and re-check.</li><li><strong>Honor Non-Coercive Choices:</strong> Treat <em>"Think About It,"</em> <em>"Learn More,"</em> or <em>"No"</em> as valid outcomes without pressure.</li></ul></section>
+    <section class="section-box amber"><h3 class="section-heading amber">3. During Procedures &amp; Data Collection</h3><ul class="tight-list"><li><strong>10-Second Silent Wait Rule:</strong> After asking a question, start the 10s timer and wait silently without repeating or rephrasing.</li><li><strong>Show Me First:</strong> Demonstrate cuffs, sensors, or swabs on a model or your own hand before touching the participant.</li><li><strong>Skip "Wh-" &amp; Negative Questions:</strong> Replace <em>"Why are you upset?"</em> with concrete choices (<em>"Too loud or hurts?"</em>).</li></ul></section>
+  </div>
+  <footer class="qr-footer"><div class="qr-item"><div class="qr-box" id="qr-1a-app"></div><div class="qr-meta"><strong>Scan: Open Live App</strong><span class="app-url-text">https://leroysprism.github.io/prism-access/</span></div></div><div class="qr-item"><div class="qr-box" id="qr-1a-kit"></div><div class="qr-meta"><strong>Scan: Print Kit &amp; DOI</strong><span class="doi-url-text">https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html</span></div></div></footer>
+</article>
+<article class="card-sheet" aria-label="Card 1 Back: Parent and Caregiver Study Visit Guide">
+  <div>
+    <header class="card-header teal"><div class="card-kicker">PRISM-ACCESS &bull; Card 1B &bull; Parent &amp; Caregiver Quick Guide</div><h2 class="card-title">Supporting Your Child in a Research Visit</h2></header>
+    <section class="section-box teal"><h3 class="section-heading teal">1. Keep Your Child's AAC Device in Their Hands</h3><ul class="tight-list"><li><strong>Use Dual-Device Modeling:</strong> Open the <em>Staff &amp; Parent Board</em> tab on your own phone so you can model study words without taking your child's tablet away.</li><li><strong>Share Their Signals First:</strong> Fill out the <em>Communication Passport</em> (Tab 4) or write your child's <em>YES</em> and <em>STOP</em> cues on Card 2B.</li></ul></section>
+    <section class="section-box"><h3 class="section-heading">2. Protect Pacing &amp; Real Assent</h3><ul class="tight-list"><li><strong>Guard the 10-Second Pause:</strong> Remind staff to pause silently after asking a question so your child has motor planning time.</li><li><strong>Use the Safety Bar Early:</strong> Tap <strong>SHOW ME FIRST</strong> before unfamiliar equipment touches your child, or <strong>SENSORY BREAK</strong> at early signs of overload.</li><li><strong>Your Child Can Say No:</strong> Even after signing consent, your child has the right to pause or stop any research step at any time.</li></ul></section>
+    <section class="section-box amber"><h3 class="section-heading amber">3. Low-Tech Clinic Inclusion Box Checklist</h3><ul class="tight-list"><li><strong>Matte-Laminated Cards (5"&times;7" &amp; Large-Print 8.5"&times;11"):</strong> Anti-glare backup boards when batteries die, in MRI zones, or for low vision.</li><li><strong>Dry-Erase Marker + Wipe:</strong> Circle body areas or check off visual schedule steps.</li><li><strong>Demo Items &amp; Sensory Gear:</strong> Practice cuff/swab/EEG cap + noise-reducing headphones &amp; tinted visor.</li></ul></section>
+  </div>
+  <footer class="qr-footer"><div class="qr-item"><div class="qr-box" id="qr-1b-app"></div><div class="qr-meta"><strong>Scan: Parent Phone Board</strong><span class="app-url-text">https://leroysprism.github.io/prism-access/</span></div></div><div class="qr-item"><div class="qr-box" id="qr-1b-kit"></div><div class="qr-meta"><strong>Scan: Download Cards</strong><span class="doi-url-text">https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html</span></div></div></footer>
+</article>
+<article class="card-sheet" aria-label="Card 2 Front: Zero-Battery Participant Communication Board">
+  <div>
+    <header class="card-header ink"><div class="card-kicker">PRISM-ACCESS &bull; Card 2A &bull; Participant Zero-Tech Pointing Board</div><h2 class="card-title">My Study Choices &amp; Controls (Point or Circle)</h2></header>
+    <div class="comm-grid">
+      <div class="comm-tile"><span class="tile-emoji">&#x2705;</span><span class="tile-word">YES</span><span class="tile-sub">I agree / Keep going</span></div>
+      <div class="comm-tile"><span class="tile-emoji">&#x274C;</span><span class="tile-word">NO</span><span class="tile-sub">I do not want this</span></div>
+      <div class="comm-tile stop"><span class="tile-emoji">&#x1F6D1;</span><span class="tile-word">STOP / PAUSE</span><span class="tile-sub">Stop right now</span></div>
+      <div class="comm-tile show"><span class="tile-emoji">&#x1F440;</span><span class="tile-word">SHOW ME FIRST</span><span class="tile-sub">Show on model first</span></div>
+      <div class="comm-tile slow"><span class="tile-emoji">&#x23F3;</span><span class="tile-word">WAIT / TOO FAST</span><span class="tile-sub">Give me more time</span></div>
+      <div class="comm-tile break"><span class="tile-emoji">&#x1F3A7;</span><span class="tile-word">SENSORY BREAK</span><span class="tile-sub">Too loud or bright</span></div>
+      <div class="comm-tile"><span class="tile-emoji">&#x2753;</span><span class="tile-word">QUESTION</span><span class="tile-sub">Ask me yes/no questions</span></div>
+      <div class="comm-tile"><span class="tile-emoji">&#x1F3C1;</span><span class="tile-word">ALL DONE</span><span class="tile-sub">Finished for today</span></div>
+    </div>
+    <section class="section-box"><h3 class="section-heading">Today's Visit Steps (Dry-Erase Check-Off)</h3><div style="font-size:8.4pt; display:grid; grid-template-columns:1fr 1fr; gap:4px;"><span>&#9744; 1. Learn &amp; Choose</span><span>&#9744; 2. Practice / Demo</span><span>&#9744; 3. Study Activity</span><span>&#9744; 4. All Done / Go Home</span></div></section>
+  </div>
+  <footer class="card-footer"><span>PRISM-ACCESS &bull; Zero-Battery Backup Board</span><span>Card 2 Front (5"&times;7")</span></footer>
+</article>
+<article class="card-sheet" aria-label="Card 2 Back: Dry-Erase Body Check and Quick Passport">
+  <div>
+    <header class="card-header"><div class="card-kicker">PRISM-ACCESS &bull; Card 2B &bull; Dry-Erase Somatic Check &amp; Passport</div><h2 class="card-title">Where &amp; How It Feels Right Now</h2></header>
+    <section class="section-box"><h3 class="section-heading">1. Circle Where (Dry-Erase)</h3><div style="font-size:8.6pt; font-weight:700; display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; text-align:center;"><div style="border:1px solid #94a3b8; border-radius:5px; padding:4px;">Head / Ears</div><div style="border:1px solid #94a3b8; border-radius:5px; padding:4px;">Eyes / Face</div><div style="border:1px solid #94a3b8; border-radius:5px; padding:4px;">Arm / Hand</div><div style="border:1px solid #94a3b8; border-radius:5px; padding:4px;">Chest / Back</div><div style="border:1px solid #94a3b8; border-radius:5px; padding:4px;">Stomach</div><div style="border:1px solid #94a3b8; border-radius:5px; padding:4px;">Leg / Foot</div></div></section>
+    <section class="section-box amber"><h3 class="section-heading amber">2. Circle What It Feels Like</h3><div style="font-size:8.6pt; font-weight:700; display:grid; grid-template-columns:repeat(2, 1fr); gap:5px;"><div>&#9744; Hurts / Pinches</div><div>&#9744; Tight / Squeezed</div><div>&#9744; Itchy / Tingly</div><div>&#9744; Dizzy / Sick</div><div>&#9744; Too Loud / Bright</div><div>&#9744; Overwhelmed / Scared</div></div></section>
+    <section class="section-box teal"><h3 class="section-heading teal">3. Quick Chairside Passport (Dry-Erase)</h3><div style="font-size:8.2pt;"><strong>My YES signal:</strong><div class="write-line"></div><strong style="display:block; margin-top:4px;">My NO / STOP signal:</strong><div class="write-line"></div><strong style="display:block; margin-top:4px;">Wait time needed:</strong> &nbsp;&#9744; 10s &nbsp;&nbsp;&#9744; 15s &nbsp;&nbsp;&#9744; 30s</div></section>
+  </div>
+  <footer class="card-footer"><span>PRISM-ACCESS &bull; Wipe clean with alcohol pad after visit</span><span>Card 2 Back (5"&times;7")</span></footer>
+</article>
+<script>
+  const QRGen = (() => {
+    const EXP = new Array(512), LOG = new Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+    function rsPoly(ecLen) { let p = [1]; for (let i = 0; i < ecLen; i++) { const next = new Array(p.length + 1).fill(0); for (let j = 0; j < p.length; j++) { next[j] ^= p[j]; next[j + 1] ^= gfMul(p[j], EXP[i]); } p = next; } return p; }
+    function rsEncode(data, ecLen) { const gen = rsPoly(ecLen); const res = data.concat(new Array(ecLen).fill(0)); for (let i = 0; i < data.length; i++) { const coef = res[i]; if (coef !== 0) { for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef); } } return res.slice(data.length); }
+    const VERSIONS = [null, [21, 19, 7, []], [25, 34, 10, [18]], [29, 55, 15, [22]], [33, 80, 20, [26]], [37, 108, 26, [30]], [41, 136, 18, [34]]];
+    function encodeBytes(text) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      let ver = 1;
+      while (ver <= 6 && bytes.length + 2 > VERSIONS[ver][1]) ver++;
+      if (ver > 6) { bytes.length = VERSIONS[6][1] - 2; ver = 6; }
+      const [size, dataCap, ecLen, align] = VERSIONS[ver];
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      pushBits(0b0100, 4); pushBits(bytes.length, 8); bytes.forEach(b => pushBits(b, 8));
+      pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+      while (bits.length % 8 !== 0) bits.push(0);
+      const cw = [];
+      for (let i = 0; i < bits.length; i += 8) { let v = 0; for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j]; cw.push(v); }
+      const pads = [0xec, 0x11]; let pi = 0;
+      while (cw.length < dataCap) cw.push(pads[pi++ % 2]);
+      let fullCw;
+      if (ver === 6) {
+        const b1 = cw.slice(0, 68), b2 = cw.slice(68, 136);
+        const e1 = rsEncode(b1, 18), e2 = rsEncode(b2, 18);
+        fullCw = [];
+        for (let i = 0; i < 68; i++) { fullCw.push(b1[i], b2[i]); }
+        for (let i = 0; i < 18; i++) { fullCw.push(e1[i], e2[i]); }
+      } else { fullCw = cw.concat(rsEncode(cw, ecLen)); }
+      const mod = Array.from({ length: size }, () => new Array(size).fill(null));
+      const func = Array.from({ length: size }, () => new Array(size).fill(false));
+      const setF = (r, c, v) => { if (r >= 0 && r < size && c >= 0 && c < size) { mod[r][c] = v ? 1 : 0; func[r][c] = true; } };
+      const placeFinder = (r0, c0) => { for (let dr = -1; dr <= 7; dr++) { for (let dc = -1; dc <= 7; dc++) { const on = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)); setF(r0 + dr, c0 + dc, on); } } };
+      placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
+      for (let i = 8; i < size - 8; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+      align.forEach(ac => { for (let dr = -2; dr <= 2; dr++) { for (let dc = -2; dc <= 2; dc++) { setF(ac + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1); } } });
+      setF(size - 8, 8, true);
+      for (let i = 0; i < 9; i++) { if (!func[8][i]) func[8][i] = true; if (!func[i][8]) func[i][8] = true; }
+      for (let i = 0; i < 8; i++) { func[8][size - 1 - i] = true; func[size - 1 - i][8] = true; }
+      const stream = []; fullCw.forEach(b => { for (let i = 7; i >= 0; i--) stream.push((b >> i) & 1); });
+      let idx = 0, up = true;
+      for (let col = size - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let step = 0; step < size; step++) {
+          const r = up ? (size - 1 - step) : step;
+          for (let dc = 0; dc < 2; dc++) { const c = col - dc; if (!func[r][c]) { const bit = idx < stream.length ? stream[idx++] : 0; mod[r][c] = bit ^ ((r + c) % 2 === 0 ? 1 : 0); } }
+        }
+        up = !up;
+      }
+      const fmt = 0x77c4; const fBits = [];
+      for (let i = 14; i >= 0; i--) fBits.push((fmt >> i) & 1);
+      const coords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      const coords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+      for (let i = 0; i < 15; i++) { mod[coords1[i][0]][coords1[i][1]] = fBits[i]; mod[coords2[i][0]][coords2[i][1]] = fBits[i]; }
+      const qz = 2; const dim = size + qz * 2; let rects = "";
+      for (let r = 0; r < size; r++) { for (let c = 0; c < size; c++) { if (mod[r][c]) rects += \`<rect x="\${c + qz}" y="\${r + qz}" width="1" height="1"/>\`; } }
+      return \`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 \${dim} \${dim}" shape-rendering="crispEdges"><rect width="\${dim}" height="\${dim}" fill="#ffffff"/><g fill="#0f172a">\${rects}</g></svg>\`;
+    }
+    return { toSvg: encodeBytes };
+  })();
+  function refreshAllQrCodes() {
+    const appUrl = document.getElementById("appUrlInput").value.trim() || "https://leroysprism.github.io/prism-access/";
+    const doiUrl = document.getElementById("doiUrlInput").value.trim() || "https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html";
+    const appSvg = QRGen.toSvg(appUrl), doiSvg = QRGen.toSvg(doiUrl);
+    ["qr-1a-app", "qr-1b-app"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = appSvg; });
+    ["qr-1a-kit", "qr-1b-kit"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = doiSvg; });
+    document.querySelectorAll(".app-url-text").forEach(el => el.textContent = appUrl);
+    document.querySelectorAll(".doi-url-text").forEach(el => el.textContent = doiUrl);
+  }
+  refreshAllQrCodes();
+<\/script>
+</body>
+</html>`;
+
+  const EMBEDDED_LARGE_PRINT_SCREENS_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (APH &amp; Section 508 Low-Vision Edition)</title>
+<style>
+  :root {
+    --black: #000000;
+    --navy: #001f54;
+    --teal: #004d40;
+    --amber: #662800;
+    --crimson: #800000;
+    --white: #ffffff;
+    --tint-blue: #eef5ff;
+    --tint-teal: #ecfdf5;
+    --tint-amber: #fffbeb;
+    --tint-red: #fef2f2;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 20px;
+    background: #dbeafe;
+    font-family: Verdana, Tahoma, Arial, Helvetica, sans-serif;
+    color: var(--black);
+    line-height: 1.3;
+  }
+
+  /* Screen-Only Print & Size Control Bar */
+  .print-toolbar {
+    max-width: 8.5in;
+    margin: 0 auto 24px;
+    background: var(--white);
+    border: 3px solid var(--black);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .toolbar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .toolbar-header h1 {
+    font-size: 1.15rem;
+    margin: 0 0 4px;
+    color: var(--navy);
+  }
+  .toolbar-header p {
+    font-size: 0.9rem;
+    margin: 0;
+    color: var(--black);
+  }
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 2px solid var(--black);
+  }
+  .btn-tool {
+    border: 2.5px solid var(--black);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    background: var(--white);
+    color: var(--black);
+  }
+  .btn-tool.active {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .btn-print {
+    background: var(--black);
+    color: var(--white);
+    margin-left: auto;
+  }
+
+  /* Laminated Sheet Page (Default 8.5in x 11in Letter; Toggleable to 11in x 17in Tabloid) */
+  .screen-sheet {
+    width: 8.5in;
+    min-height: 11in;
+    background: var(--white);
+    border: 3px solid var(--black);
+    margin: 0 auto 28px;
+    padding: 0.3in 0.36in;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    page-break-after: always;
+    break-after: page;
+  }
+  .screen-sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  body.tabloid-mode .screen-sheet {
+    width: 11in;
+    min-height: 17in;
+    padding: 0.45in 0.5in;
+  }
+
+  /* Standardization Header Bar */
+  .std-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 8px 14px;
+    border: 3px solid var(--black);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .std-header.teal { background: var(--teal); }
+  .std-title {
+    font-size: 15pt;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0.2px;
+  }
+  body.tabloid-mode .std-title { font-size: 20pt; }
+  .std-badge {
+    background: var(--white);
+    color: var(--black);
+    border: 2px solid var(--black);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11pt;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  body.tabloid-mode .std-badge { font-size: 15pt; }
+
+  /* Persistent Procedural Autonomy Safety Bar */
+  .safety-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .safety-cell {
+    border: 3px solid var(--black);
+    border-radius: 8px;
+    padding: 6px 6px;
+    text-align: center;
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: var(--black);
+  }
+  body.tabloid-mode .safety-cell { font-size: 15.5pt; padding: 10px 8px; }
+  .s-stop { background: var(--tint-red); border-color: var(--crimson); }
+  .s-show { background: var(--tint-blue); border-color: var(--navy); }
+  .s-slow { background: var(--tint-amber); border-color: var(--amber); }
+  .s-break { background: var(--tint-teal); border-color: var(--teal); }
+
+  /* Consent Cards */
+  .lp-card {
+    border: 3px solid var(--black);
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 11px;
+    background: var(--white);
+  }
+  .lp-step-title {
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 7px;
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 4px;
+  }
+  body.tabloid-mode .lp-step-title { font-size: 20pt; }
+
+  .lp-body {
+    font-size: 18pt;
+    font-weight: 400;
+    color: var(--black);
+    margin: 0 0 9px;
+    line-height: 1.3;
+  }
+  body.tabloid-mode .lp-body { font-size: 23pt; }
+
+  .lp-question {
+    font-size: 15.5pt;
+    font-weight: 700;
+    color: var(--black);
+    margin: 7px 0;
+  }
+  body.tabloid-mode .lp-question { font-size: 20.5pt; }
+
+  .lp-choice-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .lp-choice {
+    border: 3px solid var(--black);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 15.5pt;
+    font-weight: 700;
+    background: var(--white);
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  body.tabloid-mode .lp-choice { font-size: 20.5pt; padding: 12px 16px; }
+
+  .lp-reteach {
+    margin-top: 8px;
+    border: 2.5px dashed var(--black);
+    background: var(--tint-amber);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13.5pt;
+    color: var(--black);
+  }
+  body.tabloid-mode .lp-reteach { font-size: 17.5pt; }
+
+  .proc-check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin: 8px 0;
+    font-size: 14pt;
+    font-weight: 700;
+  }
+  body.tabloid-mode .proc-check-grid { font-size: 18pt; }
+
+  /* Large-Print Test Explanation + Safety Screening Blocks (SCREEN 1C & 1D) */
+  .test-block-lp {
+    border: 3px solid var(--black);
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin-bottom: 8px;
+    background: var(--white);
+  }
+  .test-block-header {
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--navy);
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+  }
+  body.tabloid-mode .test-block-header { font-size: 19pt; }
+  .test-detail-row {
+    font-size: 11.4pt;
+    margin-bottom: 3.5px;
+    line-height: 1.24;
+  }
+  body.tabloid-mode .test-detail-row { font-size: 16pt; margin-bottom: 6px; }
+  .screen-box-lp {
+    margin-top: 4px;
+    background: var(--tint-red);
+    border: 2px solid var(--crimson);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.26;
+  }
+  body.tabloid-mode .screen-box-lp { font-size: 15.5pt; padding: 8px 12px; }
+
+  /* Sentence Rows */
+  .sentence-grid-lp {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .sentence-bar-lp {
+    border: 3px solid var(--black);
+    background: var(--tint-blue);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 18.5pt;
+    font-weight: 700;
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .sentence-bar-lp.teal { background: var(--tint-teal); }
+  body.tabloid-mode .sentence-bar-lp { font-size: 24pt; padding: 16px 20px; }
+
+  /* Core Tile Grid */
+  .core-grid-lp {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .core-tile-lp {
+    border: 3.5px solid var(--black);
+    border-radius: 12px;
+    padding: 14px 8px;
+    background: var(--white);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.75in;
+  }
+  body.tabloid-mode .core-tile-lp { min-height: 2.75in; padding: 20px 12px; }
+  .core-icon-lp { font-size: 32pt; line-height: 1.1; margin-bottom: 6px; }
+  body.tabloid-mode .core-icon-lp { font-size: 46pt; }
+  .core-label-lp { font-size: 19pt; font-weight: 700; color: var(--black); }
+  body.tabloid-mode .core-label-lp { font-size: 26pt; }
+
+  /* Somatic Body & Sensory Two-Column Large Print Grid */
+  .somatic-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .somatic-item {
+    border: 2.5px solid var(--black);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 15.5pt;
+    font-weight: 700;
+    margin-bottom: 7px;
+    background: var(--white);
+  }
+  body.tabloid-mode .somatic-item { font-size: 20.5pt; padding: 12px 14px; }
+
+  .extended-grid-lp {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .ext-tile-lp {
+    border: 3px solid var(--black);
+    border-radius: 10px;
+    padding: 8px 4px;
+    text-align: center;
+    background: var(--white);
+  }
+  .ext-tile-lp .core-icon-lp { font-size: 22pt; margin-bottom: 3px; }
+  .ext-tile-lp .core-label-lp { font-size: 13.5pt; }
+  body.tabloid-mode .ext-tile-lp .core-icon-lp { font-size: 30pt; }
+  body.tabloid-mode .ext-tile-lp .core-label-lp { font-size: 18pt; }
+
+  /* Footer */
+  .std-footer {
+    border-top: 2.5px solid var(--black);
+    padding-top: 5px;
+    margin-top: 5px;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: var(--black);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  body.tabloid-mode .std-footer { font-size: 14pt; }
+
+  @page {
+    size: letter portrait;
+    margin: 0;
+  }
+
+  @media print {
+    body { background: var(--white); padding: 0; }
+    .print-toolbar { display: none !important; }
+    .screen-sheet { margin: 0; border: none; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-toolbar" role="region" aria-label="Large Print Formatting and Print Controls">
+  <div class="toolbar-header">
+    <div>
+      <h1>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (Low-Vision Standardized Edition)</h1>
+      <p>1-to-1 layout, wording, pop-up test explanations, and safety screening match to the digital app. Print double-sided and matte-laminate (anti-glare).</p>
+    </div>
+  </div>
+  <div class="toolbar-controls">
+    <button type="button" class="btn-tool active" id="btnLetter" onclick="setPaperSize('letter')">8.5"&times;11" Letter Large Print</button>
+    <button type="button" class="btn-tool" id="btnTabloid" onclick="setPaperSize('tabloid')">11"&times;17" Tabloid Extra-Large Print</button>
+    <button type="button" class="btn-tool btn-print" onclick="window.print()">Print / Save Section 508 PDF</button>
+  </div>
+</div>
+
+<!-- SHEET 1 FRONT — SCREEN 1A -->
+<article class="screen-sheet" aria-label="Screen 1A: Informed Consent Steps 1 and 2 Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Tab 1: Consent Check (Steps 1–2)</h2>
+      <span class="std-badge">SCREEN 1A &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <section class="lp-card" aria-labelledby="s1-title">
+      <h3 class="lp-step-title" id="s1-title">Step 1 of 4: Why We Are Doing This Study</h3>
+      <p class="lp-body">Doctors and scientists want to learn how to help people like you. This is a science study, not a regular doctor checkup.</p>
+      <div class="lp-question">Check Understanding: Is this a regular doctor checkup, or a science study to help learn?</div>
+      <div class="lp-choice-list">
+        <div class="lp-choice">&#9744; &#x1F52C; Science study to help learn</div>
+        <div class="lp-choice">&#9744; &#x1FA7A; Regular doctor checkup</div>
+        <div class="lp-choice">&#9744; &#x1F504; Explain again please</div>
+      </div>
+      <div class="lp-reteach">
+        <strong>Visual Re-Teach:</strong> At a regular checkup, a doctor checks if you are sick. Today, you are helping scientists learn new things so they can help many people.
+      </div>
+    </section>
+    <section class="lp-card" aria-labelledby="s2-title">
+      <h3 class="lp-step-title" id="s2-title">Step 2 of 4: What Will Happen Today (See Screens 1C &amp; 1D for Details)</h3>
+      <div class="proc-check-grid">
+        <div>&#9744; &#x1F4F1; Tablet Games</div>
+        <div>&#9744; &#x1FA7A; Vital Signs</div>
+        <div>&#9744; &#x1FA79; Blood Draw</div>
+        <div>&#9744; &#x1F9EA; Saliva Swab</div>
+        <div>&#9744; &#x1F9F2; MRI / Brain Scan</div>
+        <div>&#9744; &#x1F3A7; EEG Sensor Cap</div>
+      </div>
+      <div class="lp-question">Check Understanding: Will we do any surprise tests that we did not show you first?</div>
+      <div class="lp-choice-list">
+        <div class="lp-choice">&#9744; &#x2705; No surprises — only what you show me</div>
+        <div class="lp-choice">&#9744; &#x2753; Yes, surprise tests</div>
+        <div class="lp-choice">&#9744; &#x1F440; Show me the steps again</div>
+      </div>
+    </section>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Subject ID: ____________</span>
+    <span>Standardized Replica of App Screen 1A</span>
+  </footer>
+</article>
+
+<!-- SHEET 1 BACK — SCREEN 1B -->
+<article class="screen-sheet" aria-label="Screen 1B: Informed Consent Steps 3, 4, and 5 Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Tab 1: Consent Check (Steps 3–5)</h2>
+      <span class="std-badge">SCREEN 1B &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <section class="lp-card" aria-labelledby="s3-title">
+      <h3 class="lp-step-title" id="s3-title">Step 3 of 4: Good Things &amp; Hard Things</h3>
+      <p class="lp-body">Being in this study might not help your body directly. Some parts might feel uncomfortable, loud, or take extra time.</p>
+      <div class="lp-question">Check Understanding: Could part of this study feel uncomfortable or take extra time?</div>
+      <div class="lp-choice-list">
+        <div class="lp-choice">&#9744; &#x1F44D; Yes, it might &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F6AB; No, never &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F4AC; I have a question</div>
+      </div>
+    </section>
+    <section class="lp-card" aria-labelledby="s4-title">
+      <h3 class="lp-step-title" id="s4-title">Step 4 of 4: You Are the Boss of Your Body</h3>
+      <p class="lp-body">You get to choose. You can say NO right now. Even if you say YES today, you can say STOP anytime and nobody will be mad.</p>
+      <div class="lp-question">Check Understanding: If you say YES now, what happens if you want to stop later?</div>
+      <div class="lp-choice-list">
+        <div class="lp-choice">&#9744; &#x1F6D1; We stop right away &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F512; Have to finish &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F504; Tell me more</div>
+      </div>
+    </section>
+    <section class="lp-card" aria-labelledby="s5-title">
+      <h3 class="lp-step-title" id="s5-title">Step 5: Your Choice (Pick What You Want Right Now)</h3>
+      <div class="lp-choice-list">
+        <div class="lp-choice">&#9744; &#x2705; YES — I want to join this study</div>
+        <div class="lp-choice">&#9744; &#x1F914; THINK ABOUT IT — I want more time</div>
+        <div class="lp-choice">&#9744; &#x2753; LEARN MORE — I have questions</div>
+        <div class="lp-choice">&#9744; &#x274C; NO — I do not want to join</div>
+      </div>
+    </section>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Matte Laminated &bull; Dry-Erase Circle / Point</span>
+    <span>Standardized Replica of App Screen 1B</span>
+  </footer>
+</article>
+
+<!-- SHEET 2 FRONT — SCREEN 1C -->
+<article class="screen-sheet" aria-label="Screen 1C: Test Explanations and Screenings 1 to 3 Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Study Test Guide &amp; Screenings (1–3)</h2>
+      <span class="std-badge">SCREEN 1C &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <section class="test-block-lp">
+      <div class="test-block-header">&#x1F4F1; 1. Tablet or Picture Games (10–20 Minutes)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> Look at pictures, listen to sounds, or tap choices on a tablet screen. Breaks anytime.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> No physical pain or touching; eyes or brain may feel tired from paying attention.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Saved under a secret study code (without your name) to study thinking and problem solving.</div>
+      <div class="screen-box-lp">
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Flashing lights trigger seizures/headaches? &nbsp;|&nbsp; &#9744; Yes &#9744; No Need glasses, large print, or switch/eye-gaze?
+      </div>
+    </section>
+    <section class="test-block-lp">
+      <div class="test-block-header">&#x1FA7A; 2. Vital Signs — Cuff Squeeze &amp; Temperature (2–3 Minutes)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> Soft cuff puffs up on upper arm for 30 seconds; thermometer touches forehead or ear (shown first).</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> Tight, firm squeeze on upper arm for 30 seconds, soft machine hum, and cool quick touch.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Recorded under a secret code to make sure heart rate, blood pressure, and temperature stay safe.</div>
+      <div class="screen-box-lp">
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Arm we must NOT squeeze (port/injury)? &nbsp;|&nbsp; &#9744; Yes &#9744; No Prefer forehead scan over ear thermometer?
+      </div>
+    </section>
+    <section class="test-block-lp">
+      <div class="test-block-header">&#x1FA79; 3. Finger Poke or Blood Draw (3–5 Minutes)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> Clean skin with cool wipe, tiny sterile poke or thin tube collects a small blood sample, then bandage.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> Cold wet wipe, quick sharp pinch for 1–2 seconds, then gentle pressure; mild bruise may last a day.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Coded (never your name) for health markers or DNA; separate choice if leftovers are discarded or banked.</div>
+      <div class="screen-box-lp">
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Blood thinners / bleeding disorder? &nbsp;|&nbsp; &#9744; Yes &#9744; No Latex/tape/wipe allergy? &nbsp;|&nbsp; &#9744; Yes &#9744; No Past fainting or restricted arm?
+      </div>
+    </section>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Circle Yes/No With Dry-Erase Marker Before Procedures</span>
+    <span>Standardized Replica of App Screen 1C</span>
+  </footer>
+</article>
+
+<!-- SHEET 2 BACK — SCREEN 1D -->
+<article class="screen-sheet" aria-label="Screen 1D: Test Explanations and Screenings 4 to 6 Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Study Test Guide &amp; Screenings (4–6)</h2>
+      <span class="std-badge">SCREEN 1D &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <section class="test-block-lp">
+      <div class="test-block-header">&#x1F9EA; 4. Saliva Cheek Swab (1–2 Minutes)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> After 15–30 minutes without food or drink, gently rub a soft sponge stick inside cheek for 15–30 seconds.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> No poke or pain; soft sponge feels dry, tickly, or funny against cheek and gums.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Coded without your name for stress markers or DNA (protected by GINA); you choose if leftovers are kept.</div>
+      <div class="screen-box-lp">
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Food, drink (except water), gum, or toothbrushing in past 30 min? &nbsp;|&nbsp; &#9744; Yes &#9744; No Mouth sores or sponge allergy?
+      </div>
+    </section>
+    <section class="test-block-lp">
+      <div class="test-block-header">&#x1F9F2; 5. MRI / Brain Scan Camera (15–30 Minutes — ACR Implant Screen)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> Remove all metal, wear earplugs/headphones, lie still on padded bed inside open magnet tunnel; two-way mic on.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> No X-rays or pain, but loud knocking/beeping sounds, snug tunnel space, and stiffness from lying still.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Saved under a secret code to learn how the brain works (research scan, not medical checkup).</div>
+      <div class="screen-box-lp">
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Pacemaker, cochlear implant, neurostimulator, or shunt? &nbsp;|&nbsp; &#9744; Yes &#9744; No Surgery clips, plates, screws, stents, wires, braces, or eye metal? &nbsp;|&nbsp; &#9744; Yes &#9744; No Med patch, piercings, claustrophobia, or chance of pregnancy?
+      </div>
+    </section>
+    <section class="test-block-lp">
+      <div class="test-block-header">&#x1F3A7; 6. EEG Head Sensor Cap (15–30 Minutes)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> Soft stretchy cap or button stickers with warm salt-water sponges or gel placed on head while watching/resting.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> Snug swim cap with cool, wet sponges or gel on scalp; zero shock or pain.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Records brain's natural electrical waves under a secret code to see responses to sights and sounds.</div>
+      <div class="screen-box-lp">
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Scalp cuts/sores or allergy to saline, gel, or latex/elastic? &nbsp;|&nbsp; &#9744; Yes &#9744; No Braids, hair clips, or hearing aids needing care?
+      </div>
+    </section>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Any "Yes" Answer Requires Clinician Review Before Starting</span>
+    <span>Standardized Replica of App Screen 1D</span>
+  </footer>
+</article>
+
+<!-- SHEET 3 FRONT — SCREEN 2A -->
+<article class="screen-sheet" aria-label="Screen 2A: Participant Clinical Study Sentences Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Tab 2: Clinical Study Sentences</h2>
+      <span class="std-badge">SCREEN 2A &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <div class="sentence-grid-lp" role="group" aria-label="Participant Study Sentences">
+      <div class="sentence-bar-lp"><span>&#x1F440;</span><span>Show me the tool first</span></div>
+      <div class="sentence-bar-lp"><span>&#x270B;</span><span>I need a break</span></div>
+      <div class="sentence-bar-lp"><span>&#x2753;</span><span>I have a question</span></div>
+      <div class="sentence-bar-lp"><span>&#x1F4AC;</span><span>Ask me yes or no questions</span></div>
+      <div class="sentence-bar-lp"><span>&#x1F915;</span><span>Something hurts or feels weird</span></div>
+      <div class="sentence-bar-lp"><span>&#x1F50A;</span><span>It is too loud or too bright</span></div>
+      <div class="sentence-bar-lp"><span>&#x1F3C1;</span><span>I am all done for today</span></div>
+      <div class="sentence-bar-lp"><span>&#x1F6BB;</span><span>I need the bathroom</span></div>
+    </div>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Wait 10–15 Seconds Silently After Pointing</span>
+    <span>Standardized Replica of App Screen 2A</span>
+  </footer>
+</article>
+
+<!-- SHEET 3 BACK — SCREEN 2B -->
+<article class="screen-sheet" aria-label="Screen 2B: Participant Core Communication Board Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Tab 2: Core Communication Board</h2>
+      <span class="std-badge">SCREEN 2B &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <div class="core-grid-lp" role="group" aria-label="Core 12 Communication Tiles">
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x2705;</div><div class="core-label-lp">Yes</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x274C;</div><div class="core-label-lp">No</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F6D1;</div><div class="core-label-lp">Stop</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x23F8;&#xFE0F;</div><div class="core-label-lp">Wait</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F440;</div><div class="core-label-lp">Show Me</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F91D;</div><div class="core-label-lp">Help</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F914;</div><div class="core-label-lp">Think</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F3A7;</div><div class="core-label-lp">Quiet</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F4A7;</div><div class="core-label-lp">Water</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F6BD;</div><div class="core-label-lp">Bathroom</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F44D;</div><div class="core-label-lp">Ready</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F3C1;</div><div class="core-label-lp">All Done</div></div>
+    </div>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Identical Tile Order to Digital App Quick Study Board</span>
+    <span>Standardized Replica of App Screen 2B</span>
+  </footer>
+</article>
+
+<!-- SHEET 4 FRONT — SCREEN 2C -->
+<article class="screen-sheet" aria-label="Screen 2C: Real-Time Body and Sensory Check Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Tab 2: Body Check &amp; Full Board Words</h2>
+      <span class="std-badge">SCREEN 2C &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <section class="lp-card" aria-labelledby="somatic-heading">
+      <h3 class="lp-step-title" id="somatic-heading">Real-Time Body &amp; Sensory Check (Circle Where + What You Feel)</h3>
+      <div class="somatic-two-col">
+        <div>
+          <div class="lp-question">1. Where on your body?</div>
+          <div class="somatic-item">&#9744; &#x1F9E0; Head</div>
+          <div class="somatic-item">&#9744; &#x1F442; Ears</div>
+          <div class="somatic-item">&#9744; &#x1F440; Eyes</div>
+          <div class="somatic-item">&#9744; &#x1F4AA; Arm / Hand</div>
+          <div class="somatic-item">&#9744; &#x1FAC1; Chest</div>
+          <div class="somatic-item">&#9744; &#x1F922; Stomach</div>
+          <div class="somatic-item">&#9744; &#x1F9B5; Leg / Foot</div>
+          <div class="somatic-item">&#9744; &#x1F9CD; Whole Body</div>
+        </div>
+        <div>
+          <div class="lp-question">2. How does it feel right now?</div>
+          <div class="somatic-item">&#9744; &#x26A1; Hurts / Pinches</div>
+          <div class="somatic-item">&#9744; &#x1F5DC;&#xFE0F; Tight / Squeeze</div>
+          <div class="somatic-item">&#9744; &#x1FAB6; Itchy / Tingly</div>
+          <div class="somatic-item">&#9744; &#x1F4AB; Dizzy / Sick</div>
+          <div class="somatic-item">&#9744; &#x1F50A; Too Loud</div>
+          <div class="somatic-item">&#9744; &#x2600;&#xFE0F; Too Bright</div>
+          <div class="somatic-item">&#9744; &#x1F30A; Overwhelmed</div>
+          <div class="somatic-item">&#9744; &#x2705; Feels Okay</div>
+        </div>
+      </div>
+    </section>
+    <div class="extended-grid-lp" role="group" aria-label="Full Board Extended Study Tiles">
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1FA7A;</div><div class="core-label-lp">Vital Signs</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1FA79;</div><div class="core-label-lp">Blood Draw</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F9EA;</div><div class="core-label-lp">Saliva Swab</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F9F2;</div><div class="core-label-lp">MRI Scan</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F3A7;</div><div class="core-label-lp">EEG Cap</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F4F1;</div><div class="core-label-lp">Tablet Game</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F630;</div><div class="core-label-lp">Nervous</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F504;</div><div class="core-label-lp">Repeat</div></div>
+    </div>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Wipe Clean With Alcohol Pad Between Visits</span>
+    <span>Standardized Replica of App Screen 2C</span>
+  </footer>
+</article>
+
+<!-- SHEET 4 BACK — SCREEN 3 -->
+<article class="screen-sheet" aria-label="Screen 3: Staff and Parent Dual-Device Modeling Board Large Print">
+  <div>
+    <header class="std-header teal">
+      <h2 class="std-title">PRISM-ACCESS &bull; Tab 3: Staff &amp; Parent Modeling Board</h2>
+      <span class="std-badge">SCREEN 3 &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <div class="sentence-grid-lp" style="gap:7px;margin-bottom:10px;" role="group" aria-label="Staff and Parent Prompts">
+      <div class="sentence-bar-lp teal" style="padding:8px 12px;font-size:15pt;"><span>&#x1F5E3;&#xFE0F;</span><span>I am speaking directly to you. Take your time.</span></div>
+      <div class="sentence-bar-lp teal" style="padding:8px 12px;font-size:15pt;"><span>&#x1F440;</span><span>First I will show you on my hand, then you decide.</span></div>
+      <div class="sentence-bar-lp teal" style="padding:8px 12px;font-size:15pt;"><span>&#x23F3;</span><span>I will wait ten seconds so you have plenty of time.</span></div>
+      <div class="sentence-bar-lp teal" style="padding:8px 12px;font-size:15pt;"><span>&#x1F6D1;</span><span>You can tap STOP anytime and we will pause right away.</span></div>
+      <div class="sentence-bar-lp teal" style="padding:8px 12px;font-size:15pt;"><span>&#x1F4AC;</span><span>Let's do one yes or no question at a time.</span></div>
+      <div class="sentence-bar-lp teal" style="padding:8px 12px;font-size:15pt;"><span>&#x1F3A7;</span><span>Would you like headphones or dimmer lights?</span></div>
+    </div>
+    <div class="extended-grid-lp" role="group" aria-label="Staff and Parent Core Modeling Tiles">
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F440;</div><div class="core-label-lp">Look First</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x23F3;</div><div class="core-label-lp">No Rush</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">1&#xFE0F;&#x20E3;</div><div class="core-label-lp">First / Then</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F6D1;</div><div class="core-label-lp">Your Stop</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F44F;</div><div class="core-label-lp">Thank You</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F33F;</div><div class="core-label-lp">Break?</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F9ED;</div><div class="core-label-lp">Your Choice</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F3C1;</div><div class="core-label-lp">Step Done</div></div>
+    </div>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Model Here — Never Take Participant's Personal AAC</span>
+    <span>Standardized Replica of App Screen 3</span>
+  </footer>
+</article>
+
+<script>
+  function setPaperSize(mode) {
+    const isTabloid = mode === "tabloid";
+    document.body.classList.toggle("tabloid-mode", isTabloid);
+    document.getElementById("btnLetter").classList.toggle("active", !isTabloid);
+    document.getElementById("btnTabloid").classList.toggle("active", isTabloid);
+
+    let styleTag = document.getElementById("dynamicPageRule");
+    if (!styleTag) {
+      styleTag = document.createElement("style");
+      styleTag.id = "dynamicPageRule";
+      document.head.appendChild(styleTag);
+    }
+    styleTag.textContent = isTabloid
+      ? "@page { size: 11in 17in portrait; margin: 0; }"
+      : "@page { size: letter portrait; margin: 0; }";
+  }
+<\/script>
+</body>
+</html>`;
+
+  const STUDY_TESTS = [
+    {
+      id: "tablet",
+      icon: "📱",
+      shortName: "Tablet Games",
+      procLabel: "Tablet or picture games",
+      duration: "Typical time: 10–20 minutes (breaks anytime)",
+      defaultActive: true,
+      whatHappens: "You will look at pictures, listen to sounds, or tap choices on a touchscreen tablet or computer. Staff will show you a practice example first, and you can take breaks whenever you want.",
+      whatFeel: "There is no physical pain or touching. Your eyes or brain might feel a little tired or bored from paying attention, and some games might feel tricky or repetitive.",
+      howUsed: "If you and your family say yes, your scores and tap times are saved under a secret study code (without your name) so scientists can learn how people think, see, or solve problems. You can also choose whether coded scores may be kept for future approved studies.",
+      screenings: [
+        { q: "Have flashing lights or fast screen movement ever caused seizures or severe headaches?", flagOn: "Yes" },
+        { q: "Do you need glasses, large print, higher contrast, or switch/eye-gaze access?", flagOn: "Yes" }
+      ]
+    },
+    {
+      id: "vitals",
+      icon: "🩺",
+      shortName: "Vital Signs",
+      procLabel: "Vital signs (cuff squeeze and temperature)",
+      duration: "Typical time: 2–3 minutes",
+      defaultActive: true,
+      whatHappens: "A nurse or coordinator will wrap a soft cloth cuff around your upper arm, press a button so it puffs up for about 30 seconds, and gently touch a thermometer to your forehead or ear. We will show you how the cuff works on our arm first.",
+      whatFeel: "The arm cuff will give your upper arm a tight, firm hug or squeeze for half a minute and then let go. The machine makes a soft whirring sound, and the thermometer feels cool and quick on your skin.",
+      howUsed: "Your heart rate, blood pressure, and temperature numbers are written down under a secret study code to check that your body is safe and healthy during the visit. Researchers only record and use these numbers if you allow it.",
+      screenings: [
+        { q: "Is there an arm we must NOT squeeze with the cuff (such as a medical port, shunt, or sore arm)?", flagOn: "Yes" },
+        { q: "Do you prefer a forehead touch scan instead of an ear thermometer?", flagOn: "Yes" }
+      ]
+    },
+    {
+      id: "blood",
+      icon: "🩹",
+      shortName: "Blood Draw",
+      procLabel: "Quick finger poke or blood draw",
+      duration: "Typical time: 3–5 minutes",
+      defaultActive: false,
+      whatHappens: "A trained clinician cleans a small spot on your finger or arm with a cool wet wipe, uses a tiny sterile poke or thin tube to collect a small amount of blood (within strict child and adult safety limits), and puts a bandage on right away.",
+      whatFeel: "The cleaning wipe feels cold and wet. You will feel a quick, sharp pinch or sting for 1 to 2 seconds, followed by gentle pressure with a cotton ball. A small bruise or mild soreness might last a day.",
+      howUsed: "If you and your family give permission, your blood sample is labeled with a secret code number (never your name) and tested in a lab to measure health markers, proteins, or DNA/genes. You get a separate choice on whether any leftover blood is thrown away after this study or kept in a locked biobank for future ethics-approved research.",
+      screenings: [
+        { q: "Do you take blood-thinning medicine (like warfarin or aspirin) or have a bleeding/clotting disorder?", flagOn: "Yes" },
+        { q: "Are you allergic to latex, bandage tape/adhesives, or skin wipes (alcohol or chlorhexidine)?", flagOn: "Yes" },
+        { q: "Have you ever felt dizzy, sweaty, or fainted during a blood draw (so we can let you lie down)?", flagOn: "Yes" },
+        { q: "Is there an arm we must NOT use for a blood draw?", flagOn: "Yes" }
+      ]
+    },
+    {
+      id: "saliva",
+      icon: "🧪",
+      shortName: "Saliva Swab",
+      procLabel: "Saliva cheek swab",
+      duration: "Typical time: 1–2 minutes",
+      defaultActive: false,
+      whatHappens: "You will not eat, drink, or chew gum for 15 to 30 minutes before the swab. Then you or a staff member will gently rub a soft cotton-like sponge stick along the inside of your cheek for 15 to 30 seconds and put it in a tube.",
+      whatFeel: "There is no poke or pain at all. The soft sponge feels dry, tickly, or slightly funny rubbing against the inside of your cheek and gums.",
+      howUsed: "With your permission, scientists use cells from your saliva—labeled only with a secret study code—to study body chemistry, stress markers, or DNA/genes without needing a blood draw. Under federal privacy law (GINA) and IRB rules, coded genetic data stays locked, and you choose whether leftover saliva is destroyed or saved for future research.",
+      screenings: [
+        { q: "Have you eaten food, drunk anything besides plain water, chewed gum, or brushed teeth in the past 30 minutes?", flagOn: "Yes" },
+        { q: "Do you have any mouth sores, loose teeth, or allergies to cotton/sponge swabs?", flagOn: "Yes" }
+      ]
+    },
+    {
+      id: "mri",
+      icon: "🧲",
+      shortName: "MRI / Brain Scan",
+      procLabel: "Loud MRI or brain scan camera",
+      duration: "Typical time: 15–30 minutes (ACR Implant & Metal Screen)",
+      defaultActive: false,
+      whatHappens: "First we check that you have no metal on your clothes or body. You will wear soft earplugs or headphones, lie down on a padded bed that slides into a large open tunnel, and lie very still while a giant magnet takes pictures of your brain. You can talk to staff through a microphone the whole time.",
+      whatFeel: "The MRI magnet does not touch you or hurt, and uses no X-rays. However, the camera makes very loud knocking, thumping, and beeping noises (even with headphones), the tunnel feels snug, and lying still can feel boring or stiff.",
+      howUsed: "If allowed in your consent, the 3D pictures of your brain are saved under a secret study code so researchers can learn how the brain works and develops. These are research pictures—not a regular hospital medical checkup—and coded images are shared with other approved scientists only if you say yes.",
+      screenings: [
+        { q: "Do you have a pacemaker, defibrillator, cochlear implant, neurostimulator, or programmable brain shunt?", flagOn: "Yes" },
+        { q: "Have you ever had surgery with metal aneurysm clips, plates, screws, stents, wires, or metal braces?", flagOn: "Yes" },
+        { q: "Have you ever had metal fragments in your eyes/body, or wear medication patches, piercings, or metallic hair items?", flagOn: "Yes" },
+        { q: "Do you feel scared in tight spaces (claustrophobia) or have trouble lying still on your back?", flagOn: "Yes" },
+        { q: "Is there any chance you could be pregnant?", flagOn: "Yes" }
+      ]
+    },
+    {
+      id: "eeg",
+      icon: "🎧",
+      shortName: "EEG Sensor Cap",
+      procLabel: "Head sensor cap (EEG)",
+      duration: "Typical time: 15–30 minutes",
+      defaultActive: false,
+      whatHappens: "Staff will place a soft stretchy cap—or small button stickers with warm salt-water sponges or gel—on your head while you watch a screen or rest quietly. The sensors simply listen to your brain's natural tiny electrical signals.",
+      whatFeel: "Putting the cap on feels like a snug swim cap, and the sponges or gel feel cool and wet on your hair and scalp. It does not shock you or hurt at all, though the chin strap or gel may feel sticky until wiped off.",
+      howUsed: "Your brain-wave patterns are recorded under a secret code number so scientists can see how the brain responds to sounds, pictures, or rest. Data is used strictly for the approved science study you agreed to, and you can stop the recording at any moment.",
+      screenings: [
+        { q: "Do you have any cuts, sores, or skin sensitivities on your head or scalp?", flagOn: "Yes" },
+        { q: "Are you allergic to saline/salt water, conductive electrode gel, or latex/elastic straps?", flagOn: "Yes" },
+        { q: "Do you wear braids, extensions, hair clips, or hearing aids that need gentle placement?", flagOn: "Yes" }
+      ]
+    }
+  ];
+
+  const PARTICIPANT_SENTENCES = [
+    { icon: "👀", text: "Show me the tool first" },
+    { icon: "✋", text: "I need a break" },
+    { icon: "❓", text: "I have a question" },
+    { icon: "💬", text: "Ask me yes or no questions" },
+    { icon: "🤕", text: "Something hurts or feels weird" },
+    { icon: "🔊", text: "It is too loud or too bright" },
+    { icon: "🏁", text: "I am all done for today" },
+    { icon: "🚻", text: "I need the bathroom" }
+  ];
+
+  const CORE_TILES = [
+    { icon: "✅", label: "Yes" },
+    { icon: "❌", label: "No" },
+    { icon: "🛑", label: "Stop" },
+    { icon: "⏸️", label: "Wait" },
+    { icon: "👀", label: "Show Me" },
+    { icon: "🤝", label: "Help" },
+    { icon: "🤔", label: "Think" },
+    { icon: "🎧", label: "Quiet" },
+    { icon: "💧", label: "Water" },
+    { icon: "🚽", label: "Bathroom" },
+    { icon: "👍", label: "Ready" },
+    { icon: "🏁", label: "All Done" }
+  ];
+
+  const EXTENDED_TILES = [
+    { icon: "🩺", label: "Vital Signs" },
+    { icon: "🩹", label: "Blood Draw" },
+    { icon: "🧪", label: "Saliva Swab" },
+    { icon: "🧲", label: "MRI Scan" },
+    { icon: "🎧", label: "EEG Cap" },
+    { icon: "📱", label: "Tablet Game" },
+    { icon: "😰", label: "Nervous" },
+    { icon: "🔄", label: "Repeat" }
+  ];
+
+  const BODY_ZONES = ["🧠 Head", "👂 Ears", "👀 Eyes", "💪 Arm / Hand", "🫁 Chest", "🤢 Stomach", "🦵 Leg / Foot", "🧍 Whole Body"];
+  const SENSATIONS = ["⚡ Hurts / Pinches", "🗜️ Tight / Squeeze", "🪶 Itchy / Tingly", "💫 Dizzy / Sick", "🔊 Too Loud", "☀️ Too Bright", "🌊 Overwhelmed", "✅ Feels Okay"];
+
+  const STAFF_SENTENCES = [
+    { icon: "🗣️", text: "I am speaking directly to you. Take your time." },
+    { icon: "👀", text: "First I will show you on my hand, then you decide." },
+    { icon: "⏳", text: "I will wait ten seconds so you have plenty of time." },
+    { icon: "🛑", text: "You can tap STOP anytime and we will pause right away." },
+    { icon: "💬", text: "Let's do one yes or no question at a time." },
+    { icon: "🎧", text: "Would you like headphones or dimmer lights?" }
+  ];
+
+  const STAFF_TILES = [
+    { icon: "👀", label: "Look First" },
+    { icon: "⏳", label: "No Rush" },
+    { icon: "1️⃣", label: "First / Then" },
+    { icon: "🛑", label: "Your Stop" },
+    { icon: "👏", label: "Thank You" },
+    { icon: "🌿", label: "Break?" },
+    { icon: "🧭", label: "Your Choice" },
+    { icon: "🏁", label: "Step Done" }
+  ];
+
+  const state = {
+    voiceOn: true,
+    fullBoard: false,
+    activeProcedures: { tablet: true, vitals: true, blood: false, saliva: false, mri: false, eeg: false },
+    consentSteps: {},
+    finalDecision: "Not recorded yet",
+    selectedBodyZone: "",
+    selectedSensation: "",
+    screeningAnswers: {},
+    events: []
+  };
+
+  let currentModalTestId = null;
+  let waitTimerInterval = null;
+
+  function timestampNow() {
+    return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  }
+
+  function logEvent(type, detail) {
+    state.events.push(`[${timestampNow()}] ${type}: ${detail}`);
+    updateAuditPreview();
+  }
+
+  function speakText(text) {
+    if (!state.voiceOn || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function toggleVoice() {
+    state.voiceOn = !state.voiceOn;
+    const btn = document.getElementById("voiceToggleBtn");
+    btn.textContent = state.voiceOn ? "🔊 Voice: ON" : "🔇 Voice: OFF";
+    btn.classList.toggle("active", state.voiceOn);
+  }
+
+  function toggleLargeText() {
+    document.body.classList.toggle("large-text");
+    document.getElementById("largeTextBtn").classList.toggle("active");
+  }
+
+  function toggleContrast() {
+    document.body.classList.toggle("high-contrast");
+    document.getElementById("contrastBtn").classList.toggle("active");
+  }
+
+  function switchTab(tabKey) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabKey));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabKey}`));
+  }
+
+  function triggerAutonomySignal(label, msg) {
+    document.getElementById("autonomyModalTitle").textContent = label;
+    document.getElementById("autonomyModalBody").textContent = msg;
+    document.getElementById("autonomyModal").classList.add("open");
+    speakText(msg);
+    logEvent("AUTONOMY_BAR_PRESSED", `${label} — "${msg}"`);
+  }
+
+  function closeAutonomyModal() {
+    document.getElementById("autonomyModal").classList.remove("open");
+  }
+
+  function startWaitTimer(seconds) {
+    clearInterval(waitTimerInterval);
+    const strip = document.getElementById("waitTimerStrip");
+    const label = document.getElementById("waitTimerLabel");
+    const fill = document.getElementById("waitTimerFill");
+    let remaining = seconds;
+    strip.classList.add("visible");
+    label.textContent = `Silent Wait Rule Active: ${remaining}s remaining (do not repeat question)`;
+    fill.style.width = "100%";
+    logEvent("SILENT_WAIT_TIMER", `${seconds}s started`);
+
+    waitTimerInterval = setInterval(() => {
+      remaining--;
+      if (remaining <= 0) {
+        clearInterval(waitTimerInterval);
+        label.textContent = "Silent Wait Complete — Ready for participant response";
+        fill.style.width = "0%";
+        setTimeout(() => strip.classList.remove("visible"), 2500);
+      } else {
+        label.textContent = `Silent Wait Rule Active: ${remaining}s remaining (do not repeat question)`;
+        fill.style.width = `${(remaining / seconds) * 100}%`;
+      }
+    }, 1000);
+  }
+
+  function stopWaitTimer() {
+    clearInterval(waitTimerInterval);
+    document.getElementById("waitTimerStrip").classList.remove("visible");
+  }
+
+  function renderProcedures() {
+    const grid = document.getElementById("procedureGrid");
+    grid.innerHTML = "";
+    const activeNames = [];
+
+    STUDY_TESTS.forEach(t => {
+      const isInc = !!state.activeProcedures[t.id];
+      if (isInc) activeNames.push(t.shortName);
+
+      const card = document.createElement("div");
+      card.className = "proc-card" + (isInc ? " included" : "");
+      card.innerHTML = `
+        <div class="proc-top">
+          <span>${t.icon} ${t.shortName}</span>
+          <span style="font-size:0.74rem;color:${isInc ? "var(--navy)" : "var(--muted)"};">${isInc ? "TODAY" : "Not Today"}</span>
+        </div>
+        <div class="proc-actions">
+          <button type="button" class="pill-toggle ${isInc ? "on" : ""}" onclick="toggleProcedure('${t.id}')">${isInc ? "✓ Included" : "+ Include"}</button>
+          <button type="button" class="pill-learn" onclick="openTestModal('${t.id}')">ℹ️ Learn &amp; Screen</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    document.getElementById("activeStepsSummary").textContent = activeNames.length
+      ? `Today's active steps: ${activeNames.join(", ")}. We will show you each tool on a model first.`
+      : "No procedures toggled on yet. Toggle on today's steps above and we will show each tool first.";
+  }
+
+  function toggleProcedure(id) {
+    state.activeProcedures[id] = !state.activeProcedures[id];
+    renderProcedures();
+    updateAuditPreview();
+  }
+
+  function recordConsentStep(stepNum, choiceText, outcome, btnEl) {
+    const container = document.getElementById(`step${stepNum}Choices`);
+    container.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected-good", "selected-retry"));
+    btnEl.classList.add(outcome === "good" ? "selected-good" : "selected-retry");
+
+    const reteach = document.getElementById(`reteach-${stepNum}`);
+    if (outcome === "retry") {
+      reteach.classList.add("visible");
+      speakText(reteach.textContent);
+    } else {
+      reteach.classList.remove("visible");
+      speakText("Great. " + choiceText);
+    }
+
+    state.consentSteps[stepNum] = `${choiceText} (${outcome === "good" ? "Verified" : "Re-Teach Triggered"})`;
+    logEvent(`CONSENT_STEP_${stepNum}`, state.consentSteps[stepNum]);
+  }
+
+  function recordFinalDecision(choiceText, outcome, btnEl) {
+    const container = document.getElementById("step5Choices");
+    container.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected-good", "selected-retry", "selected-no"));
+    btnEl.classList.add(outcome === "good" ? "selected-good" : (outcome === "no" ? "selected-no" : "selected-retry"));
+    state.finalDecision = choiceText;
+    document.getElementById("finalDecisionBadge").textContent = choiceText;
+    speakText(choiceText);
+    logEvent("FINAL_ASSENT_CONSENT_DECISION", choiceText);
+  }
+
+  function renderParticipantBoard() {
+    const sList = document.getElementById("participantSentences");
+    sList.innerHTML = "";
+    PARTICIPANT_SENTENCES.forEach(item => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "sentence-btn";
+      b.innerHTML = `<span style="font-size:1.35rem;">${item.icon}</span><span>${item.text}</span>`;
+      b.onclick = () => {
+        document.getElementById("participantSpeechOut").textContent = item.text;
+        speakText(item.text);
+        logEvent("PARTICIPANT_SENTENCE", item.text);
+      };
+      sList.appendChild(b);
+    });
+
+    const tGrid = document.getElementById("participantTilesGrid");
+    tGrid.innerHTML = "";
+    const tiles = state.fullBoard ? CORE_TILES.concat(EXTENDED_TILES) : CORE_TILES;
+    tiles.forEach(t => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "comm-tile-btn";
+      b.innerHTML = `<span class="tile-emoji">${t.icon}</span><span class="tile-label">${t.label}</span>`;
+      b.onclick = () => {
+        document.getElementById("participantSpeechOut").textContent = t.label;
+        speakText(t.label);
+        logEvent("PARTICIPANT_TILE", t.label);
+      };
+      tGrid.appendChild(b);
+    });
+
+    const bGrid = document.getElementById("bodyZoneGrid");
+    bGrid.innerHTML = "";
+    BODY_ZONES.forEach(z => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "som-btn" + (state.selectedBodyZone === z ? " selected" : "");
+      b.textContent = z;
+      b.onclick = () => {
+        state.selectedBodyZone = z;
+        renderParticipantBoard();
+        speakSomaticSelection();
+      };
+      bGrid.appendChild(b);
+    });
+
+    const sensGrid = document.getElementById("sensationGrid");
+    sensGrid.innerHTML = "";
+    SENSATIONS.forEach(s => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "som-btn" + (state.selectedSensation === s ? " selected" : "");
+      b.textContent = s;
+      b.onclick = () => {
+        state.selectedSensation = s;
+        renderParticipantBoard();
+        speakSomaticSelection();
+      };
+      sensGrid.appendChild(b);
+    });
+  }
+
+  function toggleFullBoard() {
+    state.fullBoard = !state.fullBoard;
+    document.getElementById("boardModeToggle").textContent = state.fullBoard ? "Show Quick Board (12 Tiles)" : "Show Full Board (+8 Words)";
+    document.getElementById("boardModeLabel").textContent = state.fullBoard ? "Full Study Board (20 Tiles)" : "Quick Study Board (12 Core Tiles)";
+    renderParticipantBoard();
+  }
+
+  function speakSomaticSelection() {
+    if (!state.selectedBodyZone && !state.selectedSensation) return;
+    const zClean = state.selectedBodyZone.replace(/^[^\w]+/, "");
+    const sClean = state.selectedSensation.replace(/^[^\w]+/, "");
+    const phrase = zClean && sClean ? `My ${zClean} feels ${sClean}` : (zClean ? `Body area: ${zClean}` : `Feeling: ${sClean}`);
+    document.getElementById("participantSpeechOut").textContent = phrase;
+    speakText(phrase);
+    logEvent("SOMATIC_CHECK", phrase);
+  }
+
+  function renderStaffBoard() {
+    const sList = document.getElementById("staffSentences");
+    sList.innerHTML = "";
+    STAFF_SENTENCES.forEach(item => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "sentence-btn teal";
+      b.innerHTML = `<span style="font-size:1.35rem;">${item.icon}</span><span>${item.text}</span>`;
+      b.onclick = () => {
+        document.getElementById("staffSpeechOut").textContent = item.text;
+        speakText(item.text);
+        logEvent("STAFF_PARENT_MODEL", item.text);
+      };
+      sList.appendChild(b);
+    });
+
+    const tGrid = document.getElementById("staffTilesGrid");
+    tGrid.innerHTML = "";
+    STAFF_TILES.forEach(t => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "comm-tile-btn";
+      b.innerHTML = `<span class="tile-emoji">${t.icon}</span><span class="tile-label">${t.label}</span>`;
+      b.onclick = () => {
+        document.getElementById("staffSpeechOut").textContent = t.label;
+        speakText(t.label);
+        logEvent("STAFF_PARENT_TILE", t.label);
+      };
+      tGrid.appendChild(b);
+    });
+  }
+
+  /* Test Explanation & Safety Screening Modal */
+  function renderModalScreenings(test) {
+    const listEl = document.getElementById("modalScreeningsList");
+    const alertEl = document.getElementById("modalScreenAlert");
+    listEl.innerHTML = "";
+    if (!state.screeningAnswers[test.id]) state.screeningAnswers[test.id] = {};
+
+    let hasFlag = false;
+    (test.screenings || []).forEach((item, idx) => {
+      const savedAns = state.screeningAnswers[test.id][idx] || "";
+      if (savedAns === "Yes" || savedAns === "Not Sure") hasFlag = true;
+
+      const wrap = document.createElement("div");
+      wrap.className = "screen-q-item";
+      wrap.innerHTML = `<div class="screen-q-text">${idx + 1}. ${item.q}</div>`;
+
+      const row = document.createElement("div");
+      row.className = "screen-btn-row";
+      ["Yes", "No", "Not Sure"].forEach(opt => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "scr-pill";
+        if (savedAns === opt) {
+          b.classList.add(opt === "Yes" ? "sel-yes" : (opt === "No" ? "sel-no" : "sel-unsure"));
+        }
+        b.textContent = opt === "Yes" ? "⚠️ Yes" : (opt === "No" ? "✅ No" : "❓ Not Sure");
+        b.onclick = () => {
+          state.screeningAnswers[test.id][idx] = opt;
+          logEvent("SAFETY_SCREENING", `${test.shortName} Q${idx + 1} ("${item.q}") -> ${opt}`);
+          renderModalScreenings(test);
+        };
+        row.appendChild(b);
+      });
+      wrap.appendChild(row);
+      listEl.appendChild(wrap);
+    });
+
+    alertEl.classList.toggle("visible", hasFlag);
+  }
+
+  function speakCurrentTestPart(field) {
+    const test = STUDY_TESTS.find(t => t.id === currentModalTestId);
+    if (!test || !test[field]) return;
+    speakText(test[field]);
+  }
+
+  function speakCurrentTestScreenings() {
+    const test = STUDY_TESTS.find(t => t.id === currentModalTestId);
+    if (!test || !test.screenings) return;
+    const text = "Needed safety screening for " + test.shortName + ". " + test.screenings.map((s, i) => `Question ${i + 1}: ${s.q}`).join(" ");
+    speakText(text);
+  }
+
+  function speakCurrentTestAll() {
+    const test = STUDY_TESTS.find(t => t.id === currentModalTestId);
+    if (!test) return;
+    const screenSpeech = (test.screenings || []).map((s, i) => `Question ${i + 1}: ${s.q}`).join(" ");
+    const fullSpeech = `${test.shortName}. First, what is going to happen: ${test.whatHappens} Second, what you might feel: ${test.whatFeel} Third, how it will be used if allowed: ${test.howUsed} Fourth, needed safety screening questions: ${screenSpeech}`;
+    speakText(fullSpeech);
+  }
+
+  function updateModalActiveToggleBtn() {
+    const btn = document.getElementById("modalToggleIncludeBtn");
+    const isInc = !!state.activeProcedures[currentModalTestId];
+    btn.textContent = isInc ? "✓ Included in Today's Visit" : "+ Include in Today's Visit";
+    btn.classList.toggle("on", isInc);
+  }
+
+  function toggleCurrentModalTestInclusion() {
+    if (!currentModalTestId) return;
+    toggleProcedure(currentModalTestId);
+    updateModalActiveToggleBtn();
+  }
+
+  function openTestModal(testId) {
+    const test = STUDY_TESTS.find(t => t.id === testId);
+    if (!test) return;
+    currentModalTestId = testId;
+    document.getElementById("testModalTitle").textContent = `${test.icon} ${test.shortName}`;
+    document.getElementById("testModalDuration").textContent = test.duration;
+    document.getElementById("modalWhatHappens").textContent = test.whatHappens;
+    document.getElementById("modalWhatFeel").textContent = test.whatFeel;
+    document.getElementById("modalHowUsed").textContent = test.howUsed;
+    renderModalScreenings(test);
+    updateModalActiveToggleBtn();
+    document.getElementById("testDetailModal").classList.add("open");
+    logEvent("TEST_EXPLANATION_VIEWED", `${test.shortName} (${test.procLabel})`);
+  }
+
+  function closeTestModal() {
+    document.getElementById("testDetailModal").classList.remove("open");
+  }
+
+  /* 1-Tap Offline Downloads & PWA Manifest */
+  function triggerBlobDownload(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function downloadSelfOffline() {
+    const fullDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    triggerBlobDownload("PRISM_ACCESS_Companion_Offline.html", fullDoc, "text/html;charset=utf-8");
+    logEvent("OFFLINE_DOWNLOAD", "Saved standalone PRISM_ACCESS_Companion_Offline.html");
+  }
+
+  function downloadKit5x7() {
+    triggerBlobDownload("PRISM_ACCESS_Laminated_Kit_5x7.html", EMBEDDED_5X7_KIT_HTML, "text/html;charset=utf-8");
+    logEvent("OFFLINE_DOWNLOAD", "Saved PRISM_ACCESS_Laminated_Kit_5x7.html");
+  }
+
+  function downloadLargePrint() {
+    triggerBlobDownload("PRISM_ACCESS_Large_Print_App_Screens.html", EMBEDDED_LARGE_PRINT_SCREENS_HTML, "text/html;charset=utf-8");
+    logEvent("OFFLINE_DOWNLOAD", "Saved PRISM_ACCESS_Large_Print_App_Screens.html");
+  }
+
+  let deferredInstallPrompt = null;
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+
+  function setupPwaManifest() {
+    const manifest = {
+      name: "PRISM-ACCESS Clinical Research Companion",
+      short_name: "PRISM-ACCESS",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#0f294a",
+      theme_color: "#0f294a"
+    };
+    const link = document.createElement("link");
+    link.rel = "manifest";
+    link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
+    document.head.appendChild(link);
+  }
+
+  function promptPwaInstall() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+    }
+    const box = document.getElementById("pwaHelpBox");
+    box.classList.add("visible");
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  /* IRB Verification Audit Log */
+  function buildIrbAuditReport() {
+    const subj = document.getElementById("passSubjectId").value.trim() || "[Not Entered]";
+    const prot = document.getElementById("passProtocolId").value.trim() || "[Not Entered]";
+    const yesSig = document.getElementById("passYesSignal").value.trim() || "[Not Entered]";
+    const noSig = document.getElementById("passNoSignal").value.trim() || "[Not Entered]";
+    const waitT = document.getElementById("passWaitTime").value;
+    const sens = document.getElementById("passSensory").value.trim() || "[Not Entered]";
+
+    const activeList = STUDY_TESTS.filter(t => state.activeProcedures[t.id]).map(t => t.shortName).join(", ") || "None selected";
+
+    const screenLines = [];
+    STUDY_TESTS.forEach(t => {
+      const ansObj = state.screeningAnswers[t.id] || {};
+      const keys = Object.keys(ansObj);
+      if (keys.length) {
+        screenLines.push(`  [${t.shortName}]`);
+        keys.forEach(k => {
+          const qTxt = t.screenings[k] ? t.screenings[k].q : `Q${Number(k) + 1}`;
+          const val = ansObj[k];
+          const flag = (val === "Yes" || val === "Not Sure") ? " [CLINICIAN REVIEW REQUIRED]" : "";
+          screenLines.push(`    - ${qTxt} -> ${val}${flag}`);
+        });
+      }
+    });
+
+    const lines = [
+      "======================================================================",
+      "PRISM-ACCESS — ACCESSIBLE INFORMED CONSENT & AUTONOMY VERIFICATION LOG",
+      "Tool Suite: PRISM-ACCESS (Leroy's Prism) | Version 1.5.0",
+      "Generated: " + new Date().toLocaleString(),
+      "======================================================================",
+      "",
+      "1. PROTOCOL & COMMUNICATION PASSPORT:",
+      `  Subject ID / Initials : ${subj}`,
+      `  Protocol / IRB Number : ${prot}`,
+      `  Today's Active Steps  : ${activeList}`,
+      `  Participant YES Cue   : ${yesSig}`,
+      `  Participant NO/STOP   : ${noSig}`,
+      `  Minimum Wait Time     : ${waitT}`,
+      `  Sensory Accommodations: ${sens}`,
+      "",
+      "2. CHUNK-AND-CHECK INFORMED CONSENT / ASSENT VERIFICATION:",
+      `  Step 1 (Study Purpose): ${state.consentSteps[1] || "Pending"}`,
+      `  Step 2 (Visit Steps)  : ${state.consentSteps[2] || "Pending"}`,
+      `  Step 3 (Risks/Time)   : ${state.consentSteps[3] || "Pending"}`,
+      `  Step 4 (Right to Stop): ${state.consentSteps[4] || "Pending"}`,
+      `  Step 5 Final Choice   : ${state.finalDecision}`,
+      "",
+      "3. TEST SAFETY & ELIGIBILITY SCREENING RESPONSES:",
+      ...(screenLines.length ? screenLines : ["  (No procedure screening questions answered yet)"]),
+      "",
+      "4. TIMESTAMPED SESSION & AUTONOMY LOG:",
+      ...(state.events.length ? state.events.map(e => "  " + e) : ["  (Session initialized — awaiting events)"])
+    ];
+    return lines.join("\n");
+  }
+
+  function updateAuditPreview() {
+    const el = document.getElementById("auditLogPreview");
+    if (el) el.textContent = buildIrbAuditReport();
+  }
+
+  function downloadIrbLog() {
+    const subj = (document.getElementById("passSubjectId").value.trim() || "Session").replace(/[^a-zA-Z0-9_-]/g, "_");
+    triggerBlobDownload(`PRISM_ACCESS_IRB_Verification_${subj}.txt`, buildIrbAuditReport(), "text/plain;charset=utf-8");
+    logEvent("IRB_LOG_EXPORTED", `PRISM_ACCESS_IRB_Verification_${subj}.txt`);
+  }
+
+  setupPwaManifest();
+  renderProcedures();
+  renderParticipantBoard();
+  renderStaffBoard();
+  logEvent("SESSION_STARTED", "PRISM-ACCESS v1.5.0 Offline Clinical Research Companion initialized");
+</script>
+
+</body></html>

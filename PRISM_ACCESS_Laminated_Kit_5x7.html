@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRISM-ACCESS — 5x7 Double-Sided Laminated Clinical Research Inclusion Kit</title>
+<style>
+  :root {
+    --navy: #0f294a;
+    --teal: #0b5e56;
+    --amber: #8a3b00;
+    --crimson: #991b1b;
+    --ink: #0f172a;
+    --muted: #334155;
+    --border: #475569;
+    --tint-blue: #eff6ff;
+    --tint-teal: #f0fdfa;
+    --tint-amber: #fffbeb;
+    --tint-red: #fef2f2;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { margin: 0; padding: 20px; background: #e2e8f0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); line-height: 1.3; }
+  .print-toolbar { max-width: 7.5in; margin: 0 auto 20px; background: #ffffff; border: 2px solid var(--navy); border-radius: 12px; padding: 14px 18px; }
+  .toolbar-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .print-toolbar h1 { font-size: 1rem; margin: 0 0 4px; color: var(--navy); }
+  .print-toolbar p { font-size: 0.82rem; margin: 0; color: var(--muted); }
+  .qr-config { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; padding-top: 10px; border-top: 1px solid #cbd5e1; }
+  @media (max-width: 640px) { .toolbar-top, .qr-config { grid-template-columns: 1fr; display: grid; } }
+  .qr-config label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .qr-config input { width: 100%; padding: 7px 9px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 0.82rem; }
+  .print-btn { background: var(--navy); color: #ffffff; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 700; font-size: 0.88rem; cursor: pointer; white-space: nowrap; }
+  .update-btn { background: var(--teal); color: #ffffff; border: none; border-radius: 7px; padding: 8px 12px; font-weight: 700; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
+  .card-sheet { width: 5in; min-height: 7in; background: #ffffff; border: 2px solid var(--ink); margin: 0 auto 24px; padding: 0.22in; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 14px rgba(0,0,0,0.15); page-break-after: always; break-after: page; }
+  .card-sheet:last-of-type { page-break-after: auto; break-after: auto; }
+  .card-header { background: var(--navy); color: #ffffff; padding: 7px 10px; border-radius: 6px; margin-bottom: 7px; }
+  .card-header.teal { background: var(--teal); }
+  .card-header.ink { background: var(--ink); }
+  .card-kicker { font-size: 7.3pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.94; }
+  .card-title { font-size: 11.5pt; font-weight: 800; margin: 2px 0 0; }
+  .section-box { border: 1.5px solid var(--border); border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; background: #ffffff; }
+  .section-box.blue { background: var(--tint-blue); border-color: var(--navy); }
+  .section-box.teal { background: var(--tint-teal); border-color: var(--teal); }
+  .section-box.amber { background: var(--tint-amber); border-color: var(--amber); }
+  .section-heading { font-size: 8.6pt; font-weight: 800; text-transform: uppercase; color: var(--navy); margin: 0 0 3px; letter-spacing: 0.3px; }
+  .section-heading.teal { color: var(--teal); }
+  .section-heading.amber { color: var(--amber); }
+  ul.tight-list { margin: 0; padding-left: 14px; font-size: 8.1pt; }
+  ul.tight-list li { margin-bottom: 3px; }
+  ul.tight-list li:last-child { margin-bottom: 0; }
+  .comm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 6px; }
+  .comm-tile { border: 2px solid var(--ink); border-radius: 8px; padding: 7px 6px; text-align: center; background: #ffffff; }
+  .comm-tile.stop { background: var(--tint-red); border-color: var(--crimson); color: var(--crimson); }
+  .comm-tile.show { background: var(--tint-blue); border-color: var(--navy); color: var(--navy); }
+  .comm-tile.break { background: var(--tint-teal); border-color: var(--teal); color: var(--teal); }
+  .comm-tile.slow { background: var(--tint-amber); border-color: var(--amber); color: var(--amber); }
+  .tile-emoji { font-size: 15pt; display: block; line-height: 1.1; margin-bottom: 2px; }
+  .tile-word { font-size: 10pt; font-weight: 800; display: block; }
+  .tile-sub { font-size: 7.2pt; color: var(--ink); display: block; margin-top: 1px; }
+  .write-line { border-bottom: 1.5px dashed var(--ink); height: 15px; margin-top: 3px; }
+  .qr-footer { border-top: 1.5px solid var(--border); padding-top: 5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .qr-item { display: flex; align-items: center; gap: 6px; flex: 1; }
+  .qr-box { width: 44px; height: 44px; border: 1px solid #0f172a; background: #ffffff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .qr-box svg { width: 42px; height: 42px; display: block; }
+  .qr-meta { font-size: 6.6pt; line-height: 1.22; color: var(--ink); word-break: break-all; }
+  .qr-meta strong { display: block; font-size: 7pt; color: var(--navy); }
+  .card-footer { border-top: 1px solid var(--border); padding-top: 4px; font-size: 6.9pt; color: var(--muted); display: flex; justify-content: space-between; }
+  @page { size: 5in 7in; margin: 0; }
+  @media print { body { background: #ffffff; padding: 0; } .print-toolbar { display: none !important; } .card-sheet { margin: 0; border: none; box-shadow: none; width: 5in; height: 7in; } }
+</style>
+</head>
+<body>
+<div class="print-toolbar" role="region" aria-label="Print and QR Code Setup">
+  <div class="toolbar-top">
+    <div>
+      <h1>PRISM-ACCESS — 5"&times;7" Laminated Clinical Inclusion Kit (Section 508 Print Packet)</h1>
+      <p>Print double-sided (flip on long edge) on cardstock, then matte-laminate (anti-glare) for dry-erase clinic use.</p>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save as 5"&times;7" PDF</button>
+  </div>
+  <div class="qr-config">
+    <div><label for="appUrlInput">Live App URL (GitHub Pages)</label><input type="url" id="appUrlInput" value="https://leroysprism.github.io/prism-access/"></div>
+    <div><label for="doiUrlInput">Print Kit / Zenodo DOI Link</label><input type="url" id="doiUrlInput" value="https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html"></div>
+    <button type="button" class="update-btn" onclick="refreshAllQrCodes()">Update QR Codes</button>
+  </div>
+</div>
+<article class="card-sheet" aria-label="Card 1 Front: Study Coordinator Chairside Guide">
+  <div>
+    <header class="card-header"><div class="card-kicker">PRISM-ACCESS &bull; Card 1A &bull; Study Team Chairside Guide</div><h2 class="card-title">Communicating With Nonspeaking Participants</h2></header>
+    <section class="section-box blue"><h3 class="section-heading">1. Before the Visit Starts (3 Minutes)</h3><ul class="tight-list"><li><strong>Protect Personal AAC:</strong> Never move, take, or reprogram the participant's own device. Open <em>PRISM-ACCESS</em> on a clinic tablet/phone for staff modeling.</li><li><strong>Check the Passport:</strong> Confirm how the participant signals <em>YES</em>, <em>NO/STOP</em>, pain, and sensory triggers before entering the exam room.</li><li><strong>Match Today's Steps:</strong> Toggle on only today's procedures in Tab 1 so visual consent cards match the exact visit.</li></ul></section>
+    <section class="section-box"><h3 class="section-heading">2. Accessible Informed Consent &amp; Assent</h3><ul class="tight-list"><li><strong>Speak Directly to the Participant:</strong> Sit at eye level and address the participant directly, not solely the parent or support partner.</li><li><strong>Chunk-and-Check Verification:</strong> Present one plain-language card at a time. If an answer is missed or <em>"Explain Again"</em> is tapped, read the <strong>Visual Re-Teach</strong> box calmly and re-check.</li><li><strong>Honor Non-Coercive Choices:</strong> Treat <em>"Think About It,"</em> <em>"Learn More,"</em> or <em>"No"</em> as valid outcomes without pressure.</li></ul></section>
+    <section class="section-box amber"><h3 class="section-heading amber">3. During Procedures &amp; Data Collection</h3><ul class="tight-list"><li><strong>10-Second Silent Wait Rule:</strong> After asking a question, start the 10s timer and wait silently without repeating or rephrasing.</li><li><strong>Show Me First:</strong> Demonstrate cuffs, sensors, or swabs on a model or your own hand before touching the participant.</li><li><strong>Skip "Wh-" &amp; Negative Questions:</strong> Replace <em>"Why are you upset?"</em> with concrete choices (<em>"Too loud or hurts?"</em>).</li></ul></section>
+  </div>
+  <footer class="qr-footer"><div class="qr-item"><div class="qr-box" id="qr-1a-app"></div><div class="qr-meta"><strong>Scan: Open Live App</strong><span class="app-url-text">https://leroysprism.github.io/prism-access/</span></div></div><div class="qr-item"><div class="qr-box" id="qr-1a-kit"></div><div class="qr-meta"><strong>Scan: Print Kit &amp; DOI</strong><span class="doi-url-text">https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html</span></div></div></footer>
+</article>
+<article class="card-sheet" aria-label="Card 1 Back: Parent and Caregiver Study Visit Guide">
+  <div>
+    <header class="card-header teal"><div class="card-kicker">PRISM-ACCESS &bull; Card 1B &bull; Parent &amp; Caregiver Quick Guide</div><h2 class="card-title">Supporting Your Child in a Research Visit</h2></header>
+    <section class="section-box teal"><h3 class="section-heading teal">1. Keep Your Child's AAC Device in Their Hands</h3><ul class="tight-list"><li><strong>Use Dual-Device Modeling:</strong> Open the <em>Staff &amp; Parent Board</em> tab on your own phone so you can model study words without taking your child's tablet away.</li><li><strong>Share Their Signals First:</strong> Fill out the <em>Communication Passport</em> (Tab 4) or write your child's <em>YES</em> and <em>STOP</em> cues on Card 2B.</li></ul></section>
+    <section class="section-box"><h3 class="section-heading">2. Protect Pacing &amp; Real Assent</h3><ul class="tight-list"><li><strong>Guard the 10-Second Pause:</strong> Remind staff to pause silently after asking a question so your child has motor planning time.</li><li><strong>Use the Safety Bar Early:</strong> Tap <strong>SHOW ME FIRST</strong> before unfamiliar equipment touches your child, or <strong>SENSORY BREAK</strong> at early signs of overload.</li><li><strong>Your Child Can Say No:</strong> Even after signing consent, your child has the right to pause or stop any research step at any time.</li></ul></section>
+    <section class="section-box amber"><h3 class="section-heading amber">3. Low-Tech Clinic Inclusion Box Checklist</h3><ul class="tight-list"><li><strong>Matte-Laminated Cards (5"&times;7" &amp; Large-Print 8.5"&times;11"):</strong> Anti-glare backup boards when batteries die, in MRI zones, or for low vision.</li><li><strong>Dry-Erase Marker + Wipe:</strong> Circle body areas or check off visual schedule steps.</li><li><strong>Demo Items &amp; Sensory Gear:</strong> Practice cuff/swab/EEG cap + noise-reducing headphones &amp; tinted visor.</li></ul></section>
+  </div>
+  <footer class="qr-footer"><div class="qr-item"><div class="qr-box" id="qr-1b-app"></div><div class="qr-meta"><strong>Scan: Parent Phone Board</strong><span class="app-url-text">https://leroysprism.github.io/prism-access/</span></div></div><div class="qr-item"><div class="qr-box" id="qr-1b-kit"></div><div class="qr-meta"><strong>Scan: Download Cards</strong><span class="doi-url-text">https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html</span></div></div></footer>
+</article>
+<article class="card-sheet" aria-label="Card 2 Front: Zero-Battery Participant Communication Board">
+  <div>
+    <header class="card-header ink"><div class="card-kicker">PRISM-ACCESS &bull; Card 2A &bull; Participant Zero-Tech Pointing Board</div><h2 class="card-title">My Study Choices &amp; Controls (Point or Circle)</h2></header>
+    <div class="comm-grid">
+      <div class="comm-tile"><span class="tile-emoji">&#x2705;</span><span class="tile-word">YES</span><span class="tile-sub">I agree / Keep going</span></div>
+      <div class="comm-tile"><span class="tile-emoji">&#x274C;</span><span class="tile-word">NO</span><span class="tile-sub">I do not want this</span></div>
+      <div class="comm-tile stop"><span class="tile-emoji">&#x1F6D1;</span><span class="tile-word">STOP / PAUSE</span><span class="tile-sub">Stop right now</span></div>
+      <div class="comm-tile show"><span class="tile-emoji">&#x1F440;</span><span class="tile-word">SHOW ME FIRST</span><span class="tile-sub">Show on model first</span></div>
+      <div class="comm-tile slow"><span class="tile-emoji">&#x23F3;</span><span class="tile-word">WAIT / TOO FAST</span><span class="tile-sub">Give me more time</span></div>
+      <div class="comm-tile break"><span class="tile-emoji">&#x1F3A7;</span><span class="tile-word">SENSORY BREAK</span><span class="tile-sub">Too loud or bright</span></div>
+      <div class="comm-tile"><span class="tile-emoji">&#x2753;</span><span class="tile-word">QUESTION</span><span class="tile-sub">Ask me yes/no questions</span></div>
+      <div class="comm-tile"><span class="tile-emoji">&#x1F3C1;</span><span class="tile-word">ALL DONE</span><span class="tile-sub">Finished for today</span></div>
+    </div>
+    <section class="section-box"><h3 class="section-heading">Today's Visit Steps (Dry-Erase Check-Off)</h3><div style="font-size:8.4pt; display:grid; grid-template-columns:1fr 1fr; gap:4px;"><span>&#9744; 1. Learn &amp; Choose</span><span>&#9744; 2. Practice / Demo</span><span>&#9744; 3. Study Activity</span><span>&#9744; 4. All Done / Go Home</span></div></section>
+  </div>
+  <footer class="card-footer"><span>PRISM-ACCESS &bull; Zero-Battery Backup Board</span><span>Card 2 Front (5"&times;7")</span></footer>
+</article>
+<article class="card-sheet" aria-label="Card 2 Back: Dry-Erase Body Check and Quick Passport">
+  <div>
+    <header class="card-header"><div class="card-kicker">PRISM-ACCESS &bull; Card 2B &bull; Dry-Erase Somatic Check &amp; Passport</div><h2 class="card-title">Where &amp; How It Feels Right Now</h2></header>
+    <section class="section-box"><h3 class="section-heading">1. Circle Where (Dry-Erase)</h3><div style="font-size:8.6pt; font-weight:700; display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; text-align:center;"><div style="border:1px solid #94a3b8; border-radius:5px; padding:4px;">Head / Ears</div><div style="border:1px solid #94a3b8; border-radius:5px; padding:4px;">Eyes / Face</div><div style="border:1px solid #94a3b8; border-radius:5px; padding:4px;">Arm / Hand</div><div style="border:1px solid #94a3b8; border-radius:5px; padding:4px;">Chest / Back</div><div style="border:1px solid #94a3b8; border-radius:5px; padding:4px;">Stomach</div><div style="border:1px solid #94a3b8; border-radius:5px; padding:4px;">Leg / Foot</div></div></section>
+    <section class="section-box amber"><h3 class="section-heading amber">2. Circle What It Feels Like</h3><div style="font-size:8.6pt; font-weight:700; display:grid; grid-template-columns:repeat(2, 1fr); gap:5px;"><div>&#9744; Hurts / Pinches</div><div>&#9744; Tight / Squeezed</div><div>&#9744; Itchy / Tingly</div><div>&#9744; Dizzy / Sick</div><div>&#9744; Too Loud / Bright</div><div>&#9744; Overwhelmed / Scared</div></div></section>
+    <section class="section-box teal"><h3 class="section-heading teal">3. Quick Chairside Passport (Dry-Erase)</h3><div style="font-size:8.2pt;"><strong>My YES signal:</strong><div class="write-line"></div><strong style="display:block; margin-top:4px;">My NO / STOP signal:</strong><div class="write-line"></div><strong style="display:block; margin-top:4px;">Wait time needed:</strong> &nbsp;&#9744; 10s &nbsp;&nbsp;&#9744; 15s &nbsp;&nbsp;&#9744; 30s</div></section>
+  </div>
+  <footer class="card-footer"><span>PRISM-ACCESS &bull; Wipe clean with alcohol pad after visit</span><span>Card 2 Back (5"&times;7")</span></footer>
+</article>
+<script>
+  const QRGen = (() => {
+    const EXP = new Array(512), LOG = new Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+    function rsPoly(ecLen) { let p = [1]; for (let i = 0; i < ecLen; i++) { const next = new Array(p.length + 1).fill(0); for (let j = 0; j < p.length; j++) { next[j] ^= p[j]; next[j + 1] ^= gfMul(p[j], EXP[i]); } p = next; } return p; }
+    function rsEncode(data, ecLen) { const gen = rsPoly(ecLen); const res = data.concat(new Array(ecLen).fill(0)); for (let i = 0; i < data.length; i++) { const coef = res[i]; if (coef !== 0) { for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef); } } return res.slice(data.length); }
+    const VERSIONS = [null, [21, 19, 7, []], [25, 34, 10, [18]], [29, 55, 15, [22]], [33, 80, 20, [26]], [37, 108, 26, [30]], [41, 136, 18, [34]]];
+    function encodeBytes(text) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      let ver = 1;
+      while (ver <= 6 && bytes.length + 2 > VERSIONS[ver][1]) ver++;
+      if (ver > 6) { bytes.length = VERSIONS[6][1] - 2; ver = 6; }
+      const [size, dataCap, ecLen, align] = VERSIONS[ver];
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      pushBits(0b0100, 4); pushBits(bytes.length, 8); bytes.forEach(b => pushBits(b, 8));
+      pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+      while (bits.length % 8 !== 0) bits.push(0);
+      const cw = [];
+      for (let i = 0; i < bits.length; i += 8) { let v = 0; for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j]; cw.push(v); }
+      const pads = [0xec, 0x11]; let pi = 0;
+      while (cw.length < dataCap) cw.push(pads[pi++ % 2]);
+      let fullCw;
+      if (ver === 6) {
+        const b1 = cw.slice(0, 68), b2 = cw.slice(68, 136);
+        const e1 = rsEncode(b1, 18), e2 = rsEncode(b2, 18);
+        fullCw = [];
+        for (let i = 0; i < 68; i++) { fullCw.push(b1[i], b2[i]); }
+        for (let i = 0; i < 18; i++) { fullCw.push(e1[i], e2[i]); }
+      } else { fullCw = cw.concat(rsEncode(cw, ecLen)); }
+      const mod = Array.from({ length: size }, () => new Array(size).fill(null));
+      const func = Array.from({ length: size }, () => new Array(size).fill(false));
+      const setF = (r, c, v) => { if (r >= 0 && r < size && c >= 0 && c < size) { mod[r][c] = v ? 1 : 0; func[r][c] = true; } };
+      const placeFinder = (r0, c0) => { for (let dr = -1; dr <= 7; dr++) { for (let dc = -1; dc <= 7; dc++) { const on = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)); setF(r0 + dr, c0 + dc, on); } } };
+      placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
+      for (let i = 8; i < size - 8; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+      align.forEach(ac => { for (let dr = -2; dr <= 2; dr++) { for (let dc = -2; dc <= 2; dc++) { setF(ac + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1); } } });
+      setF(size - 8, 8, true);
+      for (let i = 0; i < 9; i++) { if (!func[8][i]) func[8][i] = true; if (!func[i][8]) func[i][8] = true; }
+      for (let i = 0; i < 8; i++) { func[8][size - 1 - i] = true; func[size - 1 - i][8] = true; }
+      const stream = []; fullCw.forEach(b => { for (let i = 7; i >= 0; i--) stream.push((b >> i) & 1); });
+      let idx = 0, up = true;
+      for (let col = size - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let step = 0; step < size; step++) {
+          const r = up ? (size - 1 - step) : step;
+          for (let dc = 0; dc < 2; dc++) { const c = col - dc; if (!func[r][c]) { const bit = idx < stream.length ? stream[idx++] : 0; mod[r][c] = bit ^ ((r + c) % 2 === 0 ? 1 : 0); } }
+        }
+        up = !up;
+      }
+      const fmt = 0x77c4; const fBits = [];
+      for (let i = 14; i >= 0; i--) fBits.push((fmt >> i) & 1);
+      const coords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      const coords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+      for (let i = 0; i < 15; i++) { mod[coords1[i][0]][coords1[i][1]] = fBits[i]; mod[coords2[i][0]][coords2[i][1]] = fBits[i]; }
+      const qz = 2; const dim = size + qz * 2; let rects = "";
+      for (let r = 0; r < size; r++) { for (let c = 0; c < size; c++) { if (mod[r][c]) rects += `<rect x="${c + qz}" y="${r + qz}" width="1" height="1"/>`; } }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges"><rect width="${dim}" height="${dim}" fill="#ffffff"/><g fill="#0f172a">${rects}</g></svg>`;
+    }
+    return { toSvg: encodeBytes };
+  })();
+  function refreshAllQrCodes() {
+    const appUrl = document.getElementById("appUrlInput").value.trim() || "https://leroysprism.github.io/prism-access/";
+    const doiUrl = document.getElementById("doiUrlInput").value.trim() || "https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html";
+    const appSvg = QRGen.toSvg(appUrl), doiSvg = QRGen.toSvg(doiUrl);
+    ["qr-1a-app", "qr-1b-app"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = appSvg; });
+    ["qr-1a-kit", "qr-1b-kit"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = doiSvg; });
+    document.querySelectorAll(".app-url-text").forEach(el => el.textContent = appUrl);
+    document.querySelectorAll(".doi-url-text").forEach(el => el.textContent = doiUrl);
+  }
+  refreshAllQrCodes();
+</script>
+</body>
+</html>

@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (APH &amp; Section 508 Low-Vision Edition)</title>
+<style>
+  :root {
+    --black: #000000;
+    --navy: #001f54;
+    --teal: #004d40;
+    --amber: #662800;
+    --crimson: #800000;
+    --white: #ffffff;
+    --tint-blue: #eef5ff;
+    --tint-teal: #ecfdf5;
+    --tint-amber: #fffbeb;
+    --tint-red: #fef2f2;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 20px;
+    background: #dbeafe;
+    font-family: Verdana, Tahoma, Arial, Helvetica, sans-serif;
+    color: var(--black);
+    line-height: 1.3;
+  }
+
+  /* Screen-Only Print & Size Control Bar */
+  .print-toolbar {
+    max-width: 8.5in;
+    margin: 0 auto 24px;
+    background: var(--white);
+    border: 3px solid var(--black);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .toolbar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .toolbar-header h1 {
+    font-size: 1.15rem;
+    margin: 0 0 4px;
+    color: var(--navy);
+  }
+  .toolbar-header p {
+    font-size: 0.9rem;
+    margin: 0;
+    color: var(--black);
+  }
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 2px solid var(--black);
+  }
+  .btn-tool {
+    border: 2.5px solid var(--black);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    background: var(--white);
+    color: var(--black);
+  }
+  .btn-tool.active {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .btn-print {
+    background: var(--black);
+    color: var(--white);
+    margin-left: auto;
+  }
+
+  /* Laminated Sheet Page (Default 8.5in x 11in Letter; Toggleable to 11in x 17in Tabloid) */
+  .screen-sheet {
+    width: 8.5in;
+    min-height: 11in;
+    background: var(--white);
+    border: 3px solid var(--black);
+    margin: 0 auto 28px;
+    padding: 0.3in 0.36in;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    page-break-after: always;
+    break-after: page;
+  }
+  .screen-sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  body.tabloid-mode .screen-sheet {
+    width: 11in;
+    min-height: 17in;
+    padding: 0.45in 0.5in;
+  }
+
+  /* Standardization Header Bar */
+  .std-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 8px 14px;
+    border: 3px solid var(--black);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .std-header.teal { background: var(--teal); }
+  .std-title {
+    font-size: 15pt;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0.2px;
+  }
+  body.tabloid-mode .std-title { font-size: 20pt; }
+  .std-badge {
+    background: var(--white);
+    color: var(--black);
+    border: 2px solid var(--black);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11pt;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  body.tabloid-mode .std-badge { font-size: 15pt; }
+
+  /* Persistent Procedural Autonomy Safety Bar */
+  .safety-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .safety-cell {
+    border: 3px solid var(--black);
+    border-radius: 8px;
+    padding: 6px 6px;
+    text-align: center;
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: var(--black);
+  }
+  body.tabloid-mode .safety-cell { font-size: 15.5pt; padding: 10px 8px; }
+  .s-stop { background: var(--tint-red); border-color: var(--crimson); }
+  .s-show { background: var(--tint-blue); border-color: var(--navy); }
+  .s-slow { background: var(--tint-amber); border-color: var(--amber); }
+  .s-break { background: var(--tint-teal); border-color: var(--teal); }
+
+  /* Consent Cards */
+  .lp-card {
+    border: 3px solid var(--black);
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 11px;
+    background: var(--white);
+  }
+  .lp-step-title {
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 7px;
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 4px;
+  }
+  body.tabloid-mode .lp-step-title { font-size: 20pt; }
+
+  .lp-body {
+    font-size: 18pt;
+    font-weight: 400;
+    color: var(--black);
+    margin: 0 0 9px;
+    line-height: 1.3;
+  }
+  body.tabloid-mode .lp-body { font-size: 23pt; }
+
+  .lp-question {
+    font-size: 15.5pt;
+    font-weight: 700;
+    color: var(--black);
+    margin: 7px 0;
+  }
+  body.tabloid-mode .lp-question { font-size: 20.5pt; }
+
+  .lp-choice-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .lp-choice {
+    border: 3px solid var(--black);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 15.5pt;
+    font-weight: 700;
+    background: var(--white);
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  body.tabloid-mode .lp-choice { font-size: 20.5pt; padding: 12px 16px; }
+
+  .lp-reteach {
+    margin-top: 8px;
+    border: 2.5px dashed var(--black);
+    background: var(--tint-amber);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13.5pt;
+    color: var(--black);
+  }
+  body.tabloid-mode .lp-reteach { font-size: 17.5pt; }
+
+  .proc-check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin: 8px 0;
+    font-size: 14pt;
+    font-weight: 700;
+  }
+  body.tabloid-mode .proc-check-grid { font-size: 18pt; }
+
+  /* Large-Print Test Explanation + Safety Screening Blocks (SCREEN 1C & 1D) */
+  .test-block-lp {
+    border: 3px solid var(--black);
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin-bottom: 8px;
+    background: var(--white);
+  }
+  .test-block-header {
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--navy);
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+  }
+  body.tabloid-mode .test-block-header { font-size: 19pt; }
+  .test-detail-row {
+    font-size: 11.4pt;
+    margin-bottom: 3.5px;
+    line-height: 1.24;
+  }
+  body.tabloid-mode .test-detail-row { font-size: 16pt; margin-bottom: 6px; }
+  .screen-box-lp {
+    margin-top: 4px;
+    background: var(--tint-red);
+    border: 2px solid var(--crimson);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.26;
+  }
+  body.tabloid-mode .screen-box-lp { font-size: 15.5pt; padding: 8px 12px; }
+
+  /* Sentence Rows */
+  .sentence-grid-lp {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .sentence-bar-lp {
+    border: 3px solid var(--black);
+    background: var(--tint-blue);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 18.5pt;
+    font-weight: 700;
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .sentence-bar-lp.teal { background: var(--tint-teal); }
+  body.tabloid-mode .sentence-bar-lp { font-size: 24pt; padding: 16px 20px; }
+
+  /* Core Tile Grid */
+  .core-grid-lp {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .core-tile-lp {
+    border: 3.5px solid var(--black);
+    border-radius: 12px;
+    padding: 14px 8px;
+    background: var(--white);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.75in;
+  }
+  body.tabloid-mode .core-tile-lp { min-height: 2.75in; padding: 20px 12px; }
+  .core-icon-lp { font-size: 32pt; line-height: 1.1; margin-bottom: 6px; }
+  body.tabloid-mode .core-icon-lp { font-size: 46pt; }
+  .core-label-lp { font-size: 19pt; font-weight: 700; color: var(--black); }
+  body.tabloid-mode .core-label-lp { font-size: 26pt; }
+
+  /* Somatic Body & Sensory Two-Column Large Print Grid */
+  .somatic-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .somatic-item {
+    border: 2.5px solid var(--black);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 15.5pt;
+    font-weight: 700;
+    margin-bottom: 7px;
+    background: var(--white);
+  }
+  body.tabloid-mode .somatic-item { font-size: 20.5pt; padding: 12px 14px; }
+
+  .extended-grid-lp {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .ext-tile-lp {
+    border: 3px solid var(--black);
+    border-radius: 10px;
+    padding: 8px 4px;
+    text-align: center;
+    background: var(--white);
+  }
+  .ext-tile-lp .core-icon-lp { font-size: 22pt; margin-bottom: 3px; }
+  .ext-tile-lp .core-label-lp { font-size: 13.5pt; }
+  body.tabloid-mode .ext-tile-lp .core-icon-lp { font-size: 30pt; }
+  body.tabloid-mode .ext-tile-lp .core-label-lp { font-size: 18pt; }
+
+  /* Footer */
+  .std-footer {
+    border-top: 2.5px solid var(--black);
+    padding-top: 5px;
+    margin-top: 5px;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: var(--black);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  body.tabloid-mode .std-footer { font-size: 14pt; }
+
+  @page {
+    size: letter portrait;
+    margin: 0;
+  }
+
+  @media print {
+    body { background: var(--white); padding: 0; }
+    .print-toolbar { display: none !important; }
+    .screen-sheet { margin: 0; border: none; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-toolbar" role="region" aria-label="Large Print Formatting and Print Controls">
+  <div class="toolbar-header">
+    <div>
+      <h1>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (Low-Vision Standardized Edition)</h1>
+      <p>1-to-1 layout, wording, pop-up test explanations, and safety screening match to the digital app. Print double-sided and matte-laminate (anti-glare).</p>
+    </div>
+  </div>
+  <div class="toolbar-controls">
+    <button type="button" class="btn-tool active" id="btnLetter" onclick="setPaperSize('letter')">8.5"&times;11" Letter Large Print</button>
+    <button type="button" class="btn-tool" id="btnTabloid" onclick="setPaperSize('tabloid')">11"&times;17" Tabloid Extra-Large Print</button>
+    <button type="button" class="btn-tool btn-print" onclick="window.print()">Print / Save Section 508 PDF</button>
+  </div>
+</div>
+
+<!-- SHEET 1 FRONT — SCREEN 1A -->
+<article class="screen-sheet" aria-label="Screen 1A: Informed Consent Steps 1 and 2 Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Tab 1: Consent Check (Steps 1–2)</h2>
+      <span class="std-badge">SCREEN 1A &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <section class="lp-card" aria-labelledby="s1-title">
+      <h3 class="lp-step-title" id="s1-title">Step 1 of 4: Why We Are Doing This Study</h3>
+      <p class="lp-body">Doctors and scientists want to learn how to help people like you. This is a science study, not a regular doctor checkup.</p>
+      <div class="lp-question">Check Understanding: Is this a regular doctor checkup, or a science study to help learn?</div>
+      <div class="lp-choice-list">
+        <div class="lp-choice">&#9744; &#x1F52C; Science study to help learn</div>
+        <div class="lp-choice">&#9744; &#x1FA7A; Regular doctor checkup</div>
+        <div class="lp-choice">&#9744; &#x1F504; Explain again please</div>
+      </div>
+      <div class="lp-reteach">
+        <strong>Visual Re-Teach:</strong> At a regular checkup, a doctor checks if you are sick. Today, you are helping scientists learn new things so they can help many people.
+      </div>
+    </section>
+    <section class="lp-card" aria-labelledby="s2-title">
+      <h3 class="lp-step-title" id="s2-title">Step 2 of 4: What Will Happen Today (See Screens 1C &amp; 1D for Details)</h3>
+      <div class="proc-check-grid">
+        <div>&#9744; &#x1F4F1; Tablet Games</div>
+        <div>&#9744; &#x1FA7A; Vital Signs</div>
+        <div>&#9744; &#x1FA79; Blood Draw</div>
+        <div>&#9744; &#x1F9EA; Saliva Swab</div>
+        <div>&#9744; &#x1F9F2; MRI / Brain Scan</div>
+        <div>&#9744; &#x1F3A7; EEG Sensor Cap</div>
+      </div>
+      <div class="lp-question">Check Understanding: Will we do any surprise tests that we did not show you first?</div>
+      <div class="lp-choice-list">
+        <div class="lp-choice">&#9744; &#x2705; No surprises — only what you show me</div>
+        <div class="lp-choice">&#9744; &#x2753; Yes, surprise tests</div>
+        <div class="lp-choice">&#9744; &#x1F440; Show me the steps again</div>
+      </div>
+    </section>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Subject ID: ____________</span>
+    <span>Standardized Replica of App Screen 1A</span>
+  </footer>
+</article>
+
+<!-- SHEET 1 BACK — SCREEN 1B -->
+<article class="screen-sheet" aria-label="Screen 1B: Informed Consent Steps 3, 4, and 5 Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Tab 1: Consent Check (Steps 3–5)</h2>
+      <span class="std-badge">SCREEN 1B &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <section class="lp-card" aria-labelledby="s3-title">
+      <h3 class="lp-step-title" id="s3-title">Step 3 of 4: Good Things &amp; Hard Things</h3>
+      <p class="lp-body">Being in this study might not help your body directly. Some parts might feel uncomfortable, loud, or take extra time.</p>
+      <div class="lp-question">Check Understanding: Could part of this study feel uncomfortable or take extra time?</div>
+      <div class="lp-choice-list">
+        <div class="lp-choice">&#9744; &#x1F44D; Yes, it might &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F6AB; No, never &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F4AC; I have a question</div>
+      </div>
+    </section>
+    <section class="lp-card" aria-labelledby="s4-title">
+      <h3 class="lp-step-title" id="s4-title">Step 4 of 4: You Are the Boss of Your Body</h3>
+      <p class="lp-body">You get to choose. You can say NO right now. Even if you say YES today, you can say STOP anytime and nobody will be mad.</p>
+      <div class="lp-question">Check Understanding: If you say YES now, what happens if you want to stop later?</div>
+      <div class="lp-choice-list">
+        <div class="lp-choice">&#9744; &#x1F6D1; We stop right away &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F512; Have to finish &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F504; Tell me more</div>
+      </div>
+    </section>
+    <section class="lp-card" aria-labelledby="s5-title">
+      <h3 class="lp-step-title" id="s5-title">Step 5: Your Choice (Pick What You Want Right Now)</h3>
+      <div class="lp-choice-list">
+        <div class="lp-choice">&#9744; &#x2705; YES — I want to join this study</div>
+        <div class="lp-choice">&#9744; &#x1F914; THINK ABOUT IT — I want more time</div>
+        <div class="lp-choice">&#9744; &#x2753; LEARN MORE — I have questions</div>
+        <div class="lp-choice">&#9744; &#x274C; NO — I do not want to join</div>
+      </div>
+    </section>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Matte Laminated &bull; Dry-Erase Circle / Point</span>
+    <span>Standardized Replica of App Screen 1B</span>
+  </footer>
+</article>
+
+<!-- SHEET 2 FRONT — SCREEN 1C -->
+<article class="screen-sheet" aria-label="Screen 1C: Test Explanations and Screenings 1 to 3 Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Study Test Guide &amp; Screenings (1–3)</h2>
+      <span class="std-badge">SCREEN 1C &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <section class="test-block-lp">
+      <div class="test-block-header">&#x1F4F1; 1. Tablet or Picture Games (10–20 Minutes)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> Look at pictures, listen to sounds, or tap choices on a tablet screen. Breaks anytime.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> No physical pain or touching; eyes or brain may feel tired from paying attention.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Saved under a secret study code (without your name) to study thinking and problem solving.</div>
+      <div class="screen-box-lp">
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Flashing lights trigger seizures/headaches? &nbsp;|&nbsp; &#9744; Yes &#9744; No Need glasses, large print, or switch/eye-gaze?
+      </div>
+    </section>
+    <section class="test-block-lp">
+      <div class="test-block-header">&#x1FA7A; 2. Vital Signs — Cuff Squeeze &amp; Temperature (2–3 Minutes)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> Soft cuff puffs up on upper arm for 30 seconds; thermometer touches forehead or ear (shown first).</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> Tight, firm squeeze on upper arm for 30 seconds, soft machine hum, and cool quick touch.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Recorded under a secret code to make sure heart rate, blood pressure, and temperature stay safe.</div>
+      <div class="screen-box-lp">
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Arm we must NOT squeeze (port/injury)? &nbsp;|&nbsp; &#9744; Yes &#9744; No Prefer forehead scan over ear thermometer?
+      </div>
+    </section>
+    <section class="test-block-lp">
+      <div class="test-block-header">&#x1FA79; 3. Finger Poke or Blood Draw (3–5 Minutes)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> Clean skin with cool wipe, tiny sterile poke or thin tube collects a small blood sample, then bandage.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> Cold wet wipe, quick sharp pinch for 1–2 seconds, then gentle pressure; mild bruise may last a day.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Coded (never your name) for health markers or DNA; separate choice if leftovers are discarded or banked.</div>
+      <div class="screen-box-lp">
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Blood thinners / bleeding disorder? &nbsp;|&nbsp; &#9744; Yes &#9744; No Latex/tape/wipe allergy? &nbsp;|&nbsp; &#9744; Yes &#9744; No Past fainting or restricted arm?
+      </div>
+    </section>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Circle Yes/No With Dry-Erase Marker Before Procedures</span>
+    <span>Standardized Replica of App Screen 1C</span>
+  </footer>
+</article>
+
+<!-- SHEET 2 BACK — SCREEN 1D -->
+<article class="screen-sheet" aria-label="Screen 1D: Test Explanations and Screenings 4 to 6 Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Study Test Guide &amp; Screenings (4–6)</h2>
+      <span class="std-badge">SCREEN 1D &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <section class="test-block-lp">
+      <div class="test-block-header">&#x1F9EA; 4. Saliva Cheek Swab (1–2 Minutes)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> After 15–30 minutes without food or drink, gently rub a soft sponge stick inside cheek for 15–30 seconds.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> No poke or pain; soft sponge feels dry, tickly, or funny against cheek and gums.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Coded without your name for stress markers or DNA (protected by GINA); you choose if leftovers are kept.</div>
+      <div class="screen-box-lp">
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Food, drink (except water), gum, or toothbrushing in past 30 min? &nbsp;|&nbsp; &#9744; Yes &#9744; No Mouth sores or sponge allergy?
+      </div>
+    </section>
+    <section class="test-block-lp">
+      <div class="test-block-header">&#x1F9F2; 5. MRI / Brain Scan Camera (15–30 Minutes — ACR Implant Screen)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> Remove all metal, wear earplugs/headphones, lie still on padded bed inside open magnet tunnel; two-way mic on.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> No X-rays or pain, but loud knocking/beeping sounds, snug tunnel space, and stiffness from lying still.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Saved under a secret code to learn how the brain works (research scan, not medical checkup).</div>
+      <div class="screen-box-lp">
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Pacemaker, cochlear implant, neurostimulator, or shunt? &nbsp;|&nbsp; &#9744; Yes &#9744; No Surgery clips, plates, screws, stents, wires, braces, or eye metal? &nbsp;|&nbsp; &#9744; Yes &#9744; No Med patch, piercings, claustrophobia, or chance of pregnancy?
+      </div>
+    </section>
+    <section class="test-block-lp">
+      <div class="test-block-header">&#x1F3A7; 6. EEG Head Sensor Cap (15–30 Minutes)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> Soft stretchy cap or button stickers with warm salt-water sponges or gel placed on head while watching/resting.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> Snug swim cap with cool, wet sponges or gel on scalp; zero shock or pain.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Records brain's natural electrical waves under a secret code to see responses to sights and sounds.</div>
+      <div class="screen-box-lp">
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Scalp cuts/sores or allergy to saline, gel, or latex/elastic? &nbsp;|&nbsp; &#9744; Yes &#9744; No Braids, hair clips, or hearing aids needing care?
+      </div>
+    </section>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Any "Yes" Answer Requires Clinician Review Before Starting</span>
+    <span>Standardized Replica of App Screen 1D</span>
+  </footer>
+</article>
+
+<!-- SHEET 3 FRONT — SCREEN 2A -->
+<article class="screen-sheet" aria-label="Screen 2A: Participant Clinical Study Sentences Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Tab 2: Clinical Study Sentences</h2>
+      <span class="std-badge">SCREEN 2A &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <div class="sentence-grid-lp" role="group" aria-label="Participant Study Sentences">
+      <div class="sentence-bar-lp"><span>&#x1F440;</span><span>Show me the tool first</span></div>
+      <div class="sentence-bar-lp"><span>&#x270B;</span><span>I need a break</span></div>
+      <div class="sentence-bar-lp"><span>&#x2753;</span><span>I have a question</span></div>
+      <div class="sentence-bar-lp"><span>&#x1F4AC;</span><span>Ask me yes or no questions</span></div>
+      <div class="sentence-bar-lp"><span>&#x1F915;</span><span>Something hurts or feels weird</span></div>
+      <div class="sentence-bar-lp"><span>&#x1F50A;</span><span>It is too loud or too bright</span></div>
+      <div class="sentence-bar-lp"><span>&#x1F3C1;</span><span>I am all done for today</span></div>
+      <div class="sentence-bar-lp"><span>&#x1F6BB;</span><span>I need the bathroom</span></div>
+    </div>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Wait 10–15 Seconds Silently After Pointing</span>
+    <span>Standardized Replica of App Screen 2A</span>
+  </footer>
+</article>
+
+<!-- SHEET 3 BACK — SCREEN 2B -->
+<article class="screen-sheet" aria-label="Screen 2B: Participant Core Communication Board Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Tab 2: Core Communication Board</h2>
+      <span class="std-badge">SCREEN 2B &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <div class="core-grid-lp" role="group" aria-label="Core 12 Communication Tiles">
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x2705;</div><div class="core-label-lp">Yes</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x274C;</div><div class="core-label-lp">No</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F6D1;</div><div class="core-label-lp">Stop</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x23F8;&#xFE0F;</div><div class="core-label-lp">Wait</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F440;</div><div class="core-label-lp">Show Me</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F91D;</div><div class="core-label-lp">Help</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F914;</div><div class="core-label-lp">Think</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F3A7;</div><div class="core-label-lp">Quiet</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F4A7;</div><div class="core-label-lp">Water</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F6BD;</div><div class="core-label-lp">Bathroom</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F44D;</div><div class="core-label-lp">Ready</div></div>
+      <div class="core-tile-lp"><div class="core-icon-lp">&#x1F3C1;</div><div class="core-label-lp">All Done</div></div>
+    </div>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Identical Tile Order to Digital App Quick Study Board</span>
+    <span>Standardized Replica of App Screen 2B</span>
+  </footer>
+</article>
+
+<!-- SHEET 4 FRONT — SCREEN 2C -->
+<article class="screen-sheet" aria-label="Screen 2C: Real-Time Body and Sensory Check Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Tab 2: Body Check &amp; Full Board Words</h2>
+      <span class="std-badge">SCREEN 2C &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <section class="lp-card" aria-labelledby="somatic-heading">
+      <h3 class="lp-step-title" id="somatic-heading">Real-Time Body &amp; Sensory Check (Circle Where + What You Feel)</h3>
+      <div class="somatic-two-col">
+        <div>
+          <div class="lp-question">1. Where on your body?</div>
+          <div class="somatic-item">&#9744; &#x1F9E0; Head</div>
+          <div class="somatic-item">&#9744; &#x1F442; Ears</div>
+          <div class="somatic-item">&#9744; &#x1F440; Eyes</div>
+          <div class="somatic-item">&#9744; &#x1F4AA; Arm / Hand</div>
+          <div class="somatic-item">&#9744; &#x1FAC1; Chest</div>
+          <div class="somatic-item">&#9744; &#x1F922; Stomach</div>
+          <div class="somatic-item">&#9744; &#x1F9B5; Leg / Foot</div>
+          <div class="somatic-item">&#9744; &#x1F9CD; Whole Body</div>
+        </div>
+        <div>
+          <div class="lp-question">2. How does it feel right now?</div>
+          <div class="somatic-item">&#9744; &#x26A1; Hurts / Pinches</div>
+          <div class="somatic-item">&#9744; &#x1F5DC;&#xFE0F; Tight / Squeeze</div>
+          <div class="somatic-item">&#9744; &#x1FAB6; Itchy / Tingly</div>
+          <div class="somatic-item">&#9744; &#x1F4AB; Dizzy / Sick</div>
+          <div class="somatic-item">&#9744; &#x1F50A; Too Loud</div>
+          <div class="somatic-item">&#9744; &#x2600;&#xFE0F; Too Bright</div>
+          <div class="somatic-item">&#9744; &#x1F30A; Overwhelmed</div>
+          <div class="somatic-item">&#9744; &#x2705; Feels Okay</div>
+        </div>
+      </div>
+    </section>
+    <div class="extended-grid-lp" role="group" aria-label="Full Board Extended Study Tiles">
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1FA7A;</div><div class="core-label-lp">Vital Signs</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1FA79;</div><div class="core-label-lp">Blood Draw</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F9EA;</div><div class="core-label-lp">Saliva Swab</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F9F2;</div><div class="core-label-lp">MRI Scan</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F3A7;</div><div class="core-label-lp">EEG Cap</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F4F1;</div><div class="core-label-lp">Tablet Game</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F630;</div><div class="core-label-lp">Nervous</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F504;</div><div class="core-label-lp">Repeat</div></div>
+    </div>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Wipe Clean With Alcohol Pad Between Visits</span>
+    <span>Standardized Replica of App Screen 2C</span>
+  </footer>
+</article>
+
+<!-- SHEET 4 BACK — SCREEN 3 -->
+<article class="screen-sheet" aria-label="Screen 3: Staff and Parent Dual-Device Modeling Board Large Print">
+  <div>
+    <header class="std-header teal">
+      <h2 class="std-title">PRISM-ACCESS &bull; Tab 3: Staff &amp; Parent Modeling Board</h2>
+      <span class="std-badge">SCREEN 3 &bull; LARGE PRINT</span>
+    </header>
+    <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
+      <div class="safety-cell s-stop">&#x1F6D1; STOP / PAUSE</div>
+      <div class="safety-cell s-show">&#x1F440; SHOW ME FIRST</div>
+      <div class="safety-cell s-slow">&#x1F422; TOO FAST</div>
+      <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
+    </div>
+    <div class="sentence-grid-lp" style="gap:7px;margin-bottom:10px;" role="group" aria-label="Staff and Parent Prompts">
+      <div class="sentence-bar-lp teal" style="padding:8px 12px;font-size:15pt;"><span>&#x1F5E3;&#xFE0F;</span><span>I am speaking directly to you. Take your time.</span></div>
+      <div class="sentence-bar-lp teal" style="padding:8px 12px;font-size:15pt;"><span>&#x1F440;</span><span>First I will show you on my hand, then you decide.</span></div>
+      <div class="sentence-bar-lp teal" style="padding:8px 12px;font-size:15pt;"><span>&#x23F3;</span><span>I will wait ten seconds so you have plenty of time.</span></div>
+      <div class="sentence-bar-lp teal" style="padding:8px 12px;font-size:15pt;"><span>&#x1F6D1;</span><span>You can tap STOP anytime and we will pause right away.</span></div>
+      <div class="sentence-bar-lp teal" style="padding:8px 12px;font-size:15pt;"><span>&#x1F4AC;</span><span>Let's do one yes or no question at a time.</span></div>
+      <div class="sentence-bar-lp teal" style="padding:8px 12px;font-size:15pt;"><span>&#x1F3A7;</span><span>Would you like headphones or dimmer lights?</span></div>
+    </div>
+    <div class="extended-grid-lp" role="group" aria-label="Staff and Parent Core Modeling Tiles">
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F440;</div><div class="core-label-lp">Look First</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x23F3;</div><div class="core-label-lp">No Rush</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">1&#xFE0F;&#x20E3;</div><div class="core-label-lp">First / Then</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F6D1;</div><div class="core-label-lp">Your Stop</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F44F;</div><div class="core-label-lp">Thank You</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F33F;</div><div class="core-label-lp">Break?</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F9ED;</div><div class="core-label-lp">Your Choice</div></div>
+      <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F3C1;</div><div class="core-label-lp">Step Done</div></div>
+    </div>
+  </div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; Model Here — Never Take Participant's Personal AAC</span>
+    <span>Standardized Replica of App Screen 3</span>
+  </footer>
+</article>
+
+<script>
+  function setPaperSize(mode) {
+    const isTabloid = mode === "tabloid";
+    document.body.classList.toggle("tabloid-mode", isTabloid);
+    document.getElementById("btnLetter").classList.toggle("active", !isTabloid);
+    document.getElementById("btnTabloid").classList.toggle("active", isTabloid);
+
+    let styleTag = document.getElementById("dynamicPageRule");
+    if (!styleTag) {
+      styleTag = document.createElement("style");
+      styleTag.id = "dynamicPageRule";
+      document.head.appendChild(styleTag);
+    }
+    styleTag.textContent = isTabloid
+      ? "@page { size: 11in 17in portrait; margin: 0; }"
+      : "@page { size: letter portrait; margin: 0; }";
+  }
+</script>
+</body>
+</html>
