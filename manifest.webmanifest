@@ -1,0 +1,12 @@
+{
+  "id": "./index.html",
+  "name": "PRISM-ACCESS Clinical Research Companion",
+  "short_name": "PRISM-ACCESS",
+  "description": "Closed-loop offline AAC and accessible informed consent companion for clinical research.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f294a",
+  "theme_color": "#0f294a"
+}
