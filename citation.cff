@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "PRISM-ACCESS Companion: Open-Source Dual-Board AAC Application and Standardized Chairside & Large-Print Laminated Inclusion Toolkit for Clinical Research"
+message: "If you use this software or laminated clinical research inclusion toolkit, please cite it using the metadata below."
+type: software
+authors:
+  - name: "Leroy's Prism"
+    email: "leroysprism@gmail.com"
+    website: "https://leroysprism.github.io/PRISM-ACCESS/"
+repository-code: "https://github.com/leroysprism/PRISM-ACCESS"
+url: "https://leroysprism.github.io/PRISM-ACCESS/"
+abstract: >-
+  PRISM-ACCESS Companion is a zero-setup, offline-capable HTML5 Augmentative and
+  Alternative Communication (AAC) web application paired with Section 508-conformant
+  5x7 pocket laminated chairside cards and APH-compliant large-print (8.5x11 and 11x17)
+  1-to-1 screen replicas for low-vision participants.
+keywords:
+  - "augmentative and alternative communication"
+  - "AAC"
+  - "clinical research inclusion"
+  - "accessible informed consent"
+  - "MRI implant safety screening"
+  - "low vision large print"
+  - "disability inclusion"
+  - "Section 508"
+license: MIT
+version: "1.5.0"
+date-released: "2026-12-06"
