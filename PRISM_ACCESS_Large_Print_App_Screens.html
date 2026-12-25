@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (APH &amp; Section 508 Low-Vision Edition)</title>
+<title>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (Low-Vision Edition)</title>
 <style>
   :root {
     --black: #000000;
@@ -104,7 +104,7 @@
     page-break-after: always;
     break-after: page;
   }
-  .screen-sheet:last-of-type {
+  .screen-sheet:last-child {
     page-break-after: auto;
     break-after: auto;
   }
@@ -391,18 +391,19 @@
 <div class="print-toolbar" role="region" aria-label="Large Print Formatting and Print Controls">
   <div class="toolbar-header">
     <div>
-      <h1>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (Low-Vision Standardized Edition)</h1>
-      <p>1-to-1 layout, wording, pop-up test explanations, and safety screening match to the digital app. Print double-sided and matte-laminate (anti-glare).</p>
+      <h1>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (Low-Vision Edition, version 1.9.0)</h1>
+      <p>Same words and answer order as the app. A communication aid, not a consent form. Print double-sided and matte-laminate (anti-glare).</p>
     </div>
   </div>
   <div class="toolbar-controls">
     <button type="button" class="btn-tool active" id="btnLetter" onclick="setPaperSize('letter')">8.5"&times;11" Letter Large Print</button>
     <button type="button" class="btn-tool" id="btnTabloid" onclick="setPaperSize('tabloid')">11"&times;17" Tabloid Extra-Large Print</button>
-    <button type="button" class="btn-tool btn-print" onclick="window.print()">Print / Save Section 508 PDF</button>
+    <button type="button" class="btn-tool btn-print" onclick="window.print()">Print / Save PDF</button>
   </div>
 </div>
 
 <!-- SHEET 1 FRONT — SCREEN 1A -->
+<main>
 <article class="screen-sheet" aria-label="Screen 1A: Informed Consent Steps 1 and 2 Large Print">
   <div>
     <header class="std-header">
@@ -416,20 +417,20 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="lp-card" aria-labelledby="s1-title">
-      <h3 class="lp-step-title" id="s1-title">Step 1 of 4: Why We Are Doing This Study</h3>
+      <h3 class="lp-step-title" id="s1-title">Step 1 of 5: Why We Are Doing This Study</h3>
       <p class="lp-body">Doctors and scientists want to learn how to help people like you. This is a science study, not a regular doctor checkup.</p>
       <div class="lp-question">Check Understanding: Is this a regular doctor checkup, or a science study to help learn?</div>
       <div class="lp-choice-list">
-        <div class="lp-choice">&#9744; &#x1F52C; Science study to help learn</div>
         <div class="lp-choice">&#9744; &#x1FA7A; Regular doctor checkup</div>
+        <div class="lp-choice">&#9744; &#x1F52C; Science study to help learn</div>
         <div class="lp-choice">&#9744; &#x1F504; Explain again please</div>
       </div>
       <div class="lp-reteach">
-        <strong>Visual Re-Teach:</strong> At a regular checkup, a doctor checks if you are sick. Today, you are helping scientists learn new things so they can help many people.
+        <strong>Let's look again:</strong> At a regular checkup, a doctor checks if you are sick. Today, you are helping scientists learn new things so they can help many people.
       </div>
     </section>
     <section class="lp-card" aria-labelledby="s2-title">
-      <h3 class="lp-step-title" id="s2-title">Step 2 of 4: What Will Happen Today (See Screens 1C &amp; 1D for Details)</h3>
+      <h3 class="lp-step-title" id="s2-title">Step 2 of 5: What Will Happen Today (See Screens 1C &amp; 1D for Details)</h3>
       <div class="proc-check-grid">
         <div>&#9744; &#x1F4F1; Tablet Games</div>
         <div>&#9744; &#x1FA7A; Vital Signs</div>
@@ -440,15 +441,15 @@
       </div>
       <div class="lp-question">Check Understanding: Will we do any surprise tests that we did not show you first?</div>
       <div class="lp-choice-list">
-        <div class="lp-choice">&#9744; &#x2705; No surprises — only what you show me</div>
+        <div class="lp-choice">&#9744; &#x1F4CB; No surprises — only what you show me</div>
         <div class="lp-choice">&#9744; &#x2753; Yes, surprise tests</div>
         <div class="lp-choice">&#9744; &#x1F440; Show me the steps again</div>
       </div>
     </section>
   </div>
   <footer class="std-footer">
-    <span>PRISM-ACCESS &bull; Subject ID: ____________</span>
-    <span>Standardized Replica of App Screen 1A</span>
+    <span>PRISM-ACCESS &bull; Study ID code: ____________</span>
+    <span>Matches app screen 1A</span>
   </footer>
 </article>
 
@@ -466,7 +467,7 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="lp-card" aria-labelledby="s3-title">
-      <h3 class="lp-step-title" id="s3-title">Step 3 of 4: Good Things &amp; Hard Things</h3>
+      <h3 class="lp-step-title" id="s3-title">Step 3 of 5: Good Things &amp; Hard Things</h3>
       <p class="lp-body">Being in this study might not help your body directly. Some parts might feel uncomfortable, loud, or take extra time.</p>
       <div class="lp-question">Check Understanding: Could part of this study feel uncomfortable or take extra time?</div>
       <div class="lp-choice-list">
@@ -474,15 +475,15 @@
       </div>
     </section>
     <section class="lp-card" aria-labelledby="s4-title">
-      <h3 class="lp-step-title" id="s4-title">Step 4 of 4: You Are the Boss of Your Body</h3>
+      <h3 class="lp-step-title" id="s4-title">Step 4 of 5: You Are the Boss of Your Body</h3>
       <p class="lp-body">You get to choose. You can say NO right now. Even if you say YES today, you can say STOP anytime and nobody will be mad.</p>
       <div class="lp-question">Check Understanding: If you say YES now, what happens if you want to stop later?</div>
       <div class="lp-choice-list">
-        <div class="lp-choice">&#9744; &#x1F6D1; We stop right away &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F512; Have to finish &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F504; Tell me more</div>
+        <div class="lp-choice">&#9744; &#x1F512; Have to finish &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F6D1; We stop right away &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F504; Tell me more</div>
       </div>
     </section>
     <section class="lp-card" aria-labelledby="s5-title">
-      <h3 class="lp-step-title" id="s5-title">Step 5: Your Choice (Pick What You Want Right Now)</h3>
+      <h3 class="lp-step-title" id="s5-title">Step 5 of 5: Your Choice (Pick What You Want Right Now)</h3>
       <div class="lp-choice-list">
         <div class="lp-choice">&#9744; &#x2705; YES — I want to join this study</div>
         <div class="lp-choice">&#9744; &#x1F914; THINK ABOUT IT — I want more time</div>
@@ -492,8 +493,8 @@
     </section>
   </div>
   <footer class="std-footer">
-    <span>PRISM-ACCESS &bull; Matte Laminated &bull; Dry-Erase Circle / Point</span>
-    <span>Standardized Replica of App Screen 1B</span>
+    <span>A communication aid, not a signed consent form</span>
+    <span>Matches app screen 1B</span>
   </footer>
 </article>
 
@@ -540,7 +541,7 @@
   </div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Circle Yes/No With Dry-Erase Marker Before Procedures</span>
-    <span>Standardized Replica of App Screen 1C</span>
+    <span>Matches app screen 1C</span>
   </footer>
 </article>
 
@@ -561,7 +562,7 @@
       <div class="test-block-header">&#x1F9EA; 4. Saliva Cheek Swab (1–2 Minutes)</div>
       <div class="test-detail-row"><strong>What Happens:</strong> After 15–30 minutes without food or drink, gently rub a soft sponge stick inside cheek for 15–30 seconds.</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> No poke or pain; soft sponge feels dry, tickly, or funny against cheek and gums.</div>
-      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Coded without your name for stress markers or DNA (protected by GINA); you choose if leftovers are kept.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Coded without your name for stress markers or DNA (a U.S. law, GINA, limits how health insurers and most employers can use gene results); you choose if leftovers are kept.</div>
       <div class="screen-box-lp">
         Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Food, drink (except water), gum, or toothbrushing in past 30 min? &nbsp;|&nbsp; &#9744; Yes &#9744; No Mouth sores or sponge allergy?
       </div>
@@ -587,7 +588,7 @@
   </div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Any "Yes" Answer Requires Clinician Review Before Starting</span>
-    <span>Standardized Replica of App Screen 1D</span>
+    <span>Matches app screen 1D</span>
   </footer>
 </article>
 
@@ -617,7 +618,7 @@
   </div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Wait 10–15 Seconds Silently After Pointing</span>
-    <span>Standardized Replica of App Screen 2A</span>
+    <span>Matches app screen 2A</span>
   </footer>
 </article>
 
@@ -651,7 +652,7 @@
   </div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Identical Tile Order to Digital App Quick Study Board</span>
-    <span>Standardized Replica of App Screen 2B</span>
+    <span>Matches app screen 2B</span>
   </footer>
 </article>
 
@@ -708,7 +709,7 @@
   </div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Wipe Clean With Alcohol Pad Between Visits</span>
-    <span>Standardized Replica of App Screen 2C</span>
+    <span>Matches app screen 2C</span>
   </footer>
 </article>
 
@@ -746,9 +747,10 @@
   </div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Model Here — Never Take Participant's Personal AAC</span>
-    <span>Standardized Replica of App Screen 3</span>
+    <span>Matches app screen 3</span>
   </footer>
 </article>
+</main>
 
 <script>
   function setPaperSize(mode) {

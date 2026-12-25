@@ -31,7 +31,7 @@
   .print-btn { background: var(--navy); color: #ffffff; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 700; font-size: 0.88rem; cursor: pointer; white-space: nowrap; }
   .update-btn { background: var(--teal); color: #ffffff; border: none; border-radius: 7px; padding: 8px 12px; font-weight: 700; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
   .card-sheet { width: 5in; min-height: 7in; background: #ffffff; border: 2px solid var(--ink); margin: 0 auto 24px; padding: 0.22in; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 14px rgba(0,0,0,0.15); page-break-after: always; break-after: page; }
-  .card-sheet:last-of-type { page-break-after: auto; break-after: auto; }
+  .card-sheet:last-child { page-break-after: auto; break-after: auto; }
   .card-header { background: var(--navy); color: #ffffff; padding: 7px 10px; border-radius: 6px; margin-bottom: 7px; }
   .card-header.teal { background: var(--teal); }
   .card-header.ink { background: var(--ink); }
@@ -59,8 +59,8 @@
   .write-line { border-bottom: 1.5px dashed var(--ink); height: 15px; margin-top: 3px; }
   .qr-footer { border-top: 1.5px solid var(--border); padding-top: 5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .qr-item { display: flex; align-items: center; gap: 6px; flex: 1; }
-  .qr-box { width: 44px; height: 44px; border: 1px solid #0f172a; background: #ffffff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-  .qr-box svg { width: 42px; height: 42px; display: block; }
+  .qr-box { width: 74px; height: 74px; background: #ffffff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .qr-box svg { width: 74px; height: 74px; display: block; }
   .qr-meta { font-size: 6.6pt; line-height: 1.22; color: var(--ink); word-break: break-all; }
   .qr-meta strong { display: block; font-size: 7pt; color: var(--navy); }
   .card-footer { border-top: 1px solid var(--border); padding-top: 4px; font-size: 6.9pt; color: var(--muted); display: flex; justify-content: space-between; }
@@ -72,25 +72,26 @@
 <div class="print-toolbar" role="region" aria-label="Print and QR Code Setup">
   <div class="toolbar-top">
     <div>
-      <h1>PRISM-ACCESS — 5"&times;7" Laminated Clinical Inclusion Kit (Section 508 Print Packet)</h1>
+      <h1>PRISM-ACCESS — 5"&times;7" Laminated Clinical Inclusion Kit (Print Packet, version 1.9.0)</h1>
       <p>Print double-sided (flip on long edge) on cardstock, then matte-laminate (anti-glare) for dry-erase clinic use.</p>
     </div>
     <button type="button" class="print-btn" onclick="window.print()">Print / Save as 5"&times;7" PDF</button>
   </div>
   <div class="qr-config">
-    <div><label for="appUrlInput">Live App URL (GitHub Pages)</label><input type="url" id="appUrlInput" value="https://leroysprism.github.io/prism-access/"></div>
-    <div><label for="doiUrlInput">Print Kit / Zenodo DOI Link</label><input type="url" id="doiUrlInput" value="https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html"></div>
+    <div><label for="appUrlInput">Live App URL (GitHub Pages)</label><input type="url" id="appUrlInput" value="https://leroysprism.github.io/PRISM-ACCESS/"></div>
+    <div><label for="doiUrlInput">Print Kit Link</label><input type="url" id="doiUrlInput" value="https://leroysprism.github.io/PRISM-ACCESS/PRISM_ACCESS_Laminated_Kit_5x7.html"></div>
     <button type="button" class="update-btn" onclick="refreshAllQrCodes()">Update QR Codes</button>
   </div>
 </div>
+<main>
 <article class="card-sheet" aria-label="Card 1 Front: Study Coordinator Chairside Guide">
   <div>
     <header class="card-header"><div class="card-kicker">PRISM-ACCESS &bull; Card 1A &bull; Study Team Chairside Guide</div><h2 class="card-title">Communicating With Nonspeaking Participants</h2></header>
-    <section class="section-box blue"><h3 class="section-heading">1. Before the Visit Starts (3 Minutes)</h3><ul class="tight-list"><li><strong>Protect Personal AAC:</strong> Never move, take, or reprogram the participant's own device. Open <em>PRISM-ACCESS</em> on a clinic tablet/phone for staff modeling.</li><li><strong>Check the Passport:</strong> Confirm how the participant signals <em>YES</em>, <em>NO/STOP</em>, pain, and sensory triggers before entering the exam room.</li><li><strong>Match Today's Steps:</strong> Toggle on only today's procedures in Tab 1 so visual consent cards match the exact visit.</li></ul></section>
-    <section class="section-box"><h3 class="section-heading">2. Accessible Informed Consent &amp; Assent</h3><ul class="tight-list"><li><strong>Speak Directly to the Participant:</strong> Sit at eye level and address the participant directly, not solely the parent or support partner.</li><li><strong>Chunk-and-Check Verification:</strong> Present one plain-language card at a time. If an answer is missed or <em>"Explain Again"</em> is tapped, read the <strong>Visual Re-Teach</strong> box calmly and re-check.</li><li><strong>Honor Non-Coercive Choices:</strong> Treat <em>"Think About It,"</em> <em>"Learn More,"</em> or <em>"No"</em> as valid outcomes without pressure.</li></ul></section>
+    <section class="section-box blue"><h3 class="section-heading">1. Before the Visit Starts (3 Minutes)</h3><ul class="tight-list"><li><strong>Protect Personal AAC:</strong> Never move, take, or reprogram the participant's own device. Open <em>PRISM-ACCESS</em> on a clinic tablet/phone for staff modeling.</li><li><strong>Check the Passport:</strong> Confirm how the participant signals <em>YES</em>, <em>NO/STOP</em>, pain, and sensory triggers before entering the exam room.</li><li><strong>Match Today's Steps:</strong> Toggle on only today's procedures in Tab 1 so the study steps match the exact visit.</li></ul></section>
+    <section class="section-box"><h3 class="section-heading">2. Check Understanding and Choice</h3><ul class="tight-list"><li><strong>Speak Directly to the Participant:</strong> Sit at eye level and address the participant directly, not solely the parent or support partner.</li><li><strong>Chunk-and-Check Verification:</strong> Present one plain-language card at a time. If an answer is missed or <em>"Explain Again"</em> is tapped, read the <strong>Let's look again</strong> box calmly and re-check.</li><li><strong>Honor Non-Coercive Choices:</strong> Treat <em>"Think About It,"</em> <em>"Learn More,"</em> or <em>"No"</em> as valid outcomes without pressure.</li></ul></section>
     <section class="section-box amber"><h3 class="section-heading amber">3. During Procedures &amp; Data Collection</h3><ul class="tight-list"><li><strong>10-Second Silent Wait Rule:</strong> After asking a question, start the 10s timer and wait silently without repeating or rephrasing.</li><li><strong>Show Me First:</strong> Demonstrate cuffs, sensors, or swabs on a model or your own hand before touching the participant.</li><li><strong>Skip "Wh-" &amp; Negative Questions:</strong> Replace <em>"Why are you upset?"</em> with concrete choices (<em>"Too loud or hurts?"</em>).</li></ul></section>
   </div>
-  <footer class="qr-footer"><div class="qr-item"><div class="qr-box" id="qr-1a-app"></div><div class="qr-meta"><strong>Scan: Open Live App</strong><span class="app-url-text">https://leroysprism.github.io/prism-access/</span></div></div><div class="qr-item"><div class="qr-box" id="qr-1a-kit"></div><div class="qr-meta"><strong>Scan: Print Kit &amp; DOI</strong><span class="doi-url-text">https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html</span></div></div></footer>
+  <footer class="qr-footer"><div class="qr-item"><div class="qr-box" id="qr-1a-app"></div><div class="qr-meta"><strong>Scan: Open Live App</strong><span class="app-url-text">https://leroysprism.github.io/PRISM-ACCESS/</span></div></div><div class="qr-item"><div class="qr-box" id="qr-1a-kit"></div><div class="qr-meta"><strong>Scan: Print Kit</strong><span class="doi-url-text">https://leroysprism.github.io/PRISM-ACCESS/PRISM_ACCESS_Laminated_Kit_5x7.html</span></div></div></footer>
 </article>
 <article class="card-sheet" aria-label="Card 1 Back: Parent and Caregiver Study Visit Guide">
   <div>
@@ -99,7 +100,7 @@
     <section class="section-box"><h3 class="section-heading">2. Protect Pacing &amp; Real Assent</h3><ul class="tight-list"><li><strong>Guard the 10-Second Pause:</strong> Remind staff to pause silently after asking a question so your child has motor planning time.</li><li><strong>Use the Safety Bar Early:</strong> Tap <strong>SHOW ME FIRST</strong> before unfamiliar equipment touches your child, or <strong>SENSORY BREAK</strong> at early signs of overload.</li><li><strong>Your Child Can Say No:</strong> Even after signing consent, your child has the right to pause or stop any research step at any time.</li></ul></section>
     <section class="section-box amber"><h3 class="section-heading amber">3. Low-Tech Clinic Inclusion Box Checklist</h3><ul class="tight-list"><li><strong>Matte-Laminated Cards (5"&times;7" &amp; Large-Print 8.5"&times;11"):</strong> Anti-glare backup boards when batteries die, in MRI zones, or for low vision.</li><li><strong>Dry-Erase Marker + Wipe:</strong> Circle body areas or check off visual schedule steps.</li><li><strong>Demo Items &amp; Sensory Gear:</strong> Practice cuff/swab/EEG cap + noise-reducing headphones &amp; tinted visor.</li></ul></section>
   </div>
-  <footer class="qr-footer"><div class="qr-item"><div class="qr-box" id="qr-1b-app"></div><div class="qr-meta"><strong>Scan: Parent Phone Board</strong><span class="app-url-text">https://leroysprism.github.io/prism-access/</span></div></div><div class="qr-item"><div class="qr-box" id="qr-1b-kit"></div><div class="qr-meta"><strong>Scan: Download Cards</strong><span class="doi-url-text">https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html</span></div></div></footer>
+  <footer class="qr-footer"><div class="qr-item"><div class="qr-box" id="qr-1b-app"></div><div class="qr-meta"><strong>Scan: Parent Phone Board</strong><span class="app-url-text">https://leroysprism.github.io/PRISM-ACCESS/</span></div></div><div class="qr-item"><div class="qr-box" id="qr-1b-kit"></div><div class="qr-meta"><strong>Scan: Download Cards</strong><span class="doi-url-text">https://leroysprism.github.io/PRISM-ACCESS/PRISM_ACCESS_Laminated_Kit_5x7.html</span></div></div></footer>
 </article>
 <article class="card-sheet" aria-label="Card 2 Front: Zero-Battery Participant Communication Board">
   <div>
@@ -127,6 +128,7 @@
   </div>
   <footer class="card-footer"><span>PRISM-ACCESS &bull; Wipe clean with alcohol pad after visit</span><span>Card 2 Back (5"&times;7")</span></footer>
 </article>
+</main>
 <script>
   const QRGen = (() => {
     const EXP = new Array(512), LOG = new Array(256);
@@ -185,15 +187,15 @@
       const coords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
       const coords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
       for (let i = 0; i < 15; i++) { mod[coords1[i][0]][coords1[i][1]] = fBits[i]; mod[coords2[i][0]][coords2[i][1]] = fBits[i]; }
-      const qz = 2; const dim = size + qz * 2; let rects = "";
+      const qz = 4; const dim = size + qz * 2; let rects = "";
       for (let r = 0; r < size; r++) { for (let c = 0; c < size; c++) { if (mod[r][c]) rects += `<rect x="${c + qz}" y="${r + qz}" width="1" height="1"/>`; } }
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges"><rect width="${dim}" height="${dim}" fill="#ffffff"/><g fill="#0f172a">${rects}</g></svg>`;
     }
     return { toSvg: encodeBytes };
   })();
   function refreshAllQrCodes() {
-    const appUrl = document.getElementById("appUrlInput").value.trim() || "https://leroysprism.github.io/prism-access/";
-    const doiUrl = document.getElementById("doiUrlInput").value.trim() || "https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html";
+    const appUrl = document.getElementById("appUrlInput").value.trim() || "https://leroysprism.github.io/PRISM-ACCESS/";
+    const doiUrl = document.getElementById("doiUrlInput").value.trim() || "https://leroysprism.github.io/PRISM-ACCESS/PRISM_ACCESS_Laminated_Kit_5x7.html";
     const appSvg = QRGen.toSvg(appUrl), doiSvg = QRGen.toSvg(doiUrl);
     ["qr-1a-app", "qr-1b-app"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = appSvg; });
     ["qr-1a-kit", "qr-1b-kit"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = doiSvg; });

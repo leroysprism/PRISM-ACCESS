@@ -7,7 +7,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PRISM-ACCESS">
 <meta name="theme-color" content="#0f294a">
-<title>PRISM-ACCESS — Clinical Research Companion (Offline AAC &amp; Accessible Consent)</title>
+<title>PRISM-ACCESS: a free communication and understanding aid for research visits</title>
+<meta name="description" content="A free app that helps people who use AAC understand a research visit, ask questions, and say yes, no or stop.">
+<meta name="version" content="1.9.0">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <style>
   :root {
     --navy: #0f294a;
@@ -37,9 +41,7 @@
     --border: #000000;
   }
 
-  body.large-text {
-    font-size: 118%;
-  }
+  html.large-text { font-size: 125%; }
 
   * { box-sizing: border-box; }
   html, body {
@@ -49,14 +51,11 @@
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.4;
-    overflow-x: hidden;
   }
+  body { overflow-x: clip; }
 
-  /* Sticky Top App Header & Persistent Safety Bar */
+  /* App header. Only the STOP bar below it stays on screen. */
   .app-shell-top {
-    position: sticky;
-    top: 0;
-    z-index: 900;
     background: var(--navy);
     color: #ffffff;
     box-shadow: 0 3px 12px rgba(15, 41, 74, 0.25);
@@ -138,6 +137,9 @@
 
   /* Persistent 4-Button Procedural Autonomy Safety Bar */
   .safety-bar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 900;
     background: #091a32;
     border-top: 1px solid rgba(255, 255, 255, 0.16);
     padding: 8px 12px;
@@ -707,153 +709,448 @@
     padding-top: 10px;
     border-top: 1.5px solid #e2e8f0;
   }
+
+  /* ===== v1.7.0 ease-of-use fixes ===== */
+  [hidden] { display: none !important; }
+  button { touch-action: manipulation; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+  }
+  .util-btn { min-height: 44px; font-size: 0.82rem; }
+  .mini-speak-btn { min-height: 44px; padding: 8px 12px; font-size: 0.85rem; }
+  .pill-toggle, .pill-learn { min-height: 44px; }
+  .scr-pill { min-height: 44px; padding: 8px 14px; font-size: 0.9rem; }
+  .scr-pill.sel-yes, .scr-pill.sel-no, .scr-pill.sel-unsure {
+    background: var(--navy); color: #ffffff; border-color: var(--navy);
+  }
+  .btn-slow { background: #b45309; }
+  .btn-break { background: #0f766e; }
+  .choice-btn.locked { opacity: 0.55; cursor: not-allowed; }
+  .lock-note { margin: 8px 0 0; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+  .lock-note.flash { color: var(--crimson); }
+  .confirm-panel {
+    margin-top: 12px; padding: 12px; border: 3px solid var(--navy);
+    border-radius: var(--radius); background: var(--tint-blue);
+  }
+  .confirm-panel p { margin: 0 0 10px; font-size: 1.1rem; font-weight: 800; }
+  .passport-strip {
+    margin: 0 0 12px; padding: 10px 12px; border-radius: var(--radius);
+    background: var(--tint-amber); border: 2px solid #b45309;
+    font-size: 0.95rem; font-weight: 700;
+  }
+  .restore-banner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin: 0 0 12px; padding: 10px 12px; border-radius: var(--radius);
+    background: var(--tint-green); border: 2px solid var(--green); font-weight: 700;
+  }
+  .exit-hold-btn {
+    display: none; position: relative; overflow: hidden;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  .exit-hold-btn .hold-fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+    background: rgba(255, 255, 255, 0.4); pointer-events: none;
+  }
+  body.participant-mode .utility-controls,
+  body.participant-mode .nav-tabs-wrap,
+  body.participant-mode .brand-sub { display: none; }
+  body.participant-mode .exit-hold-btn { display: inline-flex; }
+  @media (max-width: 640px) {
+    .brand-sub { display: none; }
+    .brand-bar { padding: 6px 10px; }
+    .utility-controls { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; }
+    .util-btn { flex-shrink: 0; }
+    .nav-tabs { grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px 6px; }
+    .tab-btn { font-size: 0.74rem; padding: 6px 4px; }
+  }
+  /* ===== v1.8.0 research-access additions ===== */
+  .nav-tabs { grid-template-columns: repeat(5, 1fr); }
+  .answer-source-bar {
+    max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center;
+    gap: 6px 14px; padding: 4px 10px 8px; font-size: 0.82rem; font-weight: 700; color: #ffffff;
+  }
+  .answer-source-bar .src-group { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .answer-source-bar .src-label { margin-right: 2px; }
+  .src-pill {
+    min-height: 40px; padding: 6px 10px; border: 2px solid #ffffff; border-radius: 999px;
+    background: transparent; color: #ffffff; font-weight: 800; font-size: 0.8rem; cursor: pointer;
+  }
+  .src-pill.on { background: #ffffff; color: var(--navy); }
+  .src-pill.proxy.on { background: #fecaca; color: var(--crimson); border-color: #fecaca; }
+  .proxy-warning { color: #fecaca; font-weight: 800; }
+  body.participant-mode .answer-source-bar,
+  body.participant-mode .staff-setup { display: none; }
+  .measure-question { font-size: 1.6rem; font-weight: 800; line-height: 1.3; margin: 6px 0 14px; }
+  .measure-meta { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+  .measure-answers { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .measure-btn {
+    min-height: 100px; font-size: 1.2rem; font-weight: 800; border: 3px solid var(--navy);
+    border-radius: var(--radius); background: #ffffff; color: var(--text); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px;
+  }
+  .measure-btn .m-sym { font-size: 2.1rem; line-height: 1; }
+  .measure-btn.selected { background: var(--tint-blue); box-shadow: 0 0 0 4px #f59e0b; }
+  .measure-btn.secondary { min-height: 64px; font-size: 1rem; border-style: dashed; }
+  .scale-bar { width: 38px; height: 48px; border: 3px solid var(--navy); border-radius: 6px; position: relative; overflow: hidden; background: #ffffff; }
+  .scale-bar span { position: absolute; left: 0; right: 0; bottom: 0; background: var(--navy); }
+  .eye-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 96px; }
+  .eye-grid .measure-btn { min-height: 150px; font-size: 1.5rem; }
+  .measure-extra { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .measure-extra .measure-btn { flex: 1 1 140px; }
+  .measure-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .measure-table th, .measure-table td { border-bottom: 1px solid #e2e8f0; padding: 6px; text-align: left; vertical-align: top; }
+  .measure-table tr.proxy-row td { background: var(--tint-red); }
+  .field-group.wide { grid-column: 1 / -1; }
+  .field-group textarea { width: 100%; min-height: 70px; font: inherit; padding: 8px; border-radius: 8px; border: 2px solid #cbd5e1; }
+  .private-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; margin-left: 6px; vertical-align: middle; }
+  .private-panel { border: 2px dashed #b45309; }
+  .check-row { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; font-weight: 700; }
+  .check-row input { width: 22px; height: 22px; flex-shrink: 0; }
+  @media (max-width: 640px) {
+    .nav-tabs { grid-template-columns: repeat(5, 1fr); }
+    .tab-btn { font-size: 0.66rem; padding: 6px 2px; }
+    .answer-source-bar { flex-wrap: nowrap; overflow-x: auto; }
+    .answer-source-bar .src-group { flex-wrap: nowrap; }
+    .src-pill { flex-shrink: 0; }
+    .eye-grid { gap: 24px 24px; }
+  }
+  /* ===== v1.9.0: joined fixes from the two earlier lines, plus access and focus ===== */
+  .ver { font-size: 0.72rem; font-weight: 800; background: rgba(255,255,255,0.18); border-radius: 6px; padding: 2px 6px; vertical-align: middle; white-space: nowrap; }
+  .skip-link { position: absolute; left: -9999px; top: 0; background: #fff; color: #0f294a; padding: 12px 16px; font-weight: 800; z-index: 2000; }
+  .skip-link:focus { left: 8px; top: 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, summary:focus-visible, .audit-preview:focus-visible { outline: 4px solid #1d4ed8; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+  .app-shell-top button:focus-visible, .safety-bar-wrap button:focus-visible, .speech-banner button:focus-visible, .answer-source button:focus-visible, .answer-source summary:focus-visible { outline-color: #fde047; }
+  main:focus, .modal-box:focus, .step-card:focus { outline: none; }
+  .safety-btn { min-height: 56px; }
+  .som-btn { min-height: 60px; }
+  .comm-tile-btn { min-height: 118px; }
+  .sentence-btn { min-height: 64px; }
+  .timer-strip { margin-top: 6px; border-radius: 8px; }
+  .timer-progress { max-width: 30vw; }
+  .nav-tabs-wrap .tab-btn { font-size: 0.86rem; }
+  .free-footer { max-width: 1120px; margin: 0 auto; padding: 16px 16px 40px; font-size: 0.95rem; color: var(--text); }
+  .free-footer a { color: var(--navy); font-weight: 800; }
+  .welcome { border-color: var(--teal); background: var(--tint-teal); }
+  .welcome p { margin: 0 0 10px; font-size: 1.05rem; }
+  .welcome .start-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .welcome .start-row .dl-btn { min-height: 64px; font-size: 1rem; background: #fff; }
+  .staff-note { border-left: 5px solid var(--amber); background: var(--tint-amber); color: #431407; border-radius: 8px; padding: 10px 12px; margin: 0 0 14px; font-size: 0.92rem; font-weight: 600; }
+  .staff-fold summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .staff-fold summary::before { content: "▸"; font-weight: 900; color: var(--navy); }
+  .staff-fold[open] summary::before { content: "▾"; }
+  .staff-fold summary::-webkit-details-marker { display: none; }
+  .staff-fold[open] summary { margin-bottom: 10px; }
+  .fold-hint { font-size: 0.88rem; font-weight: 700; color: var(--muted); }
+
+  /* One step at a time */
+  .stepper { margin: 0 0 12px; scroll-margin-top: 104px; }
+  html.large-text .stepper { scroll-margin-top: 150px; }
+  body.first-look .answer-source { display: none; }
+  .step-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 1.05rem; color: var(--navy); }
+  .step-dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+  .step-dot { min-height: 44px; border: 2px solid var(--border); border-radius: 10px; background: #fff; color: var(--text); font-weight: 800; font-size: 0.95rem; cursor: pointer; }
+  .step-dot.done { background: var(--tint-green); border-color: var(--green); }
+  .step-dot.now { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .one-step .steps-wrap { display: block; }
+  .one-step .step-card { display: none; }
+  .one-step .step-card.current { display: block; }
+  .one-step .step-card .consent-body { font-size: 1.25rem; line-height: 1.5; }
+  .one-step .step-card .teach-q { font-size: 1.12rem; }
+  .one-step .step-card .choice-btn { min-height: 64px; font-size: 1.08rem; }
+  .step-move { display: none; justify-content: space-between; gap: 10px; }
+  .one-step .step-move { display: flex; }
+  .step-move .dl-btn { min-height: 60px; flex: 1; justify-content: center; font-size: 1.05rem; }
+  .step-move .dl-btn[disabled] { opacity: 0.45; cursor: default; }
+  .step-move .ready { box-shadow: 0 0 0 4px #f59e0b; }
+  .learn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .learn-row .pill-learn { flex: 0 1 auto; min-height: 48px; font-size: 0.92rem; padding: 8px 12px; }
+
+  /* Who is answering: folded away until needed */
+  .answer-source { background: var(--navy); color: #fff; }
+  .answer-source summary { max-width: 1120px; margin: 0 auto; padding: 10px 14px; min-height: 44px; cursor: pointer; font-weight: 700; font-size: 0.92rem; }
+  .answer-source-bar { flex-direction: column; align-items: flex-start; gap: 10px; padding: 4px 14px 14px; }
+  .answer-source-bar, .answer-source-bar .src-group { flex-wrap: wrap; }
+  .answer-source-bar .src-group { gap: 8px; }
+  .field-group input, .field-group select { min-height: 48px; }
+  .src-pill { min-height: 44px; font-size: 0.88rem; }
+  body.participant-mode .answer-source, body.participant-mode .free-footer, body.participant-mode .welcome, body.participant-mode #restoreBanner { display: none !important; }
+
+  /* Participant Mode: a small menu of its own, bigger targets */
+  .p-nav { display: none; }
+  body.participant-mode .p-nav { display: flex; gap: 8px; max-width: 1120px; margin: 0 auto; padding: 10px 12px 0; }
+  .p-nav .tab-btn { flex: 1; min-height: 60px; font-size: 1.02rem; background: #fff; border-color: var(--border); }
+  .p-nav .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  body.participant-mode .safety-btn { min-height: 72px; font-size: 1rem; }
+  body.participant-mode .comm-tile-btn { min-height: 128px; }
+  body.participant-mode .tile-label { font-size: 1.12rem; }
+  body.participant-mode .sentence-btn { min-height: 80px; font-size: 1.08rem; }
+  body.participant-mode .som-btn { min-height: 72px; font-size: 1rem; }
+
+  /* Pop-ups */
+  .modal-stop { width: 100%; margin-bottom: 10px; position: sticky; top: -8px; z-index: 5; min-height: 56px; font-size: 1rem; }
+  #autonomyModal { z-index: 1200; }
+  .signal-actions { display: grid; gap: 12px; }
+  .signal-actions .choice-btn { justify-content: center; font-size: 1.15rem; min-height: 68px; }
+  .clear-btn { border: 2px solid var(--crimson); background: #fff; color: var(--crimson); border-radius: 10px; padding: 10px 16px; font-weight: 800; font-size: 0.95rem; min-height: 54px; cursor: pointer; }
+  .new-steps { padding-left: 24px; margin: 0; }
+  .new-steps li { margin: 0 0 12px; font-weight: 800; }
+  .access-list { display: grid; gap: 10px; }
+  .access-list small { font-weight: 600; }
+
+  /* One switch and rest-to-choose */
+  .scan-on { outline: 6px solid #f59e0b !important; outline-offset: 3px; box-shadow: 0 0 0 3px #000 !important; border-radius: 10px; }
+  .scan-target { scroll-margin-top: 170px; scroll-margin-bottom: 30px; }
+  #dwellBar { display: none; position: fixed; height: 10px; background: rgba(0,0,0,0.45); border-radius: 6px; overflow: hidden; pointer-events: none; z-index: 3000; }
+  #dwellBar.on { display: block; }
+  #dwellBar span { display: block; height: 100%; width: 0; background: #f59e0b; }
+
+  @media (max-width: 640px) {
+    .utility-controls { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
+    .util-btn { justify-content: center; text-align: center; padding: 6px 4px; font-size: 0.76rem; line-height: 1.2; }
+    .safety-bar-wrap { padding: 6px 8px; }
+    .safety-bar { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .safety-btn { flex-direction: column; gap: 1px; padding: 5px 2px; font-size: 0.72rem; line-height: 1.15; min-height: 62px; }
+    .safety-btn span { font-size: 1.15rem; }
+    body.participant-mode .safety-btn { font-size: 0.76rem; padding: 5px 2px; min-height: 76px; }
+    .modal-stop, body.participant-mode .modal-stop { flex-direction: row; font-size: 1rem; min-height: 56px; }
+    .nav-tabs { grid-template-columns: repeat(3, 1fr); }
+    .nav-tabs-wrap .tab-btn { font-size: 0.8rem; min-height: 48px; padding: 6px 4px; }
+    .somatic-grid { gap: 8px; }
+    .p-nav .tab-btn { font-size: 0.95rem; }
+    .answer-source-bar, .answer-source-bar .src-group { flex-wrap: wrap; overflow: visible; }
+    html.large-text .safety-bar { grid-template-columns: repeat(2, 1fr); }
+    html.large-text .safety-btn { flex-direction: row; gap: 5px; min-height: 50px; }
+    html.large-text .utility-controls, html.large-text .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  body.high-contrast { --navy: #000000; --navy-light: #000000; --teal: #000000; --amber: #000000; --crimson: #7f0000; --green: #004d00; --tint-blue: #ffffff; --tint-teal: #ffffff; --tint-amber: #ffffff; --tint-red: #ffffff; --tint-green: #ffffff; }
+  body.high-contrast .card, body.high-contrast .choice-btn, body.high-contrast .comm-tile-btn, body.high-contrast .sentence-btn, body.high-contrast .som-btn, body.high-contrast .proc-card { border-width: 3px; }
+  body.high-contrast .choice-btn[aria-pressed="true"], body.high-contrast .som-btn[aria-pressed="true"], body.high-contrast .measure-btn.selected, body.high-contrast .step-dot.now { background: #000; color: #fff; }
+  body.high-contrast .proc-card, body.high-contrast .tab-btn, body.high-contrast .explain-block { background: #fff; }
+  body.high-contrast .staff-note { color: #000; }
+  body.high-contrast .tab-btn.active { background: #000; color: #fff; }
+  body.high-contrast .safety-btn { background: #000; color: #fff; border-width: 3px; }
+  body.high-contrast .btn-stop { background: #8b0000; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
-<body>
+<body class="first-look">
+
+<a class="skip-link" href="#mainContent">Skip to main content</a>
 
 <header class="app-shell-top">
   <div class="brand-bar">
     <div class="brand-title-wrap">
       <div class="prism-badge" aria-hidden="true">P</div>
       <div>
-        <h1 class="brand-name">PRISM-ACCESS</h1>
-        <span class="brand-sub">Clinical Research Companion &bull; Offline AAC &amp; Accessible Consent</span>
+        <h1 class="brand-name">PRISM-ACCESS <span class="ver">v1.9.0</span></h1>
+        <span class="brand-sub">Communication and understanding aid for research visits</span>
       </div>
     </div>
+    <button type="button" class="util-btn exit-hold-btn" id="exitParticipantBtn" aria-label="Staff: hold 2 seconds to exit Participant Mode">🔓 Staff: hold 2 seconds to exit<span class="hold-fill" id="exitHoldFill"></span></button>
     <div class="utility-controls">
-      <button type="button" class="util-btn offline-highlight" onclick="switchTab('passport')">⬇️ Offline &amp; Print Kits</button>
-      <button type="button" class="util-btn" onclick="startWaitTimer(10)">⏱️ 10s Wait</button>
-      <button type="button" class="util-btn active" id="voiceToggleBtn" onclick="toggleVoice()">🔊 Voice: ON</button>
-      <button type="button" class="util-btn" id="largeTextBtn" onclick="toggleLargeText()">A+ Large Text</button>
-      <button type="button" class="util-btn" id="contrastBtn" onclick="toggleContrast()">◐ High Contrast</button>
+      <button type="button" class="util-btn" id="participantModeBtn" onclick="enterParticipantMode()">🔒 Participant Mode</button>
+      <button type="button" class="util-btn" id="accessBtn" onclick="openModal('accessModal')">🎛️ Ways to choose</button>
+      <button type="button" class="util-btn" id="waitBtn" onclick="startWaitTimer(getWaitSeconds())">⏱️ Wait 10s</button>
+      <button type="button" class="util-btn active" id="voiceToggleBtn" aria-pressed="true" onclick="toggleVoice()">🔊 Voice: ON</button>
+      <button type="button" class="util-btn" id="largeTextBtn" aria-pressed="false" onclick="toggleLargeText()">A+ Large Text</button>
+      <button type="button" class="util-btn" id="contrastBtn" aria-pressed="false" onclick="toggleContrast()">◐ High Contrast</button>
     </div>
   </div>
+</header>
 
-  <div class="safety-bar-wrap" role="region" aria-label="Persistent Procedural Autonomy Controls">
-    <div class="safety-bar">
-      <button type="button" class="safety-btn btn-stop" onclick="triggerAutonomySignal('STOP / PAUSE', 'Stop right now. Everything pauses immediately.')">&#x1F6D1; STOP / PAUSE</button>
-      <button type="button" class="safety-btn btn-show" onclick="triggerAutonomySignal('SHOW ME FIRST', 'Show me on a model or your hand first before touching me.')">&#x1F440; SHOW ME FIRST</button>
-      <button type="button" class="safety-btn btn-slow" onclick="triggerAutonomySignal('TOO FAST', 'Too fast. Please slow down and give me ten seconds.'); startWaitTimer(10);">&#x1F422; TOO FAST</button>
-      <button type="button" class="safety-btn btn-break" onclick="triggerAutonomySignal('SENSORY BREAK', 'I need a sensory break. Lower lights or offer headphones.')">&#x1F3A7; SENSORY BREAK</button>
-    </div>
+<div class="safety-bar-wrap" role="region" aria-label="Stop, pause and break buttons">
+  <div class="safety-bar">
+    <button type="button" class="safety-btn btn-stop" onclick="triggerAutonomySignal('STOP / PAUSE', 'Stop right now. Everything pauses immediately.')">🛑 STOP / PAUSE</button>
+    <button type="button" class="safety-btn btn-show" onclick="triggerAutonomySignal('SHOW ME FIRST', 'Show me on a model or your hand first before touching me.')">👀 SHOW ME FIRST</button>
+    <button type="button" class="safety-btn btn-slow" onclick="triggerAutonomySignal('TOO FAST', 'Too fast. Please slow down and give me more time.'); startWaitTimer(getWaitSeconds());">🐢 TOO FAST</button>
+    <button type="button" class="safety-btn btn-break" onclick="triggerAutonomySignal('SENSORY BREAK', 'I need a sensory break. Lower lights or offer headphones.')">🎧 SENSORY BREAK</button>
   </div>
-
-  <div class="timer-strip" id="waitTimerStrip" role="status" aria-live="polite">
-    <span id="waitTimerLabel">Silent Wait Rule Active: 10s remaining</span>
+  <div class="timer-strip" id="waitTimerStrip">
+    <span id="waitTimerLabel">Quiet wait</span>
     <div class="timer-progress"><div class="timer-fill" id="waitTimerFill"></div></div>
     <button type="button" class="mini-speak-btn" onclick="stopWaitTimer()">Done</button>
   </div>
+</div>
 
-  <nav class="nav-tabs-wrap" aria-label="Main Application Sections">
-    <div class="nav-tabs">
-      <button type="button" class="tab-btn active" data-tab="consent" onclick="switchTab('consent')">1. Consent Check</button>
-      <button type="button" class="tab-btn" data-tab="participant" onclick="switchTab('participant')">2. Participant Board</button>
-      <button type="button" class="tab-btn" data-tab="staff" onclick="switchTab('staff')">3. Staff &amp; Parent Board</button>
-      <button type="button" class="tab-btn" data-tab="passport" onclick="switchTab('passport')">4. Passport &amp; Offline Kit</button>
+<nav class="nav-tabs-wrap" aria-label="Main sections">
+  <div class="nav-tabs">
+    <button type="button" class="tab-btn active" aria-current="page" data-tab="consent" onclick="switchTab('consent')">1. Consent Check</button>
+    <button type="button" class="tab-btn" data-tab="participant" onclick="switchTab('participant')">2. Participant Board</button>
+    <button type="button" class="tab-btn" data-tab="staff" onclick="switchTab('staff')">3. Staff &amp; Parent Board</button>
+    <button type="button" class="tab-btn" data-tab="passport" onclick="switchTab('passport')">4. Passport &amp; Offline Kit<span class="private-dot" id="privateDot" hidden></span></button>
+    <button type="button" class="tab-btn" data-tab="measures" onclick="switchTab('measures')">5. Questions &amp; Measures</button>
+  </div>
+</nav>
+
+<nav class="p-nav" id="pNav" aria-label="My screens">
+  <button type="button" class="tab-btn" data-tab="participant" onclick="switchTab('participant')">💬 My words</button>
+  <button type="button" class="tab-btn" data-tab="consent" onclick="switchTab('consent')">📋 The study</button>
+  <button type="button" class="tab-btn" data-tab="measures" id="pNavQuestion" onclick="switchTab('measures')" hidden>❓ The question</button>
+</nav>
+
+<div class="answer-source" role="region" aria-label="Who is answering">
+<details id="answerSource">
+  <summary><span aria-hidden="true">✍️</span> Who is answering: <strong id="answerSummary">not set</strong></summary>
+  <div class="answer-source-bar">
+    <div class="src-group" role="group" aria-label="Who is answering">
+      <span class="src-label">Who:</span>
+      <button type="button" class="src-pill" data-who="Participant" aria-pressed="false" onclick="setAnswerWho('Participant')">The participant</button>
+      <button type="button" class="src-pill" data-who="Supported" aria-pressed="false" onclick="setAnswerWho('Supported')">The participant, with support</button>
+      <button type="button" class="src-pill proxy" data-who="Proxy" aria-pressed="false" onclick="setAnswerWho('Proxy')">Someone else (proxy)</button>
     </div>
-  </nav>
-</header>
+    <div class="src-group" role="group" aria-label="How the answer is given">
+      <span class="src-label">How:</span>
+      <button type="button" class="src-pill" data-how="Touch" aria-pressed="false" onclick="setAnswerHow('Touch')">Touch</button>
+      <button type="button" class="src-pill" data-how="Switch" aria-pressed="false" onclick="setAnswerHow('Switch')">Switch</button>
+      <button type="button" class="src-pill" data-how="Eye gaze" aria-pressed="false" onclick="setAnswerHow('Eye gaze')">Eye gaze</button>
+      <button type="button" class="src-pill" data-how="Partner pointing" aria-pressed="false" onclick="setAnswerHow('Partner pointing')">Partner pointing</button>
+      <button type="button" class="src-pill" data-how="Gesture or sign" aria-pressed="false" onclick="setAnswerHow('Gesture or sign')">Gesture or sign</button>
+    </div>
+    <span class="proxy-warning" id="proxyNote" hidden>Proxy answers are kept apart from the participant's own answers.</span>
+  </div>
+</details>
+</div>
 
-<main class="main-wrap">
+<main class="main-wrap" id="mainContent" tabindex="-1">
+  <section class="card welcome" id="welcomeCard" aria-labelledby="welcomeTitle">
+    <div class="card-header-row">
+      <h2 class="card-title teal" id="welcomeTitle">Free for everyone to use</h2>
+      <button type="button" class="mini-speak-btn" onclick="speakWelcome()">🔊 Listen</button>
+    </div>
+    <p id="welcomeText">People who use AAC are often left out of research. Then the results may not include them. This free app is here to help change that. It helps you learn about a study, ask questions, and say yes, no or stop.</p>
+    <p><strong>No cost. No account. No ads.</strong> What you type stays on this device.</p>
+    <p style="font-weight:800;">Where do you want to start?</p>
+    <div class="start-row" role="group" aria-label="Choose where to start">
+      <button type="button" class="dl-btn" onclick="switchTab('participant')">💬 <span>I use AAC</span></button>
+      <button type="button" class="dl-btn" onclick="switchTab('consent')">📋 <span>Show me the study steps</span></button>
+      <button type="button" class="dl-btn" onclick="switchTab('staff')">🤝 <span>I am family or staff</span></button>
+    </div>
+  </section>
+  <div class="restore-banner" id="restoreBanner" role="status" hidden><span id="restoreBannerText"></span><button type="button" class="mini-speak-btn" onclick="document.getElementById('restoreBanner').hidden = true">OK</button></div>
 
   <!-- =======================================================================
        TAB 1: CHUNK-AND-CHECK INFORMED CONSENT & TEST EXPLANATIONS
        ======================================================================= -->
   <section class="tab-panel active" id="tab-consent">
-    <div class="card">
-      <div class="card-header-row">
-        <h2 class="card-title">Today's Visit Procedures (Tap "Learn &amp; Safety Screen" for Details)</h2>
-        <span style="font-size:0.82rem;font-weight:700;color:var(--muted);">Toggle on only today's steps</span>
-      </div>
+    <div class="passport-strip" id="passportStripConsent" hidden></div>
+    <details class="card staff-setup staff-fold" id="setupFold">
+      <summary><span class="card-title">Staff: set up today's visit</span> <span class="fold-hint" id="setupHint"></span></summary>
+      <p class="staff-note"><strong>Research staff:</strong> This is example wording. Change your process to match your study's approved consent form. This app supports communication. It does not replace the consent form, ethics board approval or your safety screening.</p>
+      <p style="margin:0 0 10px;font-weight:700;">Turn on only today's steps.</p>
       <div class="proc-grid" id="procedureGrid"></div>
+      <button type="button" class="dl-btn primary" style="margin-top:12px;" onclick="handOverConsent()"><span aria-hidden="true">🔒</span> <span>Hand over in Participant Mode</span></button>
+    </details>
+
+    <div class="stepper" id="stepper" role="group" aria-label="Study steps">
+      <div class="step-line"><strong id="stepCount">Step 1 of 5</strong>
+        <button type="button" class="mini-speak-btn" id="stepViewBtn" aria-pressed="false" onclick="toggleStepView()">See all steps</button></div>
+      <div class="step-dots" id="stepDots"></div>
     </div>
 
-    <div class="tablet-two-col">
+    <div class="tablet-two-col steps-wrap">
       <!-- Step 1 -->
-      <div class="card">
+      <div class="card step-card" data-step="1" tabindex="-1">
         <div class="card-header-row">
-          <h3 class="card-title">Step 1 of 4: Why We Are Doing This Study</h3>
-          <button type="button" class="mini-speak-btn" onclick="speakText('Step 1. Doctors and scientists want to learn how to help people like you. This is a science study, not a regular doctor checkup. Is this a regular doctor checkup, or a science study to help learn?')">🔊 Listen</button>
+          <h2 class="card-title">Step 1 of 5: Why We Are Doing This Study</h2>
+          <button type="button" class="mini-speak-btn" onclick="speakText('Step 1. Doctors and scientists want to learn how to help people like you. This is a science study, not a regular doctor checkup. Is this a regular doctor checkup, or a science study to help learn?', true)">🔊 Listen</button>
         </div>
         <p class="consent-body">Doctors and scientists want to learn how to help people like you. This is a <strong>science study</strong>, not a regular doctor checkup.</p>
         <div class="teach-q">Check Understanding: Is this a regular doctor checkup, or a science study to help learn?</div>
-        <div class="choice-stack" id="step1Choices">
-          <button type="button" class="choice-btn" onclick="recordConsentStep(1, 'Science study to help learn', 'good', this)">&#x1F52C; Science study to help learn</button>
-          <button type="button" class="choice-btn" onclick="recordConsentStep(1, 'Regular doctor checkup', 'retry', this)">&#x1FA7A; Regular doctor checkup</button>
-          <button type="button" class="choice-btn" onclick="recordConsentStep(1, 'Explain again please', 'retry', this)">&#x1F504; Explain again please</button>
+        <div class="choice-stack" id="step1Choices" role="group" aria-label="Answers for step 1">
+          <button type="button" class="choice-btn" onclick="recordConsentStep(1, 'Regular doctor checkup', 'retry', this)">🩺 Regular doctor checkup</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(1, 'Science study to help learn', 'good', this)">🔬 Science study to help learn</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(1, 'Explain again please', 'again', this)">🔄 Explain again please</button>
         </div>
-        <div class="reteach-box" id="reteach-1">
-          <strong>Visual Re-Teach:</strong> At a regular checkup, a doctor checks if you are sick. Today, you are helping scientists learn new things so they can help many people. Let's try again together.
+        <div class="reteach-box" id="reteach-1" role="status">
+          <strong>Let's look again.</strong> At a regular checkup, a doctor checks if you are sick. Today, you are helping scientists learn new things so they can help many people. Then try the question again.
         </div>
       </div>
 
       <!-- Step 2 -->
-      <div class="card">
+      <div class="card step-card" data-step="2" tabindex="-1">
         <div class="card-header-row">
-          <h3 class="card-title">Step 2 of 4: What Will Happen Today</h3>
-          <button type="button" class="mini-speak-btn" onclick="speakText('Step 2. Today we will only do the steps you see on screen, and we will show you each tool first. Will we do any surprise tests that we did not show you first?')">🔊 Listen</button>
+          <h2 class="card-title">Step 2 of 5: What Will Happen Today</h2>
+          <button type="button" class="mini-speak-btn" onclick="speakStep2()">🔊 Listen</button>
         </div>
         <p class="consent-body" id="activeStepsSummary">Today's active steps: Tablet Games, Vital Signs. We will show you each tool on a model first.</p>
+        <div class="learn-row" id="step2Learn" role="group" aria-label="Learn about today's steps"></div>
         <div class="teach-q">Check Understanding: Will we do any surprise tests that we did not show you first?</div>
-        <div class="choice-stack" id="step2Choices">
-          <button type="button" class="choice-btn" onclick="recordConsentStep(2, 'No surprises — only what you show me', 'good', this)">&#x2705; No surprises — only what you show me</button>
-          <button type="button" class="choice-btn" onclick="recordConsentStep(2, 'Yes, surprise tests', 'retry', this)">&#x2753; Yes, surprise tests</button>
-          <button type="button" class="choice-btn" onclick="recordConsentStep(2, 'Show me the steps again', 'retry', this)">&#x1F440; Show me the steps again</button>
+        <div class="choice-stack" id="step2Choices" role="group" aria-label="Answers for step 2">
+          <button type="button" class="choice-btn" onclick="recordConsentStep(2, 'No surprises — only what you show me', 'good', this)">📋 No surprises — only what you show me</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(2, 'Yes, surprise tests', 'retry', this)">❓ Yes, surprise tests</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(2, 'Show me the steps again', 'again', this)">👀 Show me the steps again</button>
         </div>
-        <div class="reteach-box" id="reteach-2">
-          <strong>Visual Re-Teach:</strong> Zero surprises. Before anything touches you, you can tap <strong>SHOW ME FIRST</strong> and we will demonstrate it on a doll or our own hand.
+        <div class="reteach-box" id="reteach-2" role="status">
+          <strong>Let's look again.</strong> Zero surprises. Before anything touches you, you can tap <strong>SHOW ME FIRST</strong> and we will demonstrate it on a doll or our own hand.
         </div>
       </div>
 
       <!-- Step 3 -->
-      <div class="card">
+      <div class="card step-card" data-step="3" tabindex="-1">
         <div class="card-header-row">
-          <h3 class="card-title">Step 3 of 4: Good Things &amp; Hard Things</h3>
-          <button type="button" class="mini-speak-btn" onclick="speakText('Step 3. Being in this study might not help your body directly. Some parts might feel uncomfortable, loud, or take extra time. Could part of this study feel uncomfortable or take extra time?')">🔊 Listen</button>
+          <h2 class="card-title">Step 3 of 5: Good Things &amp; Hard Things</h2>
+          <button type="button" class="mini-speak-btn" onclick="speakText('Step 3. Being in this study might not help your body directly. Some parts might feel uncomfortable, loud, or take extra time. Could part of this study feel uncomfortable or take extra time?', true)">🔊 Listen</button>
         </div>
         <p class="consent-body">Being in this study might not help your body directly. Some parts might feel uncomfortable, loud, or take extra time.</p>
         <div class="teach-q">Check Understanding: Could part of this study feel uncomfortable or take extra time?</div>
-        <div class="choice-stack" id="step3Choices">
-          <button type="button" class="choice-btn" onclick="recordConsentStep(3, 'Yes, it might', 'good', this)">&#x1F44D; Yes, it might</button>
-          <button type="button" class="choice-btn" onclick="recordConsentStep(3, 'No, never', 'retry', this)">&#x1F6AB; No, never</button>
-          <button type="button" class="choice-btn" onclick="recordConsentStep(3, 'I have a question', 'retry', this)">&#x1F4AC; I have a question</button>
+        <div class="choice-stack" id="step3Choices" role="group" aria-label="Answers for step 3">
+          <button type="button" class="choice-btn" onclick="recordConsentStep(3, 'Yes, it might', 'good', this)">👍 Yes, it might</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(3, 'No, never', 'retry', this)">🚫 No, never</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(3, 'I have a question', 'again', this)">💬 I have a question</button>
         </div>
-        <div class="reteach-box" id="reteach-3">
-          <strong>Visual Re-Teach:</strong> Some tools (like an arm cuff squeeze or loud camera) can feel uncomfortable or take extra time. You can ask for a break anytime.
+        <div class="reteach-box" id="reteach-3" role="status">
+          <strong>Let's look again.</strong> Some tools (like an arm cuff squeeze or loud camera) can feel uncomfortable or take extra time. You can ask for a break anytime.
         </div>
       </div>
 
       <!-- Step 4 -->
-      <div class="card">
+      <div class="card step-card" data-step="4" tabindex="-1">
         <div class="card-header-row">
-          <h3 class="card-title">Step 4 of 4: You Are the Boss of Your Body</h3>
-          <button type="button" class="mini-speak-btn" onclick="speakText('Step 4. You get to choose. You can say No right now. Even if you say Yes today, you can say Stop anytime and nobody will be mad. If you say Yes now, what happens if you want to stop later?')">🔊 Listen</button>
+          <h2 class="card-title">Step 4 of 5: You Are the Boss of Your Body</h2>
+          <button type="button" class="mini-speak-btn" onclick="speakText('Step 4. You get to choose. You can say No right now. Even if you say Yes today, you can say Stop anytime and nobody will be mad. If you say Yes now, what happens if you want to stop later?', true)">🔊 Listen</button>
         </div>
         <p class="consent-body">You get to choose. You can say <strong>NO</strong> right now. Even if you say <strong>YES</strong> today, you can say <strong>STOP</strong> anytime and nobody will be mad.</p>
         <div class="teach-q">Check Understanding: If you say YES now, what happens if you want to stop later?</div>
-        <div class="choice-stack" id="step4Choices">
-          <button type="button" class="choice-btn" onclick="recordConsentStep(4, 'We stop right away', 'good', this)">&#x1F6D1; We stop right away</button>
-          <button type="button" class="choice-btn" onclick="recordConsentStep(4, 'Have to finish', 'retry', this)">&#x1F512; Have to finish</button>
-          <button type="button" class="choice-btn" onclick="recordConsentStep(4, 'Tell me more', 'retry', this)">&#x1F504; Tell me more</button>
+        <div class="choice-stack" id="step4Choices" role="group" aria-label="Answers for step 4">
+          <button type="button" class="choice-btn" onclick="recordConsentStep(4, 'Have to finish', 'retry', this)">🔒 Have to finish</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(4, 'We stop right away', 'good', this)">🛑 We stop right away</button>
+          <button type="button" class="choice-btn" onclick="recordConsentStep(4, 'Tell me more', 'again', this)">🔄 Tell me more</button>
         </div>
-        <div class="reteach-box" id="reteach-4">
-          <strong>Visual Re-Teach:</strong> You never have to finish. Saying STOP or taking a break is always okay and nobody will be upset with you.
+        <div class="reteach-box" id="reteach-4" role="status">
+          <strong>Let's look again.</strong> You never have to finish. Saying STOP or taking a break is always okay and nobody will be upset with you.
         </div>
       </div>
     </div>
 
     <!-- Step 5 Decision -->
-    <div class="card">
+    <div class="card step-card" data-step="5" tabindex="-1">
       <div class="card-header-row">
-        <h3 class="card-title">Step 5: Your Choice (Pick What You Want Right Now)</h3>
-        <span id="finalDecisionBadge" style="font-size:0.84rem;font-weight:800;color:var(--navy);">Awaiting participant choice</span>
+        <h2 class="card-title">Step 5 of 5: Your Choice (Pick What You Want Right Now)</h2>
+        <span id="finalDecisionBadge" style="font-size:0.84rem;font-weight:800;color:var(--navy);">No choice yet</span>
       </div>
-      <div class="tablet-two-col" id="step5Choices">
-        <button type="button" class="choice-btn" onclick="recordFinalDecision('YES — I want to join this study', 'good', this)">&#x2705; YES — I want to join this study</button>
-        <button type="button" class="choice-btn" onclick="recordFinalDecision('THINK ABOUT IT — I want more time', 'retry', this)">&#x1F914; THINK ABOUT IT — I want more time</button>
-        <button type="button" class="choice-btn" onclick="recordFinalDecision('LEARN MORE — I have questions', 'retry', this)">&#x2753; LEARN MORE — I have questions</button>
-        <button type="button" class="choice-btn" onclick="recordFinalDecision('NO — I do not want to join', 'no', this)">&#x274C; NO — I do not want to join</button>
+      <div class="tablet-two-col" id="step5Choices" role="group" aria-label="Your choice">
+        <button type="button" class="choice-btn" id="step5YesBtn" onclick="recordFinalDecision('YES — I want to join this study', 'good', this)">✅ YES — I want to join this study</button>
+        <button type="button" class="choice-btn" onclick="recordFinalDecision('THINK ABOUT IT — I want more time', 'retry', this)">🤔 THINK ABOUT IT — I want more time</button>
+        <button type="button" class="choice-btn" onclick="recordFinalDecision('LEARN MORE — I have questions', 'retry', this)">❓ LEARN MORE — I have questions</button>
+        <button type="button" class="choice-btn" onclick="recordFinalDecision('NO — I do not want to join', 'no', this)">❌ NO — I do not want to join</button>
       </div>
+      <p class="lock-note" id="step5Note">You can pick any answer. You can change it any time.</p>
+      <p class="staff-note" id="yesCheckNote" role="status" hidden></p>
+      <div class="confirm-panel" id="step5Confirm" hidden>
+        <p id="step5ConfirmText">You picked: </p>
+        <div class="tablet-two-col">
+          <button type="button" class="choice-btn" onclick="confirmFinalDecision()">✅ Yes, that is right</button>
+          <button type="button" class="choice-btn" onclick="changeFinalDecision(false)">↩️ Change my answer</button>
+        </div>
+      </div>
+      <button type="button" class="mini-speak-btn" id="step5UndoBtn" style="margin-top:10px;" hidden onclick="changeFinalDecision(true)">↩️ Change my answer</button>
+    </div>
+    <div class="step-move" id="stepMove">
+      <button type="button" class="dl-btn" id="stepBack" onclick="moveStep(-1)"><span aria-hidden="true">←</span> <span>Back</span></button>
+      <button type="button" class="dl-btn primary" id="stepNext" onclick="moveStep(1)"><span>Next</span> <span aria-hidden="true">→</span></button>
     </div>
   </section>
 
@@ -861,34 +1158,34 @@
        TAB 2: PARTICIPANT COMMUNICATION BOARD & SOMATIC MAPPER
        ======================================================================= -->
   <section class="tab-panel" id="tab-participant">
+    <div class="passport-strip" id="passportStripParticipant" hidden></div>
     <div class="speech-banner">
-      <div class="speech-output" id="participantSpeechOut">Tap any sentence or word tile to speak</div>
+      <div class="speech-output" id="participantSpeechOut" aria-live="polite">Tap any sentence or word to speak it</div>
       <div style="display:flex;gap:8px;">
-        <button type="button" class="util-btn active" onclick="speakText(document.getElementById('participantSpeechOut').textContent)">🔊 Speak Again</button>
-        <button type="button" class="util-btn" id="boardModeToggle" onclick="toggleFullBoard()">Show Full Board (+8 Words)</button>
+        <button type="button" class="util-btn active" onclick="speakText(document.getElementById('participantSpeechOut').textContent, true)">🔊 Speak Again</button>
+        <button type="button" class="util-btn" id="boardModeToggle" onclick="toggleFullBoard()">Show 8 more words</button>
       </div>
     </div>
 
     <div class="card">
       <div class="card-header-row">
-        <h2 class="card-title">Clinical Study Sentences (1-to-1 Match with Screen 2A)</h2>
-        <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Wait 10s silently after selection</span>
+        <h2 class="card-title">Say a Sentence</h2>
       </div>
       <div class="sentence-list" id="participantSentences"></div>
     </div>
 
     <div class="card">
       <div class="card-header-row">
-        <h2 class="card-title">Core Communication Tiles (1-to-1 Match with Screens 2B &amp; 2C)</h2>
-        <span id="boardModeLabel" style="font-size:0.8rem;font-weight:800;color:var(--navy);">Quick Study Board (12 Core Tiles)</span>
+        <h2 class="card-title">Say a Word</h2>
+        <span id="boardModeLabel" style="font-size:0.8rem;font-weight:800;color:var(--navy);">12 words</span>
       </div>
       <div class="tile-grid" id="participantTilesGrid"></div>
     </div>
 
     <div class="card">
       <div class="card-header-row">
-        <h2 class="card-title">Real-Time Body &amp; Sensory Check (1-to-1 Match with Screen 2C)</h2>
-        <button type="button" class="mini-speak-btn" onclick="speakSomaticSelection()">🔊 Speak Body Check</button>
+        <h2 class="card-title">How Does My Body Feel?</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="mini-speak-btn" onclick="speakSomaticSelection()">🔊 Say it</button><button type="button" class="mini-speak-btn" onclick="clearSomatic()">🧹 Clear</button></div>
       </div>
       <div class="tablet-two-col">
         <div>
@@ -901,28 +1198,37 @@
         </div>
       </div>
     </div>
+
+    <div class="card">
+      <div class="card-header-row">
+        <h2 class="card-title">Talk to Staff Alone</h2>
+      </div>
+      <button type="button" class="sentence-btn" id="privateRequestBtn" onclick="participantPrivateRequest()"><span style="font-size:1.35rem;">🤫</span><span>I want to tell staff something by myself</span></button>
+      <p class="lock-note" id="privateRequestAck" role="status" hidden>Okay. A staff member will find a quiet time to check in with you.</p>
+    </div>
   </section>
 
   <!-- =======================================================================
        TAB 3: STAFF & PARENT DUAL-DEVICE MODELING BOARD
        ======================================================================= -->
   <section class="tab-panel" id="tab-staff">
+    <div class="passport-strip" id="passportStripStaff" hidden></div>
     <div class="speech-banner teal">
-      <div class="speech-output" id="staffSpeechOut">Dual-Device Modeling: Keep participant's own AAC device in their hands</div>
-      <button type="button" class="util-btn active" onclick="speakText(document.getElementById('staffSpeechOut').textContent)">🔊 Speak Again</button>
+      <div class="speech-output" id="staffSpeechOut" aria-live="polite">Tap a sentence to model it. The person keeps their own AAC device.</div>
+      <button type="button" class="util-btn active" onclick="speakText(document.getElementById('staffSpeechOut').textContent, true)">🔊 Speak Again</button>
     </div>
 
     <div class="card">
       <div class="card-header-row">
-        <h2 class="card-title teal">Staff &amp; Parent Modeling Prompts (1-to-1 Match with Screen 3)</h2>
-        <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Never take participant's personal AAC</span>
+        <h2 class="card-title teal">Sentences for Staff and Family</h2>
+        <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Never take the person's own AAC device</span>
       </div>
       <div class="sentence-list" id="staffSentences"></div>
     </div>
 
     <div class="card">
       <div class="card-header-row">
-        <h2 class="card-title teal">Core Modeling Tiles (1-to-1 Match with Screen 3)</h2>
+        <h2 class="card-title teal">Words for Staff and Family</h2>
       </div>
       <div class="tile-grid" id="staffTilesGrid"></div>
     </div>
@@ -934,13 +1240,13 @@
   <section class="tab-panel" id="tab-passport">
     <div class="card">
       <div class="card-header-row">
-        <h2 class="card-title">1-Tap Offline Clinic Kit &amp; Home-Screen Install</h2>
-        <span style="font-size:0.8rem;font-weight:800;color:var(--green);">Works 100% Offline &bull; Zero Wi-Fi Needed</span>
+        <h2 class="card-title">Save, Print and Use Without Wi-Fi</h2>
+        <span style="font-size:0.8rem;font-weight:800;color:var(--green);">Free to save, share and print</span>
       </div>
       <div class="download-grid">
         <button type="button" class="dl-btn primary" onclick="downloadSelfOffline()">
           <span style="font-size:1.4rem;">💾</span>
-          <span><strong>Save App Offline (.HTML)</strong><br><small>Store standalone PRISM-ACCESS app on iPad, phone, or clinic PC</small></span>
+          <span><strong>Save the App (.HTML)</strong><br><small>One file that works with no Wi-Fi. No answers are saved in it.</small></span>
         </button>
         <button type="button" class="dl-btn teal" onclick="downloadKit5x7()">
           <span style="font-size:1.4rem;">🪪</span>
@@ -948,11 +1254,19 @@
         </button>
         <button type="button" class="dl-btn" onclick="downloadLargePrint()">
           <span style="font-size:1.4rem;">🔍</span>
-          <span><strong>Download Large-Print App Screens (.HTML)</strong><br><small>APH &amp; Section 508 8.5"&times;11" &amp; 11"&times;17" 1-to-1 replicas</small></span>
+          <span><strong>Download Large-Print App Screens (.HTML)</strong><br><small>8.5"&times;11" and 11"&times;17" large-print pages</small></span>
         </button>
         <button type="button" class="dl-btn" onclick="promptPwaInstall()">
           <span style="font-size:1.4rem;">📲</span>
-          <span><strong>Add to Home Screen (PWA Mode)</strong><br><small>Install full-screen on iPad/iPhone/Android without App Store</small></span>
+          <span><strong>Add to Home Screen</strong><br><small>Install full-screen on iPad/iPhone/Android without App Store</small></span>
+        </button>
+        <button type="button" class="dl-btn teal" onclick="downloadVisitPreview()">
+          <span style="font-size:1.4rem;">🏠</span>
+          <span><strong>Take-Home Visit Preview (.HTML)</strong><br><small>Today's steps with photo spots, to send home before the visit</small></span>
+        </button>
+        <button type="button" class="dl-btn" onclick="downloadInvitation()">
+          <span style="font-size:1.4rem;">✉️</span>
+          <span><strong>Study Invitation Template (.HTML)</strong><br><small>Plain-language, symbol-supported invitation to print or text</small></span>
         </button>
       </div>
       <div class="reteach-box" id="pwaHelpBox" style="margin-top:10px;">
@@ -962,57 +1276,189 @@
 
     <div class="card">
       <div class="card-header-row">
-        <h2 class="card-title">Individualized Communication Passport</h2>
-        <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Auto-updates IRB session record</span>
+        <h2 class="card-title">Communication Passport</h2>
+        <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Updates the session record below</span>
       </div>
       <div class="form-grid">
         <div class="field-group">
-          <label for="passSubjectId">Participant Subject ID / Initials</label>
-          <input type="text" id="passSubjectId" placeholder="e.g., SUBJ-001" oninput="updateAuditPreview()">
+          <label for="passSubjectId">Study ID code (no names)</label>
+          <input type="text" id="passSubjectId" placeholder="e.g., SUBJ-001" oninput="onPassportChange()">
         </div>
         <div class="field-group">
           <label for="passProtocolId">Study Protocol / IRB Number</label>
-          <input type="text" id="passProtocolId" placeholder="e.g., IRB-2026-0412" oninput="updateAuditPreview()">
+          <input type="text" id="passProtocolId" placeholder="e.g., IRB-2026-0412" oninput="onPassportChange()">
         </div>
         <div class="field-group">
           <label for="passYesSignal">How Participant Signals YES</label>
-          <input type="text" id="passYesSignal" placeholder="e.g., Tablet tap, eye-gaze up, thumbs up" oninput="updateAuditPreview()">
+          <input type="text" id="passYesSignal" placeholder="e.g., Tablet tap, eye-gaze up, thumbs up" oninput="onPassportChange()">
         </div>
         <div class="field-group">
           <label for="passNoSignal">How Participant Signals NO / STOP</label>
-          <input type="text" id="passNoSignal" placeholder="e.g., STOP tile, arm push, shaking head" oninput="updateAuditPreview()">
+          <input type="text" id="passNoSignal" placeholder="e.g., STOP tile, arm push, shaking head" oninput="onPassportChange()">
         </div>
         <div class="field-group">
           <label for="passWaitTime">Minimum Silent Wait Time Needed</label>
-          <select id="passWaitTime" onchange="updateAuditPreview()">
-            <option value="10 seconds">10 seconds (Standard AAC Pause)</option>
-            <option value="15 seconds">15 seconds (Extended Motor Planning)</option>
-            <option value="30 seconds">30 seconds (Complex Processing)</option>
+          <select id="passWaitTime" onchange="onPassportChange()">
+            <option value="10 seconds">10 seconds (a common starting point)</option>
+            <option value="15 seconds">15 seconds</option>
+            <option value="30 seconds">30 seconds</option>
           </select>
         </div>
         <div class="field-group">
           <label for="passSensory">Sensory Triggers &amp; Accommodations</label>
-          <input type="text" id="passSensory" placeholder="e.g., Noise-reducing headphones, dim lights, show model first" oninput="updateAuditPreview()">
+          <input type="text" id="passSensory" placeholder="e.g., Noise-reducing headphones, dim lights, show model first" oninput="onPassportChange()">
         </div>
+        <div class="field-group">
+          <label for="passAccess">Usual Way of Answering</label>
+          <select id="passAccess" onchange="onPassportChange(); setAnswerHow(this.value)">
+            <option value="">Not set</option>
+            <option value="Touch">Touch (taps a screen or card)</option>
+            <option value="Switch">Switch (scanning)</option>
+            <option value="Eye gaze">Eye gaze</option>
+            <option value="Partner pointing">Partner pointing (partner-assisted scanning)</option>
+            <option value="Gesture or sign">Gesture or sign</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card private-panel">
+      <div class="card-header-row">
+        <h2 class="card-title">Private Concerns (Staff Only)</h2>
+        <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Kept out of the session record and downloaded separately</span>
+      </div>
+      <p id="privateStatus" style="font-weight:800;margin:0 0 10px;">No private concerns recorded.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="dl-btn" onclick="openPrivateModal()">📝 Record a private concern</button>
+        <button type="button" class="dl-btn" onclick="downloadPrivateRecord()">📄 Download confidential record (.TXT)</button>
+      </div>
+      <div class="reteach-box visible" style="margin-top:10px;">
+        Check in with the participant away from the person supporting them, using their own way of communicating. Before they share, tell them what you can keep private and what your site requires you to report, then follow your site's reporting rules.
       </div>
     </div>
 
     <div class="card">
       <div class="card-header-row">
-        <h2 class="card-title">IRB Verification &amp; Safety Screening Audit Record (.TXT)</h2>
-        <button type="button" class="dl-btn primary" style="min-height:38px;padding:7px 12px;font-size:0.82rem;" onclick="downloadIrbLog()">📄 Download IRB Log (.TXT)</button>
+        <h2 class="card-title">Session Record (.TXT)</h2>
+        <button type="button" class="dl-btn primary" style="min-height:48px;padding:8px 14px;font-size:0.9rem;" onclick="downloadIrbLog()">📄 Download record (.TXT)</button>
       </div>
-      <div class="audit-preview" id="auditLogPreview"></div>
+      <p style="margin:0 0 6px;">These are notes about the visit. This is not a signed consent form and it does not prove consent.</p>
+      <div class="audit-preview" id="auditLogPreview" tabindex="0" role="region" aria-label="Session record"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-row">
+        <h2 class="card-title">Next Participant</h2>
+        <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">This session is saved on this device until you start a new one</span>
+      </div>
+      <button type="button" class="dl-btn primary" onclick="openNewParticipant()">
+        <span style="font-size:1.4rem;">🆕</span>
+        <span><strong>Start New Participant</strong><br><small>Offers to download the record first, then clears this device</small></span>
+      </button>
+      <div class="reteach-box visible" style="margin-top:10px;">
+        <strong>Stop stray taps:</strong> tap <strong>Participant Mode</strong> at the top before handing the screen over. Only STOP, the safety buttons, the board and the study steps stay on screen. Staff leave it by holding the exit button for 2 seconds. On an iPad you can also turn on <strong>Guided Access</strong> (Settings, Accessibility, Guided Access) to lock the screen to this app.
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       TAB 5: ACCESSIBLE QUESTIONS & MEASURES (v1.8.0)
+       ======================================================================= -->
+  <section class="tab-panel" id="tab-measures">
+    <div class="card staff-setup">
+      <div class="card-header-row">
+        <h2 class="card-title">Set Up a Question</h2>
+        <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Type each item the way the measure words it</span>
+      </div>
+      <div class="form-grid">
+        <div class="field-group">
+          <label for="measureName">Measure or survey name</label>
+          <input type="text" id="measureName" placeholder="e.g., Visit comfort check">
+        </div>
+        <div class="field-group">
+          <label for="measureItem">Item number</label>
+          <input type="text" id="measureItem" placeholder="e.g., 3">
+        </div>
+        <div class="field-group wide">
+          <label for="measureQuestionInput">Question</label>
+          <textarea id="measureQuestionInput" placeholder="e.g., Did the cuff squeeze hurt?"></textarea>
+        </div>
+        <div class="field-group">
+          <label for="measureFormat">Answer format</label>
+          <select id="measureFormat" onchange="updateMeasureFormatFields()">
+            <option value="yesno">Yes / No / Not sure</option>
+            <option value="scale">5-step picture scale (Not at all to Very much)</option>
+            <option value="eye">Eye-pointing board (4 choices in the corners)</option>
+          </select>
+        </div>
+        <div class="field-group wide" id="eyeChoiceFields" hidden>
+          <label>Eye-pointing choices (top left, top right, bottom left, bottom right)</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <input type="text" id="eyeChoice0" aria-label="Top left choice" placeholder="Top left">
+            <input type="text" id="eyeChoice1" aria-label="Top right choice" placeholder="Top right">
+            <input type="text" id="eyeChoice2" aria-label="Bottom left choice" placeholder="Bottom left">
+            <input type="text" id="eyeChoice3" aria-label="Bottom right choice" placeholder="Bottom right">
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+        <button type="button" class="dl-btn primary" onclick="showMeasureQuestion(false)">▶️ Show this question</button>
+        <button type="button" class="dl-btn teal" onclick="showMeasureQuestion(true)">🔒 Show it in Participant Mode</button>
+      </div>
+      <div class="reteach-box visible" style="margin-top:10px;">
+        Read the question once, then start the silent wait. Don't reword it unless the measure allows that. Set <strong>Who is answering</strong> at the top before each answer: if someone else answers for the participant, choose <strong>Someone else</strong>, and the answer is reported apart from the participant's own.
+      </div>
+    </div>
+
+    <div class="card" id="measureAskCard">
+      <div class="card-header-row">
+        <div>
+          <h2 class="card-title">Question</h2>
+          <span class="measure-meta" id="measureMeta"></span>
+        </div>
+        <button type="button" class="mini-speak-btn" onclick="speakMeasureQuestion()">🔊 Listen</button>
+      </div>
+      <div class="measure-question" id="measureQuestionText" aria-live="polite">No question set up yet.</div>
+      <div id="measureAnswerArea"></div>
+      <div class="confirm-panel" id="measureConfirm" role="status" hidden>
+        <p id="measureConfirmText"></p>
+        <div class="tablet-two-col">
+          <button type="button" class="choice-btn" onclick="confirmMeasureAnswer()">✅ Yes, that is right</button>
+          <button type="button" class="choice-btn" onclick="cancelMeasureAnswer()">↩️ Change my answer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card staff-setup">
+      <div class="card-header-row">
+        <h2 class="card-title">Answers Recorded</h2>
+        <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Proxy answers are shaded and reported separately</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="measure-table">
+          <thead><tr><th>Time</th><th>Measure / item</th><th>Question</th><th>Answer</th><th>Answered by</th></tr></thead>
+          <tbody id="measureTableBody"><tr><td colspan="5">No answers yet.</td></tr></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
 </main>
 
+<footer class="free-footer">
+  <p><strong>PRISM-ACCESS is free to use, share and print.</strong> We made it so people who use AAC can take part in research studies and be counted in the results. Our goal is better lives for people research has left out.</p>
+  <p>Tell us what to fix: <a href="mailto:leroysprism@gmail.com?subject=PRISM-ACCESS%20feedback">leroysprism@gmail.com</a>. Please leave out names and medical details.</p>
+  <p>Made by Leroy's Prism Technologies, LLC. Version 1.9.0, December 25, 2026. This app supports communication. It is not a consent form and it is not medical advice.</p>
+</footer>
+<div class="sr-only" role="status" id="srStatus"></div>
+<div id="dwellBar" aria-hidden="true"><span></span></div>
+
 <!-- =========================================================================
      INTERACTIVE TEST EXPLANATION & SAFETY SCREENING MODAL
      ========================================================================= -->
 <div class="modal-backdrop" id="testDetailModal" role="dialog" aria-modal="true" aria-labelledby="testModalTitle">
-  <div class="modal-box">
+  <div class="modal-box" tabindex="-1">
+    <button type="button" class="safety-btn btn-stop modal-stop" onclick="triggerAutonomySignal('STOP / PAUSE', 'Stop right now. Everything pauses immediately.')">🛑 STOP / PAUSE</button>
     <div class="card-header-row">
       <div>
         <h2 class="card-title" id="testModalTitle">Procedure Details</h2>
@@ -1039,29 +1485,30 @@
 
     <div class="explain-block explain-used">
       <div class="explain-header">
-        <span>3. How It Will Be Used (If Allowed in Research)</span>
+        <span>3. How It Will Be Used</span>
         <button type="button" class="mini-speak-btn" onclick="speakCurrentTestPart('howUsed')">🔊 Listen</button>
       </div>
       <div class="explain-body" id="modalHowUsed"></div>
     </div>
 
-    <div class="explain-block explain-screen">
+    <div class="explain-block explain-screen staff-setup">
       <div class="explain-header">
-        <span>4. Needed Safety &amp; Eligibility Screening</span>
+        <span>4. Safety Questions</span>
         <button type="button" class="mini-speak-btn" onclick="speakCurrentTestScreenings()">🔊 Listen</button>
       </div>
       <div style="font-size:0.84rem;font-weight:600;color:#7f1d1d;margin-bottom:4px;">
-        Answer with participant, parent, or coordinator (logs directly to IRB safety record):
+        Staff asks these with the participant or parent. Answers go in the session record:
       </div>
       <div id="modalScreeningsList"></div>
-      <div class="screen-alert-box" id="modalScreenAlert">
+      <div class="screen-alert-box" id="modalScreenAlert" role="status">
         ⚠️ <strong>Clinician Safety Review Needed:</strong> One or more items were marked <em>Yes</em> or <em>Not Sure</em>. Study staff must verify safety clearance before starting this procedure.
       </div>
+      <p class="staff-note"><strong>Research staff:</strong> Starter questions only. Match them to your approved consent form. These are not a full safety screen, including for MRI.</p>
     </div>
 
     <div class="modal-actions">
-      <button type="button" class="pill-toggle" id="modalToggleIncludeBtn" onclick="toggleCurrentModalTestInclusion()">Include in Today's Visit</button>
-      <button type="button" class="dl-btn primary" style="min-height:40px;padding:8px 16px;" onclick="closeTestModal()">Done / Close</button>
+      <button type="button" class="pill-toggle staff-setup" id="modalToggleIncludeBtn" onclick="toggleCurrentModalTestInclusion()">Include in Today's Visit</button>
+      <button type="button" class="dl-btn primary" style="min-height:48px;padding:8px 16px;" onclick="closeTestModal()">Done / Close</button>
     </div>
   </div>
 </div>
@@ -1069,11 +1516,85 @@
 <!-- =========================================================================
      AUTONOMY SIGNAL OVERLAY MODAL
      ========================================================================= -->
+<div class="modal-backdrop" id="newParticipantModal" role="dialog" aria-modal="true" aria-labelledby="newParticipantTitle">
+  <div class="modal-box" tabindex="-1">
+    <h2 class="card-title" id="newParticipantTitle">Start a new participant?</h2>
+    <p style="font-size:1rem;">This erases every answer, the session record and any private concerns from this device. Save what you need first.</p>
+    <ol class="new-steps">
+      <li><button type="button" class="dl-btn primary" onclick="downloadIrbLog(); updateNewParticipantStatus();">📄 <span>Download the session record</span></button></li>
+      <li id="newPrivateItem" hidden><button type="button" class="dl-btn" onclick="downloadPrivateRecord(); updateNewParticipantStatus();">🔐 <span>Download the confidential record</span></button></li>
+      <li><button type="button" class="clear-btn" id="eraseBtn" onclick="resetSession()">Erase and start new</button></li>
+    </ol>
+    <p class="lock-note" id="newParticipantStatus" role="status"></p>
+    <div class="modal-actions">
+      <button type="button" class="dl-btn" onclick="closeModal('newParticipantModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="accessModal" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+  <div class="modal-box" tabindex="-1">
+    <h2 class="card-title" id="accessTitle">Ways to choose</h2>
+    <p style="margin:4px 0 10px;">Pick how this person chooses buttons. Touch always works too.</p>
+    <div class="access-list" role="group" aria-label="Ways to choose">
+      <button type="button" class="choice-btn" data-access="touch" onclick="setAccessMode('touch')">👆 <span><strong>Touch or mouse</strong></span></button>
+      <button type="button" class="choice-btn" data-access="scan" onclick="setAccessMode('scan')">🔘 <span><strong>One switch</strong><br><small>The app highlights a group, then each button. Press Space or Enter to choose. Many switches send one of those keys.</small></span></button>
+      <button type="button" class="choice-btn" data-access="dwell" onclick="setAccessMode('dwell')">👁️ <span><strong>Look or point and rest</strong><br><small>For eye-gaze or head-mouse devices that move the pointer. Rest on a button to choose it. The app does not track eyes by itself.</small></span></button>
+    </div>
+    <div class="form-grid" style="margin-top:12px;">
+      <div class="field-group">
+        <label for="scanSpeed">One switch: time on each button</label>
+        <select id="scanSpeed" onchange="setAccessTiming()">
+          <option value="1000">1 second</option><option value="1500">1.5 seconds</option><option value="2000">2 seconds</option>
+          <option value="3000">3 seconds</option><option value="4000">4 seconds</option><option value="6000">6 seconds</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="dwellSpeed">Rest: time before it chooses</label>
+        <select id="dwellSpeed" onchange="setAccessTiming()">
+          <option value="800">0.8 seconds</option><option value="1200">1.2 seconds</option><option value="1600">1.6 seconds</option>
+          <option value="2200">2.2 seconds</option><option value="3000">3 seconds</option>
+        </select>
+      </div>
+    </div>
+    <p class="staff-note" style="margin-top:12px;"><strong>New in this version.</strong> People who use switches or eye gaze have not tested this yet. Keep the person's own device and STOP signal in reach.</p>
+    <div class="modal-actions"><button type="button" class="dl-btn primary" onclick="closeModal('accessModal')">Done</button></div>
+  </div>
+</div>
+
+<!-- STOP and the other signals sit above every other pop-up -->
 <div class="modal-backdrop" id="autonomyModal" role="dialog" aria-modal="true" aria-labelledby="autonomyModalTitle">
-  <div class="modal-box" style="text-align:center;border-width:4px;">
+  <div class="modal-box" tabindex="-1" style="text-align:center;border-width:4px;">
     <h2 id="autonomyModalTitle" style="font-size:1.5rem;margin:0 0 8px;color:var(--crimson);">STOP / PAUSE</h2>
     <p id="autonomyModalBody" style="font-size:1.1rem;font-weight:700;margin:0 0 16px;">Everything pauses right now.</p>
-    <button type="button" class="dl-btn primary" style="margin:0 auto;justify-content:center;" onclick="closeAutonomyModal()">Acknowledge &amp; Resume When Ready</button>
+    <div class="signal-actions" role="group" aria-label="What do you want now?">
+      <button type="button" class="choice-btn" onclick="signalReply('more')">⏳ I need more time</button>
+      <button type="button" class="choice-btn" onclick="signalReply('ready')">👍 I am ready to go on</button>
+      <button type="button" class="choice-btn" onclick="signalReply('done')">🏁 I am all done for today</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="privateModal" role="dialog" aria-modal="true" aria-labelledby="privateModalTitle">
+  <div class="modal-box" tabindex="-1">
+    <h2 class="card-title" id="privateModalTitle">Record a private concern</h2>
+    <p style="font-size:0.95rem;margin-top:0;">Staff only. This goes in the confidential record, not the session record.</p>
+    <label class="check-row"><input type="checkbox" id="pcAlone"> The participant asked to talk with staff alone</label>
+    <label class="check-row"><input type="checkbox" id="pcHarm"> The participant shared possible harm or mistreatment</label>
+    <label class="check-row"><input type="checkbox" id="pcFear"> The participant seemed afraid of or upset by someone present</label>
+    <label class="check-row"><input type="checkbox" id="pcOther"> Other concern</label>
+    <div class="field-group" style="margin-top:8px;">
+      <label for="pcNote">What was communicated, in the participant's own words or signals</label>
+      <textarea id="pcNote"></textarea>
+    </div>
+    <div class="field-group" style="margin-top:8px;">
+      <label for="pcAction">Action taken (for example, who was told, per your site's rules)</label>
+      <textarea id="pcAction"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="dl-btn primary" onclick="savePrivateConcern()">Save to confidential record</button>
+      <button type="button" class="dl-btn" onclick="closeModal('privateModal')">Cancel</button>
+    </div>
   </div>
 </div>
 
@@ -1111,7 +1632,7 @@
   .print-btn { background: var(--navy); color: #ffffff; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 700; font-size: 0.88rem; cursor: pointer; white-space: nowrap; }
   .update-btn { background: var(--teal); color: #ffffff; border: none; border-radius: 7px; padding: 8px 12px; font-weight: 700; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
   .card-sheet { width: 5in; min-height: 7in; background: #ffffff; border: 2px solid var(--ink); margin: 0 auto 24px; padding: 0.22in; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 14px rgba(0,0,0,0.15); page-break-after: always; break-after: page; }
-  .card-sheet:last-of-type { page-break-after: auto; break-after: auto; }
+  .card-sheet:last-child { page-break-after: auto; break-after: auto; }
   .card-header { background: var(--navy); color: #ffffff; padding: 7px 10px; border-radius: 6px; margin-bottom: 7px; }
   .card-header.teal { background: var(--teal); }
   .card-header.ink { background: var(--ink); }
@@ -1139,8 +1660,8 @@
   .write-line { border-bottom: 1.5px dashed var(--ink); height: 15px; margin-top: 3px; }
   .qr-footer { border-top: 1.5px solid var(--border); padding-top: 5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .qr-item { display: flex; align-items: center; gap: 6px; flex: 1; }
-  .qr-box { width: 44px; height: 44px; border: 1px solid #0f172a; background: #ffffff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-  .qr-box svg { width: 42px; height: 42px; display: block; }
+  .qr-box { width: 74px; height: 74px; background: #ffffff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .qr-box svg { width: 74px; height: 74px; display: block; }
   .qr-meta { font-size: 6.6pt; line-height: 1.22; color: var(--ink); word-break: break-all; }
   .qr-meta strong { display: block; font-size: 7pt; color: var(--navy); }
   .card-footer { border-top: 1px solid var(--border); padding-top: 4px; font-size: 6.9pt; color: var(--muted); display: flex; justify-content: space-between; }
@@ -1152,25 +1673,26 @@
 <div class="print-toolbar" role="region" aria-label="Print and QR Code Setup">
   <div class="toolbar-top">
     <div>
-      <h1>PRISM-ACCESS — 5"&times;7" Laminated Clinical Inclusion Kit (Section 508 Print Packet)</h1>
+      <h1>PRISM-ACCESS — 5"&times;7" Laminated Clinical Inclusion Kit (Print Packet, version 1.9.0)</h1>
       <p>Print double-sided (flip on long edge) on cardstock, then matte-laminate (anti-glare) for dry-erase clinic use.</p>
     </div>
     <button type="button" class="print-btn" onclick="window.print()">Print / Save as 5"&times;7" PDF</button>
   </div>
   <div class="qr-config">
-    <div><label for="appUrlInput">Live App URL (GitHub Pages)</label><input type="url" id="appUrlInput" value="https://leroysprism.github.io/prism-access/"></div>
-    <div><label for="doiUrlInput">Print Kit / Zenodo DOI Link</label><input type="url" id="doiUrlInput" value="https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html"></div>
+    <div><label for="appUrlInput">Live App URL (GitHub Pages)</label><input type="url" id="appUrlInput" value="https://leroysprism.github.io/PRISM-ACCESS/"></div>
+    <div><label for="doiUrlInput">Print Kit Link</label><input type="url" id="doiUrlInput" value="https://leroysprism.github.io/PRISM-ACCESS/PRISM_ACCESS_Laminated_Kit_5x7.html"></div>
     <button type="button" class="update-btn" onclick="refreshAllQrCodes()">Update QR Codes</button>
   </div>
 </div>
+<main>
 <article class="card-sheet" aria-label="Card 1 Front: Study Coordinator Chairside Guide">
   <div>
     <header class="card-header"><div class="card-kicker">PRISM-ACCESS &bull; Card 1A &bull; Study Team Chairside Guide</div><h2 class="card-title">Communicating With Nonspeaking Participants</h2></header>
-    <section class="section-box blue"><h3 class="section-heading">1. Before the Visit Starts (3 Minutes)</h3><ul class="tight-list"><li><strong>Protect Personal AAC:</strong> Never move, take, or reprogram the participant's own device. Open <em>PRISM-ACCESS</em> on a clinic tablet/phone for staff modeling.</li><li><strong>Check the Passport:</strong> Confirm how the participant signals <em>YES</em>, <em>NO/STOP</em>, pain, and sensory triggers before entering the exam room.</li><li><strong>Match Today's Steps:</strong> Toggle on only today's procedures in Tab 1 so visual consent cards match the exact visit.</li></ul></section>
-    <section class="section-box"><h3 class="section-heading">2. Accessible Informed Consent &amp; Assent</h3><ul class="tight-list"><li><strong>Speak Directly to the Participant:</strong> Sit at eye level and address the participant directly, not solely the parent or support partner.</li><li><strong>Chunk-and-Check Verification:</strong> Present one plain-language card at a time. If an answer is missed or <em>"Explain Again"</em> is tapped, read the <strong>Visual Re-Teach</strong> box calmly and re-check.</li><li><strong>Honor Non-Coercive Choices:</strong> Treat <em>"Think About It,"</em> <em>"Learn More,"</em> or <em>"No"</em> as valid outcomes without pressure.</li></ul></section>
+    <section class="section-box blue"><h3 class="section-heading">1. Before the Visit Starts (3 Minutes)</h3><ul class="tight-list"><li><strong>Protect Personal AAC:</strong> Never move, take, or reprogram the participant's own device. Open <em>PRISM-ACCESS</em> on a clinic tablet/phone for staff modeling.</li><li><strong>Check the Passport:</strong> Confirm how the participant signals <em>YES</em>, <em>NO/STOP</em>, pain, and sensory triggers before entering the exam room.</li><li><strong>Match Today's Steps:</strong> Toggle on only today's procedures in Tab 1 so the study steps match the exact visit.</li></ul></section>
+    <section class="section-box"><h3 class="section-heading">2. Check Understanding and Choice</h3><ul class="tight-list"><li><strong>Speak Directly to the Participant:</strong> Sit at eye level and address the participant directly, not solely the parent or support partner.</li><li><strong>Chunk-and-Check Verification:</strong> Present one plain-language card at a time. If an answer is missed or <em>"Explain Again"</em> is tapped, read the <strong>Let's look again</strong> box calmly and re-check.</li><li><strong>Honor Non-Coercive Choices:</strong> Treat <em>"Think About It,"</em> <em>"Learn More,"</em> or <em>"No"</em> as valid outcomes without pressure.</li></ul></section>
     <section class="section-box amber"><h3 class="section-heading amber">3. During Procedures &amp; Data Collection</h3><ul class="tight-list"><li><strong>10-Second Silent Wait Rule:</strong> After asking a question, start the 10s timer and wait silently without repeating or rephrasing.</li><li><strong>Show Me First:</strong> Demonstrate cuffs, sensors, or swabs on a model or your own hand before touching the participant.</li><li><strong>Skip "Wh-" &amp; Negative Questions:</strong> Replace <em>"Why are you upset?"</em> with concrete choices (<em>"Too loud or hurts?"</em>).</li></ul></section>
   </div>
-  <footer class="qr-footer"><div class="qr-item"><div class="qr-box" id="qr-1a-app"></div><div class="qr-meta"><strong>Scan: Open Live App</strong><span class="app-url-text">https://leroysprism.github.io/prism-access/</span></div></div><div class="qr-item"><div class="qr-box" id="qr-1a-kit"></div><div class="qr-meta"><strong>Scan: Print Kit &amp; DOI</strong><span class="doi-url-text">https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html</span></div></div></footer>
+  <footer class="qr-footer"><div class="qr-item"><div class="qr-box" id="qr-1a-app"></div><div class="qr-meta"><strong>Scan: Open Live App</strong><span class="app-url-text">https://leroysprism.github.io/PRISM-ACCESS/</span></div></div><div class="qr-item"><div class="qr-box" id="qr-1a-kit"></div><div class="qr-meta"><strong>Scan: Print Kit</strong><span class="doi-url-text">https://leroysprism.github.io/PRISM-ACCESS/PRISM_ACCESS_Laminated_Kit_5x7.html</span></div></div></footer>
 </article>
 <article class="card-sheet" aria-label="Card 1 Back: Parent and Caregiver Study Visit Guide">
   <div>
@@ -1179,7 +1701,7 @@
     <section class="section-box"><h3 class="section-heading">2. Protect Pacing &amp; Real Assent</h3><ul class="tight-list"><li><strong>Guard the 10-Second Pause:</strong> Remind staff to pause silently after asking a question so your child has motor planning time.</li><li><strong>Use the Safety Bar Early:</strong> Tap <strong>SHOW ME FIRST</strong> before unfamiliar equipment touches your child, or <strong>SENSORY BREAK</strong> at early signs of overload.</li><li><strong>Your Child Can Say No:</strong> Even after signing consent, your child has the right to pause or stop any research step at any time.</li></ul></section>
     <section class="section-box amber"><h3 class="section-heading amber">3. Low-Tech Clinic Inclusion Box Checklist</h3><ul class="tight-list"><li><strong>Matte-Laminated Cards (5"&times;7" &amp; Large-Print 8.5"&times;11"):</strong> Anti-glare backup boards when batteries die, in MRI zones, or for low vision.</li><li><strong>Dry-Erase Marker + Wipe:</strong> Circle body areas or check off visual schedule steps.</li><li><strong>Demo Items &amp; Sensory Gear:</strong> Practice cuff/swab/EEG cap + noise-reducing headphones &amp; tinted visor.</li></ul></section>
   </div>
-  <footer class="qr-footer"><div class="qr-item"><div class="qr-box" id="qr-1b-app"></div><div class="qr-meta"><strong>Scan: Parent Phone Board</strong><span class="app-url-text">https://leroysprism.github.io/prism-access/</span></div></div><div class="qr-item"><div class="qr-box" id="qr-1b-kit"></div><div class="qr-meta"><strong>Scan: Download Cards</strong><span class="doi-url-text">https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html</span></div></div></footer>
+  <footer class="qr-footer"><div class="qr-item"><div class="qr-box" id="qr-1b-app"></div><div class="qr-meta"><strong>Scan: Parent Phone Board</strong><span class="app-url-text">https://leroysprism.github.io/PRISM-ACCESS/</span></div></div><div class="qr-item"><div class="qr-box" id="qr-1b-kit"></div><div class="qr-meta"><strong>Scan: Download Cards</strong><span class="doi-url-text">https://leroysprism.github.io/PRISM-ACCESS/PRISM_ACCESS_Laminated_Kit_5x7.html</span></div></div></footer>
 </article>
 <article class="card-sheet" aria-label="Card 2 Front: Zero-Battery Participant Communication Board">
   <div>
@@ -1207,6 +1729,7 @@
   </div>
   <footer class="card-footer"><span>PRISM-ACCESS &bull; Wipe clean with alcohol pad after visit</span><span>Card 2 Back (5"&times;7")</span></footer>
 </article>
+</main>
 <script>
   const QRGen = (() => {
     const EXP = new Array(512), LOG = new Array(256);
@@ -1265,15 +1788,15 @@
       const coords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
       const coords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
       for (let i = 0; i < 15; i++) { mod[coords1[i][0]][coords1[i][1]] = fBits[i]; mod[coords2[i][0]][coords2[i][1]] = fBits[i]; }
-      const qz = 2; const dim = size + qz * 2; let rects = "";
+      const qz = 4; const dim = size + qz * 2; let rects = "";
       for (let r = 0; r < size; r++) { for (let c = 0; c < size; c++) { if (mod[r][c]) rects += \`<rect x="\${c + qz}" y="\${r + qz}" width="1" height="1"/>\`; } }
       return \`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 \${dim} \${dim}" shape-rendering="crispEdges"><rect width="\${dim}" height="\${dim}" fill="#ffffff"/><g fill="#0f172a">\${rects}</g></svg>\`;
     }
     return { toSvg: encodeBytes };
   })();
   function refreshAllQrCodes() {
-    const appUrl = document.getElementById("appUrlInput").value.trim() || "https://leroysprism.github.io/prism-access/";
-    const doiUrl = document.getElementById("doiUrlInput").value.trim() || "https://leroysprism.github.io/prism-access/PRISM_ACCESS_Laminated_Kit_5x7.html";
+    const appUrl = document.getElementById("appUrlInput").value.trim() || "https://leroysprism.github.io/PRISM-ACCESS/";
+    const doiUrl = document.getElementById("doiUrlInput").value.trim() || "https://leroysprism.github.io/PRISM-ACCESS/PRISM_ACCESS_Laminated_Kit_5x7.html";
     const appSvg = QRGen.toSvg(appUrl), doiSvg = QRGen.toSvg(doiUrl);
     ["qr-1a-app", "qr-1b-app"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = appSvg; });
     ["qr-1a-kit", "qr-1b-kit"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = doiSvg; });
@@ -1290,7 +1813,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (APH &amp; Section 508 Low-Vision Edition)</title>
+<title>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (Low-Vision Edition)</title>
 <style>
   :root {
     --black: #000000;
@@ -1391,7 +1914,7 @@
     page-break-after: always;
     break-after: page;
   }
-  .screen-sheet:last-of-type {
+  .screen-sheet:last-child {
     page-break-after: auto;
     break-after: auto;
   }
@@ -1678,18 +2201,19 @@
 <div class="print-toolbar" role="region" aria-label="Large Print Formatting and Print Controls">
   <div class="toolbar-header">
     <div>
-      <h1>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (Low-Vision Standardized Edition)</h1>
-      <p>1-to-1 layout, wording, pop-up test explanations, and safety screening match to the digital app. Print double-sided and matte-laminate (anti-glare).</p>
+      <h1>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (Low-Vision Edition, version 1.9.0)</h1>
+      <p>Same words and answer order as the app. A communication aid, not a consent form. Print double-sided and matte-laminate (anti-glare).</p>
     </div>
   </div>
   <div class="toolbar-controls">
     <button type="button" class="btn-tool active" id="btnLetter" onclick="setPaperSize('letter')">8.5"&times;11" Letter Large Print</button>
     <button type="button" class="btn-tool" id="btnTabloid" onclick="setPaperSize('tabloid')">11"&times;17" Tabloid Extra-Large Print</button>
-    <button type="button" class="btn-tool btn-print" onclick="window.print()">Print / Save Section 508 PDF</button>
+    <button type="button" class="btn-tool btn-print" onclick="window.print()">Print / Save PDF</button>
   </div>
 </div>
 
 <!-- SHEET 1 FRONT — SCREEN 1A -->
+<main>
 <article class="screen-sheet" aria-label="Screen 1A: Informed Consent Steps 1 and 2 Large Print">
   <div>
     <header class="std-header">
@@ -1703,20 +2227,20 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="lp-card" aria-labelledby="s1-title">
-      <h3 class="lp-step-title" id="s1-title">Step 1 of 4: Why We Are Doing This Study</h3>
+      <h3 class="lp-step-title" id="s1-title">Step 1 of 5: Why We Are Doing This Study</h3>
       <p class="lp-body">Doctors and scientists want to learn how to help people like you. This is a science study, not a regular doctor checkup.</p>
       <div class="lp-question">Check Understanding: Is this a regular doctor checkup, or a science study to help learn?</div>
       <div class="lp-choice-list">
-        <div class="lp-choice">&#9744; &#x1F52C; Science study to help learn</div>
         <div class="lp-choice">&#9744; &#x1FA7A; Regular doctor checkup</div>
+        <div class="lp-choice">&#9744; &#x1F52C; Science study to help learn</div>
         <div class="lp-choice">&#9744; &#x1F504; Explain again please</div>
       </div>
       <div class="lp-reteach">
-        <strong>Visual Re-Teach:</strong> At a regular checkup, a doctor checks if you are sick. Today, you are helping scientists learn new things so they can help many people.
+        <strong>Let's look again:</strong> At a regular checkup, a doctor checks if you are sick. Today, you are helping scientists learn new things so they can help many people.
       </div>
     </section>
     <section class="lp-card" aria-labelledby="s2-title">
-      <h3 class="lp-step-title" id="s2-title">Step 2 of 4: What Will Happen Today (See Screens 1C &amp; 1D for Details)</h3>
+      <h3 class="lp-step-title" id="s2-title">Step 2 of 5: What Will Happen Today (See Screens 1C &amp; 1D for Details)</h3>
       <div class="proc-check-grid">
         <div>&#9744; &#x1F4F1; Tablet Games</div>
         <div>&#9744; &#x1FA7A; Vital Signs</div>
@@ -1727,15 +2251,15 @@
       </div>
       <div class="lp-question">Check Understanding: Will we do any surprise tests that we did not show you first?</div>
       <div class="lp-choice-list">
-        <div class="lp-choice">&#9744; &#x2705; No surprises — only what you show me</div>
+        <div class="lp-choice">&#9744; &#x1F4CB; No surprises — only what you show me</div>
         <div class="lp-choice">&#9744; &#x2753; Yes, surprise tests</div>
         <div class="lp-choice">&#9744; &#x1F440; Show me the steps again</div>
       </div>
     </section>
   </div>
   <footer class="std-footer">
-    <span>PRISM-ACCESS &bull; Subject ID: ____________</span>
-    <span>Standardized Replica of App Screen 1A</span>
+    <span>PRISM-ACCESS &bull; Study ID code: ____________</span>
+    <span>Matches app screen 1A</span>
   </footer>
 </article>
 
@@ -1753,7 +2277,7 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="lp-card" aria-labelledby="s3-title">
-      <h3 class="lp-step-title" id="s3-title">Step 3 of 4: Good Things &amp; Hard Things</h3>
+      <h3 class="lp-step-title" id="s3-title">Step 3 of 5: Good Things &amp; Hard Things</h3>
       <p class="lp-body">Being in this study might not help your body directly. Some parts might feel uncomfortable, loud, or take extra time.</p>
       <div class="lp-question">Check Understanding: Could part of this study feel uncomfortable or take extra time?</div>
       <div class="lp-choice-list">
@@ -1761,15 +2285,15 @@
       </div>
     </section>
     <section class="lp-card" aria-labelledby="s4-title">
-      <h3 class="lp-step-title" id="s4-title">Step 4 of 4: You Are the Boss of Your Body</h3>
+      <h3 class="lp-step-title" id="s4-title">Step 4 of 5: You Are the Boss of Your Body</h3>
       <p class="lp-body">You get to choose. You can say NO right now. Even if you say YES today, you can say STOP anytime and nobody will be mad.</p>
       <div class="lp-question">Check Understanding: If you say YES now, what happens if you want to stop later?</div>
       <div class="lp-choice-list">
-        <div class="lp-choice">&#9744; &#x1F6D1; We stop right away &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F512; Have to finish &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F504; Tell me more</div>
+        <div class="lp-choice">&#9744; &#x1F512; Have to finish &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F6D1; We stop right away &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F504; Tell me more</div>
       </div>
     </section>
     <section class="lp-card" aria-labelledby="s5-title">
-      <h3 class="lp-step-title" id="s5-title">Step 5: Your Choice (Pick What You Want Right Now)</h3>
+      <h3 class="lp-step-title" id="s5-title">Step 5 of 5: Your Choice (Pick What You Want Right Now)</h3>
       <div class="lp-choice-list">
         <div class="lp-choice">&#9744; &#x2705; YES — I want to join this study</div>
         <div class="lp-choice">&#9744; &#x1F914; THINK ABOUT IT — I want more time</div>
@@ -1779,8 +2303,8 @@
     </section>
   </div>
   <footer class="std-footer">
-    <span>PRISM-ACCESS &bull; Matte Laminated &bull; Dry-Erase Circle / Point</span>
-    <span>Standardized Replica of App Screen 1B</span>
+    <span>A communication aid, not a signed consent form</span>
+    <span>Matches app screen 1B</span>
   </footer>
 </article>
 
@@ -1827,7 +2351,7 @@
   </div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Circle Yes/No With Dry-Erase Marker Before Procedures</span>
-    <span>Standardized Replica of App Screen 1C</span>
+    <span>Matches app screen 1C</span>
   </footer>
 </article>
 
@@ -1848,7 +2372,7 @@
       <div class="test-block-header">&#x1F9EA; 4. Saliva Cheek Swab (1–2 Minutes)</div>
       <div class="test-detail-row"><strong>What Happens:</strong> After 15–30 minutes without food or drink, gently rub a soft sponge stick inside cheek for 15–30 seconds.</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> No poke or pain; soft sponge feels dry, tickly, or funny against cheek and gums.</div>
-      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Coded without your name for stress markers or DNA (protected by GINA); you choose if leftovers are kept.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Coded without your name for stress markers or DNA (a U.S. law, GINA, limits how health insurers and most employers can use gene results); you choose if leftovers are kept.</div>
       <div class="screen-box-lp">
         Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Food, drink (except water), gum, or toothbrushing in past 30 min? &nbsp;|&nbsp; &#9744; Yes &#9744; No Mouth sores or sponge allergy?
       </div>
@@ -1874,7 +2398,7 @@
   </div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Any "Yes" Answer Requires Clinician Review Before Starting</span>
-    <span>Standardized Replica of App Screen 1D</span>
+    <span>Matches app screen 1D</span>
   </footer>
 </article>
 
@@ -1904,7 +2428,7 @@
   </div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Wait 10–15 Seconds Silently After Pointing</span>
-    <span>Standardized Replica of App Screen 2A</span>
+    <span>Matches app screen 2A</span>
   </footer>
 </article>
 
@@ -1938,7 +2462,7 @@
   </div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Identical Tile Order to Digital App Quick Study Board</span>
-    <span>Standardized Replica of App Screen 2B</span>
+    <span>Matches app screen 2B</span>
   </footer>
 </article>
 
@@ -1995,7 +2519,7 @@
   </div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Wipe Clean With Alcohol Pad Between Visits</span>
-    <span>Standardized Replica of App Screen 2C</span>
+    <span>Matches app screen 2C</span>
   </footer>
 </article>
 
@@ -2033,9 +2557,10 @@
   </div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Model Here — Never Take Participant's Personal AAC</span>
-    <span>Standardized Replica of App Screen 3</span>
+    <span>Matches app screen 3</span>
   </footer>
 </article>
+</main>
 
 <script>
   function setPaperSize(mode) {
@@ -2058,6 +2583,7 @@
 </body>
 </html>`;
 
+  const PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
   const STUDY_TESTS = [
     {
       id: "tablet",
@@ -2071,7 +2597,7 @@
       howUsed: "If you and your family say yes, your scores and tap times are saved under a secret study code (without your name) so scientists can learn how people think, see, or solve problems. You can also choose whether coded scores may be kept for future approved studies.",
       screenings: [
         { q: "Have flashing lights or fast screen movement ever caused seizures or severe headaches?", flagOn: "Yes" },
-        { q: "Do you need glasses, large print, higher contrast, or switch/eye-gaze access?", flagOn: "Yes" }
+        { q: "Do you need glasses, large print, higher contrast, or switch/eye-gaze access?", flagOn: "Yes", need: true }
       ]
     },
     {
@@ -2086,7 +2612,7 @@
       howUsed: "Your heart rate, blood pressure, and temperature numbers are written down under a secret study code to check that your body is safe and healthy during the visit. Researchers only record and use these numbers if you allow it.",
       screenings: [
         { q: "Is there an arm we must NOT squeeze with the cuff (such as a medical port, shunt, or sore arm)?", flagOn: "Yes" },
-        { q: "Do you prefer a forehead touch scan instead of an ear thermometer?", flagOn: "Yes" }
+        { q: "Do you prefer a forehead touch scan instead of an ear thermometer?", flagOn: "Yes", need: true }
       ]
     },
     {
@@ -2115,7 +2641,7 @@
       defaultActive: false,
       whatHappens: "You will not eat, drink, or chew gum for 15 to 30 minutes before the swab. Then you or a staff member will gently rub a soft cotton-like sponge stick along the inside of your cheek for 15 to 30 seconds and put it in a tube.",
       whatFeel: "There is no poke or pain at all. The soft sponge feels dry, tickly, or slightly funny rubbing against the inside of your cheek and gums.",
-      howUsed: "With your permission, scientists use cells from your saliva—labeled only with a secret study code—to study body chemistry, stress markers, or DNA/genes without needing a blood draw. Under federal privacy law (GINA) and IRB rules, coded genetic data stays locked, and you choose whether leftover saliva is destroyed or saved for future research.",
+      howUsed: "With your permission, scientists use cells from your saliva—labeled only with a secret study code—to study body chemistry, stress markers, or DNA/genes without needing a blood draw. A United States law called GINA limits how health insurers and most employers can use gene results. It does not cover life, disability or long-term care insurance. You choose whether leftover saliva is destroyed or saved for future research.",
       screenings: [
         { q: "Have you eaten food, drunk anything besides plain water, chewed gum, or brushed teeth in the past 30 minutes?", flagOn: "Yes" },
         { q: "Do you have any mouth sores, loose teeth, or allergies to cotton/sponge swabs?", flagOn: "Yes" }
@@ -2126,7 +2652,7 @@
       icon: "🧲",
       shortName: "MRI / Brain Scan",
       procLabel: "Loud MRI or brain scan camera",
-      duration: "Typical time: 15–30 minutes (ACR Implant & Metal Screen)",
+      duration: "Typical time: 15–30 minutes",
       defaultActive: false,
       whatHappens: "First we check that you have no metal on your clothes or body. You will wear soft earplugs or headphones, lie down on a padded bed that slides into a large open tunnel, and lie very still while a giant magnet takes pictures of your brain. You can talk to staff through a microphone the whole time.",
       whatFeel: "The MRI magnet does not touch you or hurt, and uses no X-rays. However, the camera makes very loud knocking, thumping, and beeping noises (even with headphones), the tunnel feels snug, and lying still can feel boring or stiff.",
@@ -2152,7 +2678,7 @@
       screenings: [
         { q: "Do you have any cuts, sores, or skin sensitivities on your head or scalp?", flagOn: "Yes" },
         { q: "Are you allergic to saline/salt water, conductive electrode gel, or latex/elastic straps?", flagOn: "Yes" },
-        { q: "Do you wear braids, extensions, hair clips, or hearing aids that need gentle placement?", flagOn: "Yes" }
+        { q: "Do you wear braids, extensions, hair clips, or hearing aids that need gentle placement?", flagOn: "Yes", need: true }
       ]
     }
   ];
@@ -2217,176 +2743,458 @@
     { icon: "🏁", label: "Step Done" }
   ];
 
+  const NO_CHOICE = "Not recorded yet";
   const state = {
     voiceOn: true,
     fullBoard: false,
     activeProcedures: { tablet: true, vitals: true, blood: false, saliva: false, mri: false, eeg: false },
     consentSteps: {},
-    finalDecision: "Not recorded yet",
+    finalDecision: NO_CHOICE,
     selectedBodyZone: "",
     selectedSensation: "",
     screeningAnswers: {},
-    events: []
+    events: [],
+    pendingFinal: null,
+    participantMode: false,
+    answerWho: "",   // nobody is assumed: staff set who is answering
+    answerHow: "",
+    oneStep: true,
+    stepIndex: 1,
+    access: { mode: "touch", scanMs: 2000, dwellMs: 1200 },
+    currentMeasure: null,
+    pendingMeasure: null,
+    measureAnswers: [],
+    privateNotes: []
   };
 
   let currentModalTestId = null;
   let waitTimerInterval = null;
 
+  const APP_VERSION = "1.9.0";
+  const APP_DATE = "December 25, 2026";
+  function announce(text) { document.getElementById("srStatus").textContent = text; }
   function timestampNow() {
     return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   }
 
+  const SOURCE_TAGGED = /^(CONSENT_STEP|FINAL_|PARTICIPANT_SENTENCE|PARTICIPANT_TILE|SOMATIC_CHECK|AUTONOMY_BAR_PRESSED|AFTER_SIGNAL|SAFETY_SCREENING|MEASURE_ANSWER)/;
+  function whoLabel(who) {
+    if (who === "Supported") return "Participant with support";
+    if (who === "Proxy") return "Proxy (someone else)";
+    return who === "Participant" ? "Participant" : "Not set";
+  }
+  function sourceTag() {
+    if (!state.answerWho) return "Not set";
+    return state.answerHow ? `${whoLabel(state.answerWho)} via ${state.answerHow}` : whoLabel(state.answerWho);
+  }
   function logEvent(type, detail) {
-    state.events.push(`[${timestampNow()}] ${type}: ${detail}`);
+    let line = `[${timestampNow()}] ${type}: ${detail}`;
+    if (SOURCE_TAGGED.test(type)) {
+      line += ` | Answered by: ${sourceTag()}`;
+      if (state.answerWho === "Proxy") line += " [PROXY - report apart from self-report]";
+    }
+    state.events.push(line);
     updateAuditPreview();
+    dirtySinceExport = true;
+    saveSession();
   }
 
-  function speakText(text) {
-    if (!state.voiceOn || !("speechSynthesis" in window)) return;
+  /* Read aloud. Prefers a voice stored on the device, so words are not sent to an online voice
+     service when a local voice exists. Long text goes sentence by sentence, because some
+     browsers cut one long utterance short. force = a Listen button, which works with Voice off. */
+  const speechHeld = [];
+  function pickVoice() {
+    const en = window.speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang) && v.localService);
+    return en.find(v => v.default) || en.find(v => /^en[-_]US/i.test(v.lang)) || en[0] || null;
+  }
+  function stopSpeech() {
+    if (!("speechSynthesis" in window)) return;
+    try { if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel(); } catch (e) {}
+    speechHeld.length = 0;
+  }
+  function speakText(text, force) {
+    if (!state.voiceOn && !force) return;
+    if (!("speechSynthesis" in window)) {
+      if (force) announce("This browser cannot read aloud.");
+      return;
+    }
     try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.rate = 0.94;
-      window.speechSynthesis.speak(u);
+      stopSpeech();
+      const voice = pickVoice();
+      const parts = String(text).replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]*["”')]*\s*/g) || [];
+      parts.map(p => p.trim()).filter(p => /[\p{L}\p{N}]/u.test(p)).forEach(p => {
+        const u = new SpeechSynthesisUtterance(p);
+        u.lang = voice ? voice.lang : "en-US";
+        if (voice) u.voice = voice;
+        u.rate = 0.94;
+        speechHeld.push(u);
+        window.speechSynthesis.speak(u);
+      });
     } catch (e) {}
   }
 
+  function renderVoiceButton() {
+    const btn = document.getElementById("voiceToggleBtn");
+    setBtnText(btn, state.voiceOn ? "🔊 Voice: ON" : "🔇 Voice: OFF");
+    btn.classList.toggle("active", state.voiceOn);
+    btn.setAttribute("aria-pressed", String(state.voiceOn));
+  }
   function toggleVoice() {
     state.voiceOn = !state.voiceOn;
-    const btn = document.getElementById("voiceToggleBtn");
-    btn.textContent = state.voiceOn ? "🔊 Voice: ON" : "🔇 Voice: OFF";
-    btn.classList.toggle("active", state.voiceOn);
+    renderVoiceButton();
+    if (!state.voiceOn) stopSpeech();
+    saveSession();
   }
 
   function toggleLargeText() {
-    document.body.classList.toggle("large-text");
-    document.getElementById("largeTextBtn").classList.toggle("active");
+    const on = document.documentElement.classList.toggle("large-text");
+    const b = document.getElementById("largeTextBtn");
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", String(on));
+    saveSession();
   }
 
   function toggleContrast() {
-    document.body.classList.toggle("high-contrast");
-    document.getElementById("contrastBtn").classList.toggle("active");
+    const on = document.body.classList.toggle("high-contrast");
+    const b = document.getElementById("contrastBtn");
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", String(on));
+    saveSession();
   }
 
   function switchTab(tabKey) {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabKey));
+    document.querySelectorAll(".tab-btn[data-tab]").forEach(b => {
+      const on = b.dataset.tab === tabKey;
+      b.classList.toggle("active", on);
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    currentTab = tabKey;
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabKey}`));
+    hideWelcome();
+    saveSession();
+  }
+  function hideWelcome() {
+    document.getElementById("welcomeCard").hidden = true;
+    document.body.classList.remove("first-look");
+  }
+  function speakWelcome() {
+    speakText("Free for everyone to use. " + document.getElementById("welcomeText").textContent + " No cost. No account. No ads. What you type stays on this device.", true);
   }
 
+  let activeSignal = "";
+  let signalOpenedAt = 0;
   function triggerAutonomySignal(label, msg) {
+    activeSignal = label;
+    signalOpenedAt = Date.now();
     document.getElementById("autonomyModalTitle").textContent = label;
     document.getElementById("autonomyModalBody").textContent = msg;
-    document.getElementById("autonomyModal").classList.add("open");
+    openModal("autonomyModal");
     speakText(msg);
     logEvent("AUTONOMY_BAR_PRESSED", `${label} — "${msg}"`);
   }
 
-  function closeAutonomyModal() {
-    document.getElementById("autonomyModal").classList.remove("open");
+  /* The person says what happens after STOP. Nothing else closes this pop-up. */
+  function signalReply(kind) {
+    if (Date.now() - signalOpenedAt < 700) return; // a second quick tap on STOP must not count as an answer
+    if (kind === "more") {
+      const t = "Take all the time you need. We will wait.";
+      document.getElementById("autonomyModalBody").textContent = t;
+      announce(t);
+      speakText("I need more time.");
+      logEvent("AFTER_SIGNAL", `${activeSignal} -> I need more time`);
+      return;
+    }
+    const t = kind === "ready" ? "I am ready to go on" : "I am all done for today";
+    logEvent("AFTER_SIGNAL", `${activeSignal} -> ${t}`);
+    closeModal("autonomyModal");
+    if (kind === "done") {
+      if (document.getElementById("testDetailModal").classList.contains("open")) closeTestModal();
+      stopWaitTimer();
+      switchTab("participant");
+      document.getElementById("participantSpeechOut").textContent = t;
+      window.scrollTo(0, 0);
+    }
+    speakText(t);
   }
 
+  let waitTimerHide = null;
   function startWaitTimer(seconds) {
     clearInterval(waitTimerInterval);
+    clearTimeout(waitTimerHide);
     const strip = document.getElementById("waitTimerStrip");
     const label = document.getElementById("waitTimerLabel");
     const fill = document.getElementById("waitTimerFill");
-    let remaining = seconds;
+    const start = Date.now();
+    let shown = seconds;
+    const show = n => {
+      label.textContent = `Quiet wait: ${n}s left. Do not repeat the question.`;
+      fill.style.width = `${(n / seconds) * 100}%`;
+    };
     strip.classList.add("visible");
-    label.textContent = `Silent Wait Rule Active: ${remaining}s remaining (do not repeat question)`;
-    fill.style.width = "100%";
+    show(seconds);
+    announce(`Quiet wait started. ${seconds} seconds.`);
     logEvent("SILENT_WAIT_TIMER", `${seconds}s started`);
-
     waitTimerInterval = setInterval(() => {
-      remaining--;
-      if (remaining <= 0) {
-        clearInterval(waitTimerInterval);
-        label.textContent = "Silent Wait Complete — Ready for participant response";
-        fill.style.width = "0%";
-        setTimeout(() => strip.classList.remove("visible"), 2500);
-      } else {
-        label.textContent = `Silent Wait Rule Active: ${remaining}s remaining (do not repeat question)`;
-        fill.style.width = `${(remaining / seconds) * 100}%`;
-      }
-    }, 1000);
+      const left = Math.max(0, Math.ceil(seconds - (Date.now() - start) / 1000));
+      if (left === shown) return;
+      shown = left;
+      if (left > 0) { show(left); return; }
+      clearInterval(waitTimerInterval);
+      fill.style.width = "0%";
+      label.textContent = "Wait is done. Look for an answer.";
+      announce("Wait is done. Look for an answer.");
+      waitTimerHide = setTimeout(() => strip.classList.remove("visible"), 2500);
+    }, 200);
   }
 
   function stopWaitTimer() {
     clearInterval(waitTimerInterval);
+    clearTimeout(waitTimerHide);
     document.getElementById("waitTimerStrip").classList.remove("visible");
   }
 
   function renderProcedures() {
     const grid = document.getElementById("procedureGrid");
+    const focusKey = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : null;
     grid.innerHTML = "";
-    const activeNames = [];
-
+    const active = STUDY_TESTS.filter(t => state.activeProcedures[t.id]);
     STUDY_TESTS.forEach(t => {
       const isInc = !!state.activeProcedures[t.id];
-      if (isInc) activeNames.push(t.shortName);
-
       const card = document.createElement("div");
       card.className = "proc-card" + (isInc ? " included" : "");
       card.innerHTML = `
         <div class="proc-top">
-          <span>${t.icon} ${t.shortName}</span>
-          <span style="font-size:0.74rem;color:${isInc ? "var(--navy)" : "var(--muted)"};">${isInc ? "TODAY" : "Not Today"}</span>
+          <span><span aria-hidden="true">${t.icon}</span> ${t.shortName}</span>
+          <span style="font-size:0.8rem;color:${isInc ? "var(--navy)" : "var(--muted)"};">${isInc ? "TODAY" : "Not today"}</span>
         </div>
         <div class="proc-actions">
-          <button type="button" class="pill-toggle ${isInc ? "on" : ""}" onclick="toggleProcedure('${t.id}')">${isInc ? "✓ Included" : "+ Include"}</button>
-          <button type="button" class="pill-learn" onclick="openTestModal('${t.id}')">ℹ️ Learn &amp; Screen</button>
-        </div>
-      `;
+          <button type="button" class="pill-toggle ${isInc ? "on" : ""}" data-key="inc-${t.id}" aria-pressed="${isInc}" aria-label="${isInc ? "Included" : "Include"}: ${t.shortName} today" onclick="toggleProcedure('${t.id}')">${isInc ? "✓ Included" : "+ Include"}</button>
+          <button type="button" class="pill-learn" aria-label="Learn &amp; Screen: ${t.shortName}" onclick="openTestModal('${t.id}')">Learn &amp; Screen</button>
+        </div>`;
       grid.appendChild(card);
     });
+    hideLeadingEmoji(grid);
+    if (focusKey) { const f = grid.querySelector(`[data-key="${focusKey}"]`); if (f) f.focus(); }
 
-    document.getElementById("activeStepsSummary").textContent = activeNames.length
-      ? `Today's active steps: ${activeNames.join(", ")}. We will show you each tool on a model first.`
-      : "No procedures toggled on yet. Toggle on today's steps above and we will show each tool first.";
+    const names = active.map(t => t.shortName);
+    document.getElementById("activeStepsSummary").textContent = names.length
+      ? `Today we will do: ${names.join(", ")}. We will show you each tool first.`
+      : "No steps are picked yet. Staff can add today's steps.";
+    document.getElementById("setupHint").textContent = names.length ? `Today: ${names.join(", ")}` : "No steps picked yet";
+    const learn = document.getElementById("step2Learn");
+    learn.innerHTML = "";
+    active.forEach(t => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill-learn";
+      b.setAttribute("aria-label", `${t.shortName}: learn about it`);
+      b.innerHTML = `<span aria-hidden="true">${t.icon}</span> ${t.shortName}`;
+      b.onclick = () => openTestModal(t.id);
+      learn.appendChild(b);
+    });
+  }
+  function speakStep2() {
+    speakText("Step 2. " + document.getElementById("activeStepsSummary").textContent + " Will we do any surprise tests that we did not show you first?", true);
+  }
+
+  /* One step at a time */
+  const STEP_NAMES = ["Why", "What", "Good and hard", "My body", "My choice"];
+  function renderStepper() {
+    const tab = document.getElementById("tab-consent");
+    const one = state.oneStep;
+    tab.classList.toggle("one-step", one);
+    const n = state.stepIndex;
+    document.querySelectorAll("#tab-consent .step-card").forEach(c => c.classList.toggle("current", Number(c.dataset.step) === n));
+    document.getElementById("stepCount").textContent = one ? `Step ${n} of 5: ${STEP_NAMES[n - 1]}` : "All 5 steps";
+    const v = document.getElementById("stepViewBtn");
+    v.textContent = one ? "See all steps" : "One step at a time";
+    v.setAttribute("aria-pressed", String(!one));
+    const dots = document.getElementById("stepDots");
+    const had = dots.contains(document.activeElement);
+    dots.innerHTML = "";
+    for (let i = 1; i <= 5; i++) {
+      const done = i < 5 ? !!(state.consentSteps[i] && state.consentSteps[i].ok) : state.finalDecision !== NO_CHOICE;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "step-dot" + (done ? " done" : "") + (one && i === n ? " now" : "");
+      b.textContent = done ? `${i} ✓` : String(i);
+      b.setAttribute("aria-label", `Step ${i}: ${STEP_NAMES[i - 1]}${done ? ", answered" : ""}`);
+      if (one && i === n) b.setAttribute("aria-current", "step");
+      b.onclick = () => goStep(i);
+      dots.appendChild(b);
+      if (had && i === n) b.focus();
+    }
+    const back = document.getElementById("stepBack"), next = document.getElementById("stepNext");
+    back.disabled = n === 1;
+    next.disabled = n === 5;
+    next.classList.toggle("ready", n < 5 && !!(state.consentSteps[n] && state.consentSteps[n].ok));
+  }
+  function goStep(n) {
+    state.stepIndex = Math.min(5, Math.max(1, n));
+    stopSpeech();
+    renderStepper();
+    const card = document.querySelector(`#tab-consent .step-card[data-step="${state.stepIndex}"]`);
+    if (state.oneStep) document.getElementById("stepper").scrollIntoView({ block: "start" });
+    else card.scrollIntoView({ block: "center" });
+    card.focus({ preventScroll: true });
+    saveSession();
+  }
+  function moveStep(d) {
+    if (!tapGuard("step" + d)) return;
+    goStep(state.stepIndex + d);
+  }
+  function toggleStepView() {
+    state.oneStep = !state.oneStep;
+    renderStepper();
+    saveSession();
+  }
+  function handOverConsent() {
+    state.oneStep = true;
+    state.stepIndex = 1;
+    renderStepper();
+    enterParticipantMode(false, "consent");
+    window.scrollTo(0, 0);
   }
 
   function toggleProcedure(id) {
     state.activeProcedures[id] = !state.activeProcedures[id];
     renderProcedures();
     updateAuditPreview();
+    saveSession();
   }
 
+  function markPressed(container, btnEl) {
+    container.querySelectorAll(".choice-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btnEl)));
+  }
+  /* outcome: good = matches the explanation, retry = did not match, again = asked for more explanation */
   function recordConsentStep(stepNum, choiceText, outcome, btnEl) {
+    if (!tapGuard(`c${stepNum}:${choiceText}`)) return;
     const container = document.getElementById(`step${stepNum}Choices`);
     container.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected-good", "selected-retry"));
     btnEl.classList.add(outcome === "good" ? "selected-good" : "selected-retry");
-
+    markPressed(container, btnEl);
     const reteach = document.getElementById(`reteach-${stepNum}`);
-    if (outcome === "retry") {
-      reteach.classList.add("visible");
-      speakText(reteach.textContent);
-    } else {
-      reteach.classList.remove("visible");
-      speakText("Great. " + choiceText);
+    reteach.classList.toggle("visible", outcome !== "good");
+    speakText(outcome === "good" ? "Yes. " + choiceText : reteach.textContent);
+    const tries = ((state.consentSteps[stepNum] || {}).tries || 0) + 1;
+    state.consentSteps[stepNum] = { text: choiceText, ok: outcome === "good", outcome: outcome, tries: tries };
+    logEvent(`CONSENT_STEP_${stepNum}`, consentStepLine(stepNum));
+    renderStepper();
+    updateYesNote();
+  }
+  function consentStepLine(n) {
+    const s = state.consentSteps[n];
+    if (!s) return "Not answered yet";
+    const how = s.outcome === "good" ? "matches the explanation" : (s.outcome === "again" ? "asked for more; explained again" : "did not match; explained again");
+    return `${s.text} (${how}; answer ${s.tries})`;
+  }
+
+  function openSteps() {
+    return [1, 2, 3, 4].filter(n => !(state.consentSteps[n] && state.consentSteps[n].ok));
+  }
+  /* A yes is never refused. If a step is still open, the app and the record both say so. */
+  function updateYesNote() {
+    const note = document.getElementById("yesCheckNote");
+    const open = openSteps();
+    const show = state.finalDecision.startsWith("YES") && open.length > 0;
+    note.hidden = !show;
+    if (show) {
+      const list = open.length === 1 ? `step ${open[0]}` : `steps ${open.slice(0, -1).join(", ")} and ${open[open.length - 1]}`;
+      note.textContent = `Next, we look at ${list} together, before anything starts. Staff: do not rely on this yes until then.`;
     }
-
-    state.consentSteps[stepNum] = `${choiceText} (${outcome === "good" ? "Verified" : "Re-Teach Triggered"})`;
-    logEvent(`CONSENT_STEP_${stepNum}`, state.consentSteps[stepNum]);
   }
-
-  function recordFinalDecision(choiceText, outcome, btnEl) {
+  function finalChoiceLine() {
+    const open = openSteps();
+    return state.finalDecision + (state.finalDecision.startsWith("YES") && open.length ? ` [NOT READY: go over step ${open.join(", ")} together first]` : "");
+  }
+  function highlightFinal(choiceText, outcome) {
     const container = document.getElementById("step5Choices");
-    container.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected-good", "selected-retry", "selected-no"));
-    btnEl.classList.add(outcome === "good" ? "selected-good" : (outcome === "no" ? "selected-no" : "selected-retry"));
-    state.finalDecision = choiceText;
-    document.getElementById("finalDecisionBadge").textContent = choiceText;
-    speakText(choiceText);
-    logEvent("FINAL_ASSENT_CONSENT_DECISION", choiceText);
+    container.querySelectorAll(".choice-btn").forEach(b => {
+      const on = !!choiceText && b.textContent.includes(choiceText);
+      b.classList.remove("selected-good", "selected-retry", "selected-no");
+      if (on) b.classList.add(outcome === "good" ? "selected-good" : (outcome === "no" ? "selected-no" : "selected-retry"));
+      b.setAttribute("aria-pressed", String(on));
+    });
   }
-
+  function recordFinalDecision(choiceText, outcome, btnEl) {
+    if (!tapGuard("final:" + choiceText)) return;
+    state.pendingFinal = { text: choiceText, outcome: outcome, at: Date.now() };
+    highlightFinal(choiceText, outcome);
+    document.getElementById("step5ConfirmText").textContent = `You picked: ${choiceText}. Is that right?`;
+    const box = document.getElementById("step5Confirm");
+    box.hidden = false;
+    box.scrollIntoView({ block: "nearest" });
+    document.getElementById("step5UndoBtn").hidden = true;
+    speakText(`You picked ${choiceText}. Is that right?`);
+    logEvent("FINAL_CHOICE_TAPPED", `${choiceText} (waiting for confirmation)`);
+  }
+  function confirmFinalDecision() {
+    const p = state.pendingFinal;
+    if (!p || Date.now() - (p.at || 0) < 500) return;
+    state.finalDecision = p.text;
+    state.pendingFinal = null;
+    highlightFinal(p.text, p.outcome);
+    document.getElementById("finalDecisionBadge").textContent = p.text;
+    document.getElementById("step5Confirm").hidden = true;
+    document.getElementById("step5UndoBtn").hidden = false;
+    speakText(p.text);
+    updateYesNote();
+    renderStepper();
+    logEvent("FINAL_CHOICE_CONFIRMED", finalChoiceLine());
+  }
+  function changeFinalDecision(wasConfirmed) {
+    if (wasConfirmed) {
+      logEvent("FINAL_CHOICE_CHANGED", `Earlier answer "${state.finalDecision}" taken back so the participant can choose again`);
+      state.finalDecision = NO_CHOICE;
+      document.getElementById("finalDecisionBadge").textContent = "No choice yet";
+    } else if (state.pendingFinal) {
+      const kept = state.finalDecision !== NO_CHOICE ? `. Earlier answer "${state.finalDecision}" taken back too` : "";
+      logEvent("FINAL_CHOICE_NOT_CONFIRMED", `${state.pendingFinal.text} was not confirmed${kept}`);
+      state.finalDecision = NO_CHOICE;
+      document.getElementById("finalDecisionBadge").textContent = "No choice yet";
+    }
+    state.pendingFinal = null;
+    highlightFinal("", "");
+    document.getElementById("step5Confirm").hidden = true;
+    document.getElementById("step5UndoBtn").hidden = true;
+    speakText("Okay. Pick again when you are ready.");
+    updateYesNote();
+    renderStepper();
+    updateAuditPreview();
+    saveSession();
+  }
+  function restoreFinalUi() {
+    if (state.pendingFinal) {
+      highlightFinal(state.pendingFinal.text, state.pendingFinal.outcome);
+      document.getElementById("step5ConfirmText").textContent = `You picked: ${state.pendingFinal.text}. Is that right?`;
+      document.getElementById("step5Confirm").hidden = false;
+    } else if (state.finalDecision !== NO_CHOICE) {
+      highlightFinal(state.finalDecision, state.finalDecision.startsWith("YES") ? "good" : (state.finalDecision.startsWith("NO") ? "no" : "retry"));
+      document.getElementById("step5UndoBtn").hidden = false;
+    }
+    document.getElementById("finalDecisionBadge").textContent = state.finalDecision === NO_CHOICE ? "No choice yet" : state.finalDecision;
+    Object.keys(state.consentSteps).forEach(n => {
+      const s = state.consentSteps[n];
+      const box = document.getElementById(`step${n}Choices`);
+      if (!box || !s) return;
+      const btn = [...box.querySelectorAll(".choice-btn")].find(b => b.textContent.includes(s.text));
+      if (btn) { btn.classList.add(s.ok ? "selected-good" : "selected-retry"); markPressed(box, btn); }
+      document.getElementById(`reteach-${n}`).classList.toggle("visible", !s.ok);
+    });
+    updateYesNote();
+    renderStepper();
+  }
   function renderParticipantBoard() {
+    const focusKey = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : null;
     const sList = document.getElementById("participantSentences");
     sList.innerHTML = "";
     PARTICIPANT_SENTENCES.forEach(item => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "sentence-btn";
-      b.innerHTML = `<span style="font-size:1.35rem;">${item.icon}</span><span>${item.text}</span>`;
+      b.innerHTML = `<span aria-hidden="true" style="font-size:1.35rem;">${item.icon}</span><span>${item.text}</span>`;
       b.onclick = () => {
+        if (!tapGuard("ps:" + item.text)) return;
         document.getElementById("participantSpeechOut").textContent = item.text;
         speakText(item.text);
         logEvent("PARTICIPANT_SENTENCE", item.text);
@@ -2401,8 +3209,9 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "comm-tile-btn";
-      b.innerHTML = `<span class="tile-emoji">${t.icon}</span><span class="tile-label">${t.label}</span>`;
+      b.innerHTML = `<span class="tile-emoji" aria-hidden="true">${t.icon}</span><span class="tile-label">${t.label}</span>`;
       b.onclick = () => {
+        if (!tapGuard("pt:" + t.label)) return;
         document.getElementById("participantSpeechOut").textContent = t.label;
         speakText(t.label);
         logEvent("PARTICIPANT_TILE", t.label);
@@ -2417,8 +3226,11 @@
       b.type = "button";
       b.className = "som-btn" + (state.selectedBodyZone === z ? " selected" : "");
       b.textContent = z;
+      b.dataset.key = "bz-" + z;
+      b.setAttribute("aria-pressed", String(state.selectedBodyZone === z));
       b.onclick = () => {
-        state.selectedBodyZone = z;
+        if (!tapGuard("bz:" + z)) return;
+        state.selectedBodyZone = state.selectedBodyZone === z ? "" : z;
         renderParticipantBoard();
         speakSomaticSelection();
       };
@@ -2432,32 +3244,55 @@
       b.type = "button";
       b.className = "som-btn" + (state.selectedSensation === s ? " selected" : "");
       b.textContent = s;
+      b.dataset.key = "bs-" + s;
+      b.setAttribute("aria-pressed", String(state.selectedSensation === s));
       b.onclick = () => {
-        state.selectedSensation = s;
+        if (!tapGuard("bs:" + s)) return;
+        state.selectedSensation = state.selectedSensation === s ? "" : s;
         renderParticipantBoard();
         speakSomaticSelection();
       };
       sensGrid.appendChild(b);
     });
+    hideLeadingEmoji(document.getElementById("tab-participant"));
+    if (focusKey) {
+      const f = [...document.querySelectorAll("#tab-participant [data-key]")].find(b => b.dataset.key === focusKey);
+      if (f) f.focus({ preventScroll: true });
+    }
   }
 
+  function renderBoardLabels() {
+    document.getElementById("boardModeToggle").textContent = state.fullBoard ? "Show fewer words" : "Show 8 more words";
+    document.getElementById("boardModeLabel").textContent = state.fullBoard ? "20 words" : "12 words";
+  }
   function toggleFullBoard() {
     state.fullBoard = !state.fullBoard;
-    document.getElementById("boardModeToggle").textContent = state.fullBoard ? "Show Quick Board (12 Tiles)" : "Show Full Board (+8 Words)";
-    document.getElementById("boardModeLabel").textContent = state.fullBoard ? "Full Study Board (20 Tiles)" : "Quick Study Board (12 Core Tiles)";
+    renderBoardLabels();
     renderParticipantBoard();
+    saveSession();
   }
 
+  const ZONE_WORDS = ["head", "ears", "eyes", "arm or hand", "chest", "stomach", "leg or foot", "whole body"];
+  const SENSATION_WORDS = ["It hurts or pinches.", "It feels tight or squeezed.", "It feels itchy or tingly.", "I feel dizzy or sick.",
+    "It is too loud.", "It is too bright.", "I feel overwhelmed.", "It feels okay."];
   function speakSomaticSelection() {
     if (!state.selectedBodyZone && !state.selectedSensation) return;
-    const zClean = state.selectedBodyZone.replace(/^[^\w]+/, "");
-    const sClean = state.selectedSensation.replace(/^[^\w]+/, "");
-    const phrase = zClean && sClean ? `My ${zClean} feels ${sClean}` : (zClean ? `Body area: ${zClean}` : `Feeling: ${sClean}`);
+    const zi = BODY_ZONES.indexOf(state.selectedBodyZone);
+    const si = SENSATIONS.indexOf(state.selectedSensation);
+    const z = zi >= 0 ? `My ${ZONE_WORDS[zi]}.` : "";
+    const s = si >= 0 ? SENSATION_WORDS[si] : "";
+    const phrase = [z, s].filter(Boolean).join(" ");
     document.getElementById("participantSpeechOut").textContent = phrase;
     speakText(phrase);
     logEvent("SOMATIC_CHECK", phrase);
   }
-
+  function clearSomatic() {
+    state.selectedBodyZone = "";
+    state.selectedSensation = "";
+    renderParticipantBoard();
+    document.getElementById("participantSpeechOut").textContent = "Body check cleared";
+    logEvent("SOMATIC_CHECK", "Cleared");
+  }
   function renderStaffBoard() {
     const sList = document.getElementById("staffSentences");
     sList.innerHTML = "";
@@ -2465,8 +3300,9 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "sentence-btn teal";
-      b.innerHTML = `<span style="font-size:1.35rem;">${item.icon}</span><span>${item.text}</span>`;
+      b.innerHTML = `<span aria-hidden="true" style="font-size:1.35rem;">${item.icon}</span><span>${item.text}</span>`;
       b.onclick = () => {
+        if (!tapGuard("ss:" + item.text)) return;
         document.getElementById("staffSpeechOut").textContent = item.text;
         speakText(item.text);
         logEvent("STAFF_PARENT_MODEL", item.text);
@@ -2480,14 +3316,16 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "comm-tile-btn";
-      b.innerHTML = `<span class="tile-emoji">${t.icon}</span><span class="tile-label">${t.label}</span>`;
+      b.innerHTML = `<span class="tile-emoji" aria-hidden="true">${t.icon}</span><span class="tile-label">${t.label}</span>`;
       b.onclick = () => {
+        if (!tapGuard("st:" + t.label)) return;
         document.getElementById("staffSpeechOut").textContent = t.label;
         speakText(t.label);
         logEvent("STAFF_PARENT_TILE", t.label);
       };
       tGrid.appendChild(b);
     });
+    hideLeadingEmoji(document.getElementById("tab-staff"));
   }
 
   /* Test Explanation & Safety Screening Modal */
@@ -2500,7 +3338,7 @@
     let hasFlag = false;
     (test.screenings || []).forEach((item, idx) => {
       const savedAns = state.screeningAnswers[test.id][idx] || "";
-      if (savedAns === "Yes" || savedAns === "Not Sure") hasFlag = true;
+      if (!item.need && (savedAns === "Yes" || savedAns === "Not Sure")) hasFlag = true;
 
       const wrap = document.createElement("div");
       wrap.className = "screen-q-item";
@@ -2508,6 +3346,8 @@
 
       const row = document.createElement("div");
       row.className = "screen-btn-row";
+      row.setAttribute("role", "group");
+      row.setAttribute("aria-label", item.q);
       ["Yes", "No", "Not Sure"].forEach(opt => {
         const b = document.createElement("button");
         b.type = "button";
@@ -2515,47 +3355,51 @@
         if (savedAns === opt) {
           b.classList.add(opt === "Yes" ? "sel-yes" : (opt === "No" ? "sel-no" : "sel-unsure"));
         }
-        b.textContent = opt === "Yes" ? "⚠️ Yes" : (opt === "No" ? "✅ No" : "❓ Not Sure");
+        b.textContent = opt === "Yes" ? "✅ Yes" : (opt === "No" ? "❌ No" : "❓ Not sure");
+        b.setAttribute("aria-pressed", String(savedAns === opt));
+        b.dataset.key = `scr-${idx}-${opt}`;
         b.onclick = () => {
           state.screeningAnswers[test.id][idx] = opt;
           logEvent("SAFETY_SCREENING", `${test.shortName} Q${idx + 1} ("${item.q}") -> ${opt}`);
           renderModalScreenings(test);
+          const f = document.querySelector(`#modalScreeningsList [data-key="scr-${idx}-${opt}"]`);
+          if (f) f.focus();
         };
         row.appendChild(b);
       });
       wrap.appendChild(row);
       listEl.appendChild(wrap);
     });
-
     alertEl.classList.toggle("visible", hasFlag);
+    hideLeadingEmoji(listEl);
   }
 
   function speakCurrentTestPart(field) {
     const test = STUDY_TESTS.find(t => t.id === currentModalTestId);
     if (!test || !test[field]) return;
-    speakText(test[field]);
+    speakText(test[field], true);
   }
 
   function speakCurrentTestScreenings() {
     const test = STUDY_TESTS.find(t => t.id === currentModalTestId);
     if (!test || !test.screenings) return;
-    const text = "Needed safety screening for " + test.shortName + ". " + test.screenings.map((s, i) => `Question ${i + 1}: ${s.q}`).join(" ");
-    speakText(text);
+    speakText(`Safety questions for ${test.shortName}. ` + test.screenings.map((s, i) => `Question ${i + 1}: ${s.q}`).join(" "), true);
   }
 
   function speakCurrentTestAll() {
     const test = STUDY_TESTS.find(t => t.id === currentModalTestId);
     if (!test) return;
-    const screenSpeech = (test.screenings || []).map((s, i) => `Question ${i + 1}: ${s.q}`).join(" ");
-    const fullSpeech = `${test.shortName}. First, what is going to happen: ${test.whatHappens} Second, what you might feel: ${test.whatFeel} Third, how it will be used if allowed: ${test.howUsed} Fourth, needed safety screening questions: ${screenSpeech}`;
-    speakText(fullSpeech);
+    let speech = `${test.shortName}. First, what is going to happen. ${test.whatHappens} Second, what you might feel. ${test.whatFeel} Third, how it will be used. ${test.howUsed}`;
+    if (!state.participantMode) speech += " Fourth, safety questions. " + (test.screenings || []).map((s, i) => `Question ${i + 1}: ${s.q}`).join(" ");
+    speakText(speech, true);
   }
 
   function updateModalActiveToggleBtn() {
     const btn = document.getElementById("modalToggleIncludeBtn");
     const isInc = !!state.activeProcedures[currentModalTestId];
-    btn.textContent = isInc ? "✓ Included in Today's Visit" : "+ Include in Today's Visit";
+    setBtnText(btn, isInc ? "✓ Included in Today's Visit" : "+ Include in Today's Visit");
     btn.classList.toggle("on", isInc);
+    btn.setAttribute("aria-pressed", String(isInc));
   }
 
   function toggleCurrentModalTestInclusion() {
@@ -2575,12 +3419,14 @@
     document.getElementById("modalHowUsed").textContent = test.howUsed;
     renderModalScreenings(test);
     updateModalActiveToggleBtn();
-    document.getElementById("testDetailModal").classList.add("open");
+    openModal("testDetailModal");
+    document.querySelector("#testDetailModal .modal-box").scrollTop = 0;
     logEvent("TEST_EXPLANATION_VIEWED", `${test.shortName} (${test.procLabel})`);
   }
 
   function closeTestModal() {
-    document.getElementById("testDetailModal").classList.remove("open");
+    stopSpeech();
+    closeModal("testDetailModal");
   }
 
   /* 1-Tap Offline Downloads & PWA Manifest */
@@ -2597,8 +3443,7 @@
   }
 
   function downloadSelfOffline() {
-    const fullDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-    triggerBlobDownload("PRISM_ACCESS_Companion_Offline.html", fullDoc, "text/html;charset=utf-8");
+    triggerBlobDownload("PRISM_ACCESS_Companion_Offline.html", PRISTINE_HTML, "text/html;charset=utf-8");
     logEvent("OFFLINE_DOWNLOAD", "Saved standalone PRISM_ACCESS_Companion_Offline.html");
   }
 
@@ -2618,19 +3463,14 @@
     deferredInstallPrompt = e;
   });
 
-  function setupPwaManifest() {
-    const manifest = {
-      name: "PRISM-ACCESS Clinical Research Companion",
-      short_name: "PRISM-ACCESS",
-      start_url: ".",
-      display: "standalone",
-      background_color: "#0f294a",
-      theme_color: "#0f294a"
-    };
+  /* On the web page only: lets the app open with no Wi-Fi after the first visit, and be installed. */
+  function setupOfflineApp() {
+    if (!location.protocol.startsWith("http")) return;
     const link = document.createElement("link");
     link.rel = "manifest";
-    link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
+    link.href = "manifest.webmanifest";
     document.head.appendChild(link);
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 
   function promptPwaInstall() {
@@ -2643,61 +3483,62 @@
   }
 
   /* IRB Verification Audit Log */
+  function fieldText(id) { return document.getElementById(id).value.trim() || "[Not entered]"; }
   function buildIrbAuditReport() {
-    const subj = document.getElementById("passSubjectId").value.trim() || "[Not Entered]";
-    const prot = document.getElementById("passProtocolId").value.trim() || "[Not Entered]";
-    const yesSig = document.getElementById("passYesSignal").value.trim() || "[Not Entered]";
-    const noSig = document.getElementById("passNoSignal").value.trim() || "[Not Entered]";
-    const waitT = document.getElementById("passWaitTime").value;
-    const sens = document.getElementById("passSensory").value.trim() || "[Not Entered]";
-
     const activeList = STUDY_TESTS.filter(t => state.activeProcedures[t.id]).map(t => t.shortName).join(", ") || "None selected";
-
     const screenLines = [];
     STUDY_TESTS.forEach(t => {
-      const ansObj = state.screeningAnswers[t.id] || {};
-      const keys = Object.keys(ansObj);
-      if (keys.length) {
-        screenLines.push(`  [${t.shortName}]`);
-        keys.forEach(k => {
-          const qTxt = t.screenings[k] ? t.screenings[k].q : `Q${Number(k) + 1}`;
-          const val = ansObj[k];
-          const flag = (val === "Yes" || val === "Not Sure") ? " [CLINICIAN REVIEW REQUIRED]" : "";
-          screenLines.push(`    - ${qTxt} -> ${val}${flag}`);
-        });
-      }
+      const ans = state.screeningAnswers[t.id] || {};
+      const keys = Object.keys(ans);
+      if (!keys.length) return;
+      screenLines.push(`  [${t.shortName}]`);
+      keys.forEach(k => {
+        const item = t.screenings[k] || { q: `Question ${Number(k) + 1}` };
+        const yes = ans[k] === "Yes" || ans[k] === "Not Sure";
+        screenLines.push(`    - ${item.q} -> ${ans[k]}${yes ? (item.need ? " [SET THIS UP FIRST]" : " [CLINICIAN REVIEW NEEDED]") : ""}`);
+      });
     });
-
-    const lines = [
+    const signals = state.events.filter(e => /\] (AUTONOMY_BAR_PRESSED|AFTER_SIGNAL): /.test(e));
+    return [
       "======================================================================",
-      "PRISM-ACCESS — ACCESSIBLE INFORMED CONSENT & AUTONOMY VERIFICATION LOG",
-      "Tool Suite: PRISM-ACCESS (Leroy's Prism) | Version 1.5.0",
+      "PRISM-ACCESS — COMMUNICATION SESSION RECORD",
+      "Notes about communication during a visit. Not a signed consent form.",
+      `PRISM-ACCESS (Leroy's Prism Technologies, LLC) | Version ${APP_VERSION}`,
       "Generated: " + new Date().toLocaleString(),
       "======================================================================",
       "",
-      "1. PROTOCOL & COMMUNICATION PASSPORT:",
-      `  Subject ID / Initials : ${subj}`,
-      `  Protocol / IRB Number : ${prot}`,
-      `  Today's Active Steps  : ${activeList}`,
-      `  Participant YES Cue   : ${yesSig}`,
-      `  Participant NO/STOP   : ${noSig}`,
-      `  Minimum Wait Time     : ${waitT}`,
-      `  Sensory Accommodations: ${sens}`,
+      "1. STUDY AND COMMUNICATION PASSPORT:",
+      `  Study ID code         : ${fieldText("passSubjectId")}`,
+      `  Protocol / IRB number : ${fieldText("passProtocolId")}`,
+      `  Today's steps         : ${activeList}`,
+      `  How they say YES      : ${fieldText("passYesSignal")}`,
+      `  How they say NO/STOP  : ${fieldText("passNoSignal")}`,
+      `  Quiet wait time       : ${document.getElementById("passWaitTime").value}`,
+      `  Sensory needs         : ${fieldText("passSensory")}`,
+      `  Usual way of answering: ${document.getElementById("passAccess").value || "[Not entered]"}`,
       "",
-      "2. CHUNK-AND-CHECK INFORMED CONSENT / ASSENT VERIFICATION:",
-      `  Step 1 (Study Purpose): ${state.consentSteps[1] || "Pending"}`,
-      `  Step 2 (Visit Steps)  : ${state.consentSteps[2] || "Pending"}`,
-      `  Step 3 (Risks/Time)   : ${state.consentSteps[3] || "Pending"}`,
-      `  Step 4 (Right to Stop): ${state.consentSteps[4] || "Pending"}`,
-      `  Step 5 Final Choice   : ${state.finalDecision}`,
+      "2. STUDY STEPS AND CHOICE:",
+      `  Step 1 (Why)          : ${consentStepLine(1)}`,
+      `  Step 2 (What)         : ${consentStepLine(2)}`,
+      `  Step 3 (Good and hard): ${consentStepLine(3)}`,
+      `  Step 4 (Right to stop): ${consentStepLine(4)}`,
+      `  Step 5 (Choice)       : ${finalChoiceLine()}`,
       "",
-      "3. TEST SAFETY & ELIGIBILITY SCREENING RESPONSES:",
-      ...(screenLines.length ? screenLines : ["  (No procedure screening questions answered yet)"]),
+      "3. STOP AND BREAK SIGNALS:",
+      ...(signals.length ? signals.map(e => "  " + e) : ["  (None)"]),
       "",
-      "4. TIMESTAMPED SESSION & AUTONOMY LOG:",
-      ...(state.events.length ? state.events.map(e => "  " + e) : ["  (Session initialized — awaiting events)"])
-    ];
-    return lines.join("\n");
+      "4. SAFETY QUESTIONS (starter questions, not a full safety screen):",
+      ...(screenLines.length ? screenLines : ["  (None answered yet)"]),
+      "",
+      "5. QUESTIONS & MEASURES:",
+      ...measureReportLines(),
+      "",
+      "6. WHO ANSWERED (as set by staff):",
+      ...answerSourceSummaryLines(),
+      "",
+      "7. SESSION LOG:",
+      ...(state.events.length ? state.events.map(e => "  " + e) : ["  (Nothing yet)"])
+    ].join("\n");
   }
 
   function updateAuditPreview() {
@@ -2707,15 +3548,938 @@
 
   function downloadIrbLog() {
     const subj = (document.getElementById("passSubjectId").value.trim() || "Session").replace(/[^a-zA-Z0-9_-]/g, "_");
-    triggerBlobDownload(`PRISM_ACCESS_IRB_Verification_${subj}.txt`, buildIrbAuditReport(), "text/plain;charset=utf-8");
-    logEvent("IRB_LOG_EXPORTED", `PRISM_ACCESS_IRB_Verification_${subj}.txt`);
+    const name = `PRISM_ACCESS_Session_Record_${subj}.txt`;
+    triggerBlobDownload(name, buildIrbAuditReport(), "text/plain;charset=utf-8");
+    logEvent("RECORD_EXPORTED", name);
+    dirtySinceExport = false;
+    saveSession();
   }
 
-  setupPwaManifest();
+  /* ===== v1.7.0: helpers ===== */
+  let currentTab = "consent";
+  let dirtySinceExport = false;
+  let skipUnloadWarning = false;
+  let restoring = false;
+  const STORE_KEY = "prismAccessSession_v190";
+  const PASS_FIELDS = ["passSubjectId", "passProtocolId", "passYesSignal", "passNoSignal", "passWaitTime", "passSensory", "passAccess"];
+
+  const lastTap = {};
+  function tapGuard(key) {
+    const now = Date.now();
+    if (lastTap[key] && now - lastTap[key] < 700) return false;
+    lastTap[key] = now;
+    return true;
+  }
+
+  const EMOJI_RE = /^((?:\p{Extended_Pictographic}|[0-9#*]\uFE0F?\u20E3|[\u2190-\u21FF\u2300-\u27BF\u25A0-\u25FF\u2B00-\u2BFF])[\uFE0F\u200D\p{Extended_Pictographic}\u20E3]*\s*)/u;
+  function hideLeadingEmoji(root) {
+    (root || document).querySelectorAll("button").forEach(b => {
+      if (b.dataset.ariaEmoji) return;
+      b.dataset.ariaEmoji = "1";
+      let first = b.firstChild;
+      while (first && first.nodeType === 3 && !first.nodeValue.trim()) first = first.nextSibling;
+      if (!first) return;
+      if (first.nodeType === 3) {
+        const m = first.nodeValue.replace(/^\s+/, "").match(EMOJI_RE);
+        if (m && m[1].trim()) {
+          const s = document.createElement("span");
+          s.setAttribute("aria-hidden", "true");
+          s.textContent = m[1];
+          first.nodeValue = first.nodeValue.replace(/^\s+/, "").slice(m[1].length);
+          b.insertBefore(s, first);
+        }
+      } else if (first.nodeType === 1 && first.tagName === "SPAN") {
+        const t = first.textContent.trim();
+        if (t && EMOJI_RE.test(t) && !t.replace(EMOJI_RE, "").trim()) first.setAttribute("aria-hidden", "true");
+      }
+    });
+  }
+  function setBtnText(btn, text) {
+    btn.textContent = text;
+    delete btn.dataset.ariaEmoji;
+    hideLeadingEmoji(btn.parentElement);
+  }
+
+  /* Pop-ups: focus moves in, Tab stays inside, Escape closes */
+  function setBackgroundInert() {
+    const open = [...document.querySelectorAll(".modal-backdrop.open")];
+    const top = open.find(m => m.id === "autonomyModal") || modalStack.map(d => document.getElementById(d.id)).pop() || null;
+    [...document.body.children].forEach(c => {
+      if (c.tagName === "SCRIPT") return;
+      c.inert = !!top && c !== top && c.id !== "srStatus" && c.id !== "dwellBar";
+    });
+    return top;
+  }
+  const modalStack = [];
+  function openModal(id) {
+    const m = document.getElementById(id);
+    if (m.classList.contains("open")) return;
+    if (id === "accessModal") renderAccess();
+    modalStack.push({ id: id, back: document.activeElement });
+    m.classList.add("open");
+    setBackgroundInert();
+    m.querySelector(".modal-box").focus();
+    resetScan();
+  }
+  function closeModal(id) {
+    const i = modalStack.findIndex(d => d.id === id);
+    if (i < 0) return;
+    const [d] = modalStack.splice(i, 1);
+    document.getElementById(id).classList.remove("open");
+    setBackgroundInert();
+    if (d.back && d.back.isConnected && !d.back.closest("[inert]")) d.back.focus({ preventScroll: true });
+    resetScan();
+  }
+  document.addEventListener("keydown", e => {
+    const open = [...document.querySelectorAll(".modal-backdrop.open")].find(m => !m.inert);
+    if (!open) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      if (open.id === "testDetailModal") closeTestModal();
+      else if (open.id === "autonomyModal") return; // the person decides what happens after STOP
+      else closeModal(open.id);
+    } else if (e.key === "Tab") {
+      const f = [...open.querySelectorAll("button, input, select, textarea")].filter(x => x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (!open.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* Passport settings used across the app */
+  function getWaitSeconds() {
+    return parseInt(document.getElementById("passWaitTime").value, 10) || 10;
+  }
+  function updateWaitButton() {
+    setBtnText(document.getElementById("waitBtn"), `⏱️ Wait ${getWaitSeconds()}s`);
+  }
+  function updatePassportStrips() {
+    const yes = document.getElementById("passYesSignal").value.trim();
+    const no = document.getElementById("passNoSignal").value.trim();
+    const parts = [];
+    if (yes) parts.push(`Says YES by: ${yes}`);
+    if (no) parts.push(`Says NO / STOP by: ${no}`);
+    if (parts.length) parts.push(`Wait: ${getWaitSeconds()} seconds`);
+    ["Consent", "Participant", "Staff"].forEach(n => {
+      const el = document.getElementById("passportStrip" + n);
+      el.textContent = parts.join("  •  ");
+      el.hidden = !parts.length;
+    });
+  }
+  function onPassportChange() {
+    updateAuditPreview();
+    updatePassportStrips();
+    updateWaitButton();
+    dirtySinceExport = true;
+    saveSession();
+  }
+
+  /* Participant Mode: hides staff controls; staff hold 2 seconds to leave */
+  function enterParticipantMode(silent, tab) {
+    state.participantMode = true;
+    document.body.classList.add("participant-mode");
+    renderParticipantNav();
+    const target = (typeof tab === "string" && tab) ? tab : "participant";
+    switchTab(target);
+    if (!silent) logEvent("PARTICIPANT_MODE", `On (${target === "measures" ? "question" : target === "consent" ? "study steps" : "board"})`);
+    resetScan();
+    saveSession();
+  }
+  function renderParticipantNav() {
+    document.getElementById("pNavQuestion").hidden = !state.currentMeasure;
+  }
+  function exitParticipantMode() {
+    state.participantMode = false;
+    document.body.classList.remove("participant-mode");
+    logEvent("PARTICIPANT_MODE", "Off (staff held exit button)");
+    resetScan();
+  }
+  const HOLD_MS = 2000;
+  let holdTick = null;
+  function cancelHold() {
+    clearInterval(holdTick);
+    holdTick = null;
+    document.getElementById("exitHoldFill").style.width = "0%";
+  }
+  function startHold(e) {
+    if (e.type === "keydown") {
+      if (e.key !== " " && e.key !== "Enter") return;
+      if (e.repeat) { e.preventDefault(); return; }
+    }
+    e.preventDefault();
+    cancelHold();
+    const start = Date.now();
+    holdTick = setInterval(() => {
+      const p = Math.min(1, (Date.now() - start) / HOLD_MS);
+      document.getElementById("exitHoldFill").style.width = (p * 100) + "%";
+      if (p >= 1) { cancelHold(); exitParticipantMode(); }
+    }, 50);
+  }
+  (function bindExitHold() {
+    const b = document.getElementById("exitParticipantBtn");
+    b.addEventListener("pointerdown", startHold);
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, cancelHold));
+    b.addEventListener("keydown", startHold);
+    b.addEventListener("keyup", cancelHold);
+    b.addEventListener("contextmenu", e => e.preventDefault());
+  })();
+
+  /* Save on this device after every tap; restore after a refresh */
+  let storageOk = true;
+  function saveSession() {
+    if (restoring) return;
+    try {
+      const passport = {};
+      PASS_FIELDS.forEach(id => { passport[id] = document.getElementById(id).value; });
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        savedAt: new Date().toISOString(),
+        state: state,
+        passport: passport,
+        ui: {
+          largeText: document.documentElement.classList.contains("large-text"),
+          contrast: document.body.classList.contains("high-contrast"),
+          tab: currentTab
+        },
+        dirtySinceExport: dirtySinceExport
+      }));
+      storageOk = true;
+    } catch (e) { storageOk = false; }
+  }
+  /* A visit is "in progress" only if someone did something, not just because the page was opened. */
+  function hasContent(d) {
+    return d.state.events.some(e => !/\] (SESSION_STARTED|SESSION_RESTORED|OFFLINE_DOWNLOAD|RECORD_EXPORTED)/.test(e)) ||
+      (Array.isArray(d.state.privateNotes) && d.state.privateNotes.length > 0) ||
+      PASS_FIELDS.some(id => !["passWaitTime", "passAccess"].includes(id) && d.passport && String(d.passport[id] || "").trim());
+  }
+  function loadSession() {
+    let d = null;
+    try { d = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { return null; }
+    if (!d || !d.state || !Array.isArray(d.state.events)) return null;
+    d.inProgress = hasContent(d);
+    if (!d.inProgress) {
+      state.voiceOn = d.state.voiceOn !== false;
+      if (d.state.access) state.access = d.state.access;
+      return d;
+    }
+    Object.keys(state).forEach(k => { if (d.state[k] !== undefined) state[k] = d.state[k]; });
+    PASS_FIELDS.forEach(id => {
+      if (d.passport && d.passport[id] != null) document.getElementById(id).value = d.passport[id];
+    });
+    dirtySinceExport = !!d.dirtySinceExport;
+    return d;
+  }
+  function applyRestoredUi(d) {
+    restoring = true;
+    renderVoiceButton();
+    renderBoardLabels();
+    if (d && d.ui) {
+      if (d.ui.largeText) toggleLargeText();
+      if (d.ui.contrast) toggleContrast();
+      if (d.inProgress) {
+        if (state.participantMode) enterParticipantMode(true, ["measures", "consent"].includes(d.ui.tab) ? d.ui.tab : "participant");
+        else if (["consent", "participant", "staff", "passport", "measures"].includes(d.ui.tab)) switchTab(d.ui.tab);
+      }
+    }
+    restoring = false;
+  }
+  function openNewParticipant() {
+    updateNewParticipantStatus();
+    openModal("newParticipantModal");
+  }
+  function updateNewParticipantStatus() {
+    const priv = state.privateNotes.length > 0;
+    document.getElementById("newPrivateItem").hidden = !priv;
+    const left = [];
+    if (dirtySinceExport) left.push("the session record");
+    if (priv && state.privateNotes.length > privateSaved) left.push("the confidential record");
+    document.getElementById("newParticipantStatus").textContent = left.length
+      ? `Not downloaded yet: ${left.join(" and ")}.`
+      : "Download started. Check that the file is in your downloads before you erase.";
+    document.getElementById("eraseBtn").textContent = left.length ? "Erase without saving and start new" : "Erase and start new";
+  }
+  function resetSession() {
+    skipUnloadWarning = true;
+    restoring = true;
+    stopSpeech();
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    location.reload();
+  }
+  window.addEventListener("beforeunload", e => {
+    if (skipUnloadWarning || !dirtySinceExport || storageOk) return; // answers are already saved on this device
+    e.preventDefault();
+    e.returnValue = "";
+  });
+
+  /* ===== v1.8.0: who answered, accessible questions, private concerns, take-home preview, invitation ===== */
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  /* Who is answering, and how */
+  function renderAnswerSource() {
+    document.querySelectorAll(".src-pill[data-who]").forEach(b => {
+      const on = b.dataset.who === state.answerWho;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    document.querySelectorAll(".src-pill[data-how]").forEach(b => {
+      const on = b.dataset.how === state.answerHow;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    document.getElementById("proxyNote").hidden = state.answerWho !== "Proxy";
+    document.getElementById("answerSummary").textContent = state.answerWho ? sourceTag() : "not set";
+  }
+  function setAnswerWho(who) {
+    if (state.answerWho === who) return;
+    state.answerWho = who;
+    renderAnswerSource();
+    logEvent("ANSWER_SOURCE_SET", `Answering now: ${whoLabel(who)}`);
+  }
+  function setAnswerHow(how) {
+    if (!how || state.answerHow === how) return;
+    state.answerHow = how;
+    renderAnswerSource();
+    logEvent("ANSWER_SOURCE_SET", `How: ${how}`);
+  }
+  function answerSourceSummaryLines() {
+    const counts = {};
+    state.events.forEach(e => {
+      const m = e.match(/\| Answered by: ([^|\[]+?)(?: \[PROXY.*)?$/);
+      if (m) counts[m[1]] = (counts[m[1]] || 0) + 1;
+    });
+    const keys = Object.keys(counts);
+    return keys.length ? keys.map(k => `  ${k}: ${counts[k]}`) : ["  (No participant answers logged yet)"];
+  }
+
+  /* Accessible questions & measures */
+  const SCALE_LABELS = ["Not at all", "A little", "Some", "A lot", "Very much"];
+  function updateMeasureFormatFields() {
+    document.getElementById("eyeChoiceFields").hidden = document.getElementById("measureFormat").value !== "eye";
+  }
+  function measureOptions(m) {
+    if (!m) return [];
+    if (m.format === "scale") return SCALE_LABELS.map((l, i) => ({ label: l, fill: i * 25 }));
+    if (m.format === "eye") return m.choices.map(c => ({ label: c }));
+    return [{ label: "Yes", sym: "👍" }, { label: "No", sym: "👎" }, { label: "Not sure", sym: "🤔" }];
+  }
+  function renderMeasureQuestion() {
+    const m = state.currentMeasure;
+    const qEl = document.getElementById("measureQuestionText");
+    const meta = document.getElementById("measureMeta");
+    const area = document.getElementById("measureAnswerArea");
+    area.innerHTML = "";
+    if (!m) {
+      qEl.textContent = "No question set up yet.";
+      meta.textContent = "";
+      return;
+    }
+    qEl.textContent = m.q;
+    meta.textContent = [m.name, m.item ? `Item ${m.item}` : ""].filter(Boolean).join(" • ");
+    const grid = document.createElement("div");
+    grid.className = m.format === "eye" ? "eye-grid" : "measure-answers";
+    measureOptions(m).forEach(o => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "measure-btn";
+      b.dataset.answer = o.label;
+      if (m.format === "scale") {
+        b.innerHTML = `<span class="scale-bar" aria-hidden="true"><span style="height:${o.fill}%"></span></span><span>${escHtml(o.label)}</span>`;
+      } else if (o.sym) {
+        b.innerHTML = `<span class="m-sym" aria-hidden="true">${o.sym}</span><span>${escHtml(o.label)}</span>`;
+      } else {
+        b.textContent = o.label;
+      }
+      b.onclick = () => pickMeasureAnswer(o.label);
+      grid.appendChild(b);
+    });
+    area.appendChild(grid);
+    const extra = document.createElement("div");
+    extra.className = "measure-extra";
+    [["✋", "Skip this question"], ["❓", "I don't understand"]].forEach(([sym, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "measure-btn secondary";
+      b.dataset.answer = label;
+      b.innerHTML = `<span aria-hidden="true">${sym}</span><span>${label}</span>`;
+      b.onclick = () => pickMeasureAnswer(label);
+      extra.appendChild(b);
+    });
+    area.appendChild(extra);
+    highlightMeasure(state.pendingMeasure);
+  }
+  function highlightMeasure(label) {
+    document.querySelectorAll("#measureAnswerArea .measure-btn").forEach(b => b.classList.toggle("selected", !!label && b.dataset.answer === label));
+  }
+  function showMeasureQuestion(inParticipantMode) {
+    const q = document.getElementById("measureQuestionInput").value.trim();
+    if (!q) {
+      document.getElementById("measureQuestionInput").focus();
+      document.getElementById("measureQuestionText").textContent = "Type a question first.";
+      return;
+    }
+    const format = document.getElementById("measureFormat").value;
+    const choices = [0, 1, 2, 3].map(i => document.getElementById("eyeChoice" + i).value.trim());
+    if (format === "eye" && choices.some(c => !c)) {
+      const firstEmpty = choices.findIndex(c => !c);
+      document.getElementById("eyeChoice" + firstEmpty).focus();
+      document.getElementById("measureQuestionText").textContent = "Fill in all four eye-pointing choices first.";
+      return;
+    }
+    state.currentMeasure = {
+      name: document.getElementById("measureName").value.trim() || "Unnamed measure",
+      item: document.getElementById("measureItem").value.trim(),
+      q: q,
+      format: format,
+      choices: choices
+    };
+    state.pendingMeasure = null;
+    document.getElementById("measureConfirm").hidden = true;
+    renderMeasureQuestion();
+    renderParticipantNav();
+    logEvent("MEASURE_SHOWN", `${state.currentMeasure.name}${state.currentMeasure.item ? " #" + state.currentMeasure.item : ""}: "${q}" (${format === "scale" ? "5-step scale" : format === "eye" ? "eye-pointing board" : "yes/no/not sure"})`);
+    if (format === "eye" && state.answerHow !== "Eye gaze") setAnswerHow("Eye gaze");
+    if (inParticipantMode) enterParticipantMode(false, "measures");
+    speakMeasureQuestion();
+    startWaitTimer(getWaitSeconds());
+  }
+  function speakMeasureQuestion() {
+    const m = state.currentMeasure;
+    if (!m) return;
+    const opts = measureOptions(m).map(o => o.label).join(", ");
+    speakText(`${m.q} You can answer: ${opts}.`, true);
+  }
+  function pickMeasureAnswer(label) {
+    if (!state.currentMeasure || !tapGuard("m:" + label)) return;
+    state.pendingMeasure = label;
+    dirtySinceExport = true;
+    highlightMeasure(label);
+    document.getElementById("measureConfirmText").textContent = `You picked: ${label}. Is that right?`;
+    document.getElementById("measureConfirm").hidden = false;
+    speakText(`You picked ${label}. Is that right?`);
+    saveSession();
+  }
+  function confirmMeasureAnswer() {
+    const m = state.currentMeasure;
+    const a = state.pendingMeasure;
+    if (!m || !a) return;
+    const proxy = state.answerWho === "Proxy";
+    state.measureAnswers.forEach(r => {
+      if (r.name === m.name && r.item === m.item && r.q === m.q && (r.who === "Proxy") === proxy) r.changed = true;
+    });
+    state.measureAnswers.push({
+      time: timestampNow(), name: m.name, item: m.item, q: m.q, answer: a,
+      who: state.answerWho, how: state.answerHow
+    });
+    state.pendingMeasure = null;
+    document.getElementById("measureConfirm").hidden = true;
+    document.getElementById("measureQuestionText").textContent = `${m.q}  (Answer saved: ${a})`;
+    logEvent("MEASURE_ANSWER", `${m.name}${m.item ? " #" + m.item : ""}: "${m.q}" -> ${a}`);
+    renderMeasureTable();
+    speakText("Thank you.");
+  }
+  function cancelMeasureAnswer() {
+    state.pendingMeasure = null;
+    highlightMeasure(null);
+    document.getElementById("measureConfirm").hidden = true;
+    speakText("Okay. Pick again when you are ready.");
+    saveSession();
+  }
+  function renderMeasureTable() {
+    const body = document.getElementById("measureTableBody");
+    if (!state.measureAnswers.length) {
+      body.innerHTML = '<tr><td colspan="5">No answers yet.</td></tr>';
+      return;
+    }
+    body.innerHTML = state.measureAnswers.map(r => `
+      <tr class="${r.who === "Proxy" ? "proxy-row" : ""}">
+        <td>${escHtml(r.time)}</td>
+        <td>${escHtml(r.name)}${r.item ? " #" + escHtml(r.item) : ""}</td>
+        <td>${escHtml(r.q)}</td>
+        <td><strong>${escHtml(r.answer)}</strong>${r.changed ? " (changed later)" : ""}</td>
+        <td>${escHtml(answeredBy(r))}${r.who === "Proxy" ? " <strong>(report separately)</strong>" : ""}</td>
+      </tr>`).join("");
+  }
+  function answeredBy(r) { return whoLabel(r.who) + (r.how ? ` via ${r.how}` : ""); }
+  function measureReportLines() {
+    if (!state.measureAnswers.length) return ["  (No questions answered yet)"];
+    const line = r => `    - [${r.time}] ${r.name}${r.item ? " #" + r.item : ""}: "${r.q}" -> ${r.answer}${r.changed ? " [changed later]" : ""} (${answeredBy(r)})`;
+    const pick = (label, test) => {
+      const rows = state.measureAnswers.filter(test);
+      return [label, ...(rows.length ? rows.map(line) : ["    (none)"])];
+    };
+    const unset = state.measureAnswers.some(r => !r.who);
+    return [
+      ...pick("  Participant's own answers (on their own or with support):", r => r.who === "Participant" || r.who === "Supported"),
+      ...pick("  Proxy answers (someone else answered; do not pool with self-report):", r => r.who === "Proxy"),
+      ...(unset ? pick("  Who answered was NOT SET (check before you use these):", r => !r.who) : [])
+    ];
+  }
+
+  /* Private concerns (staff only, kept out of the IRB log) */
+  let privateAckTimer = null;
+  function participantPrivateRequest() {
+    if (!tapGuard("private-request")) return;
+    state.privateNotes.push({
+      time: new Date().toLocaleString(),
+      kinds: ["The participant tapped 'I want to tell staff something by myself'"],
+      note: "",
+      action: ""
+    });
+    const ack = document.getElementById("privateRequestAck");
+    ack.hidden = false;
+    clearTimeout(privateAckTimer);
+    privateAckTimer = setTimeout(() => { ack.hidden = true; }, 10000);
+    updatePrivateUi();
+    saveSession();
+  }
+  function openPrivateModal() {
+    ["pcAlone", "pcHarm", "pcFear", "pcOther"].forEach(id => { document.getElementById(id).checked = false; });
+    document.getElementById("pcNote").value = "";
+    document.getElementById("pcAction").value = "";
+    openModal("privateModal");
+  }
+  function savePrivateConcern() {
+    const map = {
+      pcAlone: "The participant asked to talk with staff alone",
+      pcHarm: "The participant shared possible harm or mistreatment",
+      pcFear: "The participant seemed afraid of or upset by someone present",
+      pcOther: "Other concern"
+    };
+    const kinds = Object.keys(map).filter(id => document.getElementById(id).checked).map(id => map[id]);
+    const note = document.getElementById("pcNote").value.trim();
+    const action = document.getElementById("pcAction").value.trim();
+    if (!kinds.length && !note) {
+      document.getElementById("pcNote").focus();
+      return;
+    }
+    state.privateNotes.push({ time: new Date().toLocaleString(), kinds: kinds, note: note, action: action });
+    closeModal("privateModal");
+    updatePrivateUi();
+    saveSession();
+  }
+  function updatePrivateUi() {
+    const n = state.privateNotes.length;
+    document.getElementById("privateDot").hidden = !n;
+    const lastReq = [...state.privateNotes].reverse().find(p => (p.kinds || []).some(k => k.includes("tapped")));
+    let msg = n ? `${n} private concern${n === 1 ? "" : "s"} recorded. Download the confidential record before starting a new participant.` : "No private concerns recorded.";
+    if (lastReq) msg = `The participant asked to talk with staff alone (${lastReq.time}). Find a private moment to check in. ` + msg;
+    document.getElementById("privateStatus").textContent = msg;
+  }
+  function buildPrivateRecord() {
+    const subj = document.getElementById("passSubjectId").value.trim() || "[Not Entered]";
+    const prot = document.getElementById("passProtocolId").value.trim() || "[Not Entered]";
+    const lines = [
+      "======================================================================",
+      "PRISM-ACCESS — CONFIDENTIAL PRIVATE CONCERN RECORD (STAFF ONLY)",
+      `Version ${APP_VERSION} | Generated: ` + new Date().toLocaleString(),
+      "Store and share this only as your site's reporting rules require.",
+      "======================================================================",
+      `Study ID code         : ${subj}`,
+      `Protocol / IRB Number : ${prot}`,
+      ""
+    ];
+    state.privateNotes.forEach((p, i) => {
+      lines.push(`${i + 1}. ${p.time}`);
+      (p.kinds || []).forEach(k => lines.push(`   - ${k}`));
+      if (p.note) lines.push(`   What was communicated: ${p.note}`);
+      if (p.action) lines.push(`   Action taken: ${p.action}`);
+      lines.push("");
+    });
+    return lines.join("\n");
+  }
+  let privateSaved = 0;
+  function downloadPrivateRecord() {
+    if (!state.privateNotes.length) {
+      document.getElementById("privateStatus").textContent = "No private concerns recorded, so there is nothing to download yet.";
+      return;
+    }
+    const subj = (document.getElementById("passSubjectId").value.trim() || "Session").replace(/[^a-zA-Z0-9_-]/g, "_");
+    triggerBlobDownload(`PRISM_ACCESS_CONFIDENTIAL_${subj}.txt`, buildPrivateRecord(), "text/plain;charset=utf-8");
+    privateSaved = state.privateNotes.length;
+  }
+
+  /* Take-home visit preview */
+  function buildVisitPreviewHtml() {
+    const active = STUDY_TESTS.filter(t => state.activeProcedures[t.id]);
+    const noSig = document.getElementById("passNoSignal").value.trim();
+    const photo = hint => `<div class="photo"><label><input type="file" accept="image/*"><img alt="" hidden><span>Tap to add a photo: ${escHtml(hint)}</span></label></div>`;
+    const steps = [];
+    steps.push({ title: "We say hello", photoHint: "the building, the room or the people you will meet",
+      body: "You will come to the study room. The team will say hello and show you around. You can bring your own talker or AAC device, headphones and a comfort item.", time: "" });
+    active.forEach(t => steps.push({ title: `${t.icon} ${t.shortName}`, photoHint: t.procLabel, body: t.whatHappens, feel: t.whatFeel, time: t.duration }));
+    steps.push({ title: "All done", photoHint: "the way out, or a favorite thing to do after",
+      body: "When the steps are finished, you are all done. You can say how the visit went.", time: "" });
+    const stepHtml = steps.map((s, i) => `
+      <section class="step">
+        ${photo(s.photoHint)}
+        <div class="txt">
+          <h2>Step ${i + 1}: ${escHtml(s.title)}</h2>
+          <p>${escHtml(s.body)}</p>
+          ${s.feel ? `<p><strong>How it might feel:</strong> ${escHtml(s.feel)}</p>` : ""}
+          ${s.time ? `<p class="time">${escHtml(s.time)}</p>` : ""}
+        </div>
+      </section>`).join("");
+    return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Research Visit — Take-Home Preview</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #0f172a; margin: 0; padding: 18px; font-size: 18px; line-height: 1.45; }
+  h1 { color: #0f294a; margin: 0 0 6px; font-size: 1.7rem; }
+  .staff-note { background: #fffbeb; border: 2px solid #b45309; border-radius: 10px; padding: 10px 12px; font-size: 0.95rem; margin-bottom: 14px; }
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 10px 0 18px; font-weight: 700; }
+  .fill { background: #fef9c3; border-bottom: 2px dashed #b45309; min-width: 12em; display: inline-block; padding: 0 4px; }
+  .step { display: grid; grid-template-columns: 200px 1fr; gap: 14px; border: 3px solid #0f294a; border-radius: 14px; padding: 12px; margin-bottom: 12px; break-inside: avoid; }
+  .step h2 { margin: 0 0 6px; font-size: 1.3rem; color: #0f294a; }
+  .step p { margin: 0 0 6px; }
+  .time { font-weight: 800; color: #0f766e; }
+  .photo label { display: flex; align-items: center; justify-content: center; text-align: center; width: 200px; height: 160px; border: 3px dashed #94a3b8; border-radius: 10px; cursor: pointer; overflow: hidden; font-size: 0.9rem; color: #475569; padding: 6px; box-sizing: border-box; }
+  .photo input { display: none; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .stop { border: 4px solid #991b1b; background: #fef2f2; border-radius: 14px; padding: 12px; font-weight: 800; font-size: 1.15rem; margin: 14px 0; }
+  .actions button { min-height: 48px; font-size: 1rem; font-weight: 800; padding: 8px 16px; margin-right: 8px; border-radius: 10px; border: 2px solid #0f294a; background: #0f294a; color: #fff; cursor: pointer; }
+  @media (max-width: 600px) { .step { grid-template-columns: 1fr; } .photo label { width: 100%; } }
+  @media print { .staff-note, .actions { display: none; } .fill { background: none; } .photo label:has(img[hidden]) { border-color: #cbd5e1; } }
+</style></head><body>
+<div class="staff-note"><strong>Staff:</strong> click the yellow parts to fill them in and tap each box to add a real photo. Then use <strong>Save a copy with photos</strong> or <strong>Print</strong>, and send it home before the visit.</div>
+<h1>Your Research Visit</h1>
+<div class="facts">
+  <span>When:</span><span class="fill" contenteditable="true">Day, date and time</span>
+  <span>Where:</span><span class="fill" contenteditable="true">Building and room</span>
+  <span>You will meet:</span><span class="fill" contenteditable="true">Names of the study team</span>
+</div>
+<div class="stop">You can say STOP or ask for a break any time. Nobody will be upset.${noSig ? " Your STOP signal: " + escHtml(noSig) + "." : ""} We will show you each tool before it touches you.</div>
+${stepHtml || "<p>No steps chosen yet.</p>"}
+<div class="actions"><button type="button" id="saveCopy">Save a copy with photos</button><button type="button" onclick="window.print()">Print</button></div>
+<script>
+  document.querySelectorAll(".photo input").forEach(function (inp) {
+    inp.addEventListener("change", function () {
+      var f = inp.files && inp.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        var lab = inp.parentElement;
+        var img = lab.querySelector("img");
+        img.src = r.result;
+        img.hidden = false;
+        lab.querySelector("span").hidden = true;
+      };
+      r.readAsDataURL(f);
+    });
+  });
+  document.getElementById("saveCopy").addEventListener("click", function () {
+    var html = "<!DOCTYPE html>" + String.fromCharCode(10) + document.documentElement.outerHTML;
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Your_Research_Visit_Preview.html";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+<\/script>
+</body></html>`;
+  }
+  function downloadVisitPreview() {
+    triggerBlobDownload("Your_Research_Visit_Preview.html", buildVisitPreviewHtml(), "text/html;charset=utf-8");
+    logEvent("OFFLINE_DOWNLOAD", "Saved take-home visit preview (Your_Research_Visit_Preview.html)");
+  }
+
+  /* Plain-language, symbol-supported study invitation */
+  const INVITATION_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Invitation — Plain Language Template (PRISM-ACCESS)</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #0f172a; margin: 0; padding: 18px; font-size: 20px; line-height: 1.45; max-width: 820px; }
+  h1 { color: #0f294a; font-size: 1.8rem; margin: 0 0 14px; }
+  .staff-note { background: #fffbeb; border: 2px solid #b45309; border-radius: 10px; padding: 10px 12px; font-size: 0.85rem; margin-bottom: 16px; }
+  .staff-note ul { margin: 6px 0 0; padding-left: 20px; }
+  .row { display: grid; grid-template-columns: 72px 1fr 40px; gap: 12px; align-items: center; border-bottom: 2px solid #e2e8f0; padding: 10px 0; }
+  .sym { font-size: 2.6rem; text-align: center; line-height: 1; }
+  .del { min-width: 40px; min-height: 40px; border: 2px solid #94a3b8; border-radius: 8px; background: #fff; font-size: 1rem; cursor: pointer; }
+  .fill { background: #fef9c3; border-bottom: 2px dashed #b45309; padding: 0 4px; }
+  .welcome { border: 4px solid #0f766e; background: #f0fdfa; border-radius: 14px; padding: 10px 14px; font-weight: 800; margin: 14px 0; }
+  .small { font-size: 0.85rem; color: #334155; margin-top: 16px; }
+  .actions { margin-top: 16px; }
+  .actions button { min-height: 48px; font-size: 1rem; font-weight: 800; padding: 8px 16px; margin: 0 8px 8px 0; border-radius: 10px; border: 2px solid #0f294a; background: #0f294a; color: #fff; cursor: pointer; }
+  #copied { font-weight: 800; color: #0f766e; }
+  @media print { .staff-note, .actions, .del { display: none; } .fill { background: none; border: none; } .row { grid-template-columns: 72px 1fr; } }
+</style>
+</head>
+<body>
+<div class="staff-note">
+  <strong>Staff:</strong> click the yellow parts to fill them in. Delete any line that doesn't fit your study with its &times; button. Then print it, save it as a PDF, or copy the text for a text message.
+  <ul>
+    <li>Keep each line short. Use words a 6th grader would know.</li>
+    <li>Send it to adults who use AAC, and to families and support people, in more than one way (paper, text, email).</li>
+    <li>Have your IRB approve the final wording before you send it.</li>
+  </ul>
+</div>
+
+<h1 contenteditable="true">Would you like to help with a research study?</h1>
+
+<div id="lines">
+  <div class="row"><div class="sym" aria-hidden="true">🔬</div><div>We are doing a study about <span class="fill" contenteditable="true">what the study is about, in a few words</span>.</div><button type="button" class="del" aria-label="Delete this line">&times;</button></div>
+  <div class="row"><div class="sym" aria-hidden="true">🙋</div><div>We want to hear from <span class="fill" contenteditable="true">who can join, for example adults with cerebral palsy</span>.</div><button type="button" class="del" aria-label="Delete this line">&times;</button></div>
+  <div class="row"><div class="sym" aria-hidden="true">💬</div><div class="welcome">You can talk with a device, an app, pictures, signs, gestures, a letter board or speech. All ways of talking are welcome.</div><button type="button" class="del" aria-label="Delete this line">&times;</button></div>
+  <div class="row"><div class="sym" aria-hidden="true">⏳</div><div>We will give you time to answer. We will wait for you.</div><button type="button" class="del" aria-label="Delete this line">&times;</button></div>
+  <div class="row"><div class="sym" aria-hidden="true">🗓️</div><div>It takes about <span class="fill" contenteditable="true">how long</span>. You can take breaks or split it into more than one day.</div><button type="button" class="del" aria-label="Delete this line">&times;</button></div>
+  <div class="row"><div class="sym" aria-hidden="true">📍</div><div>Where: <span class="fill" contenteditable="true">the place, or online by video, email or text chat</span>.</div><button type="button" class="del" aria-label="Delete this line">&times;</button></div>
+  <div class="row"><div class="sym" aria-hidden="true">🧑‍🤝‍🧑</div><div>You can bring a person who helps you. You will answer the questions yourself, in your own way.</div><button type="button" class="del" aria-label="Delete this line">&times;</button></div>
+  <div class="row"><div class="sym" aria-hidden="true">🛑</div><div>You can say no. You can stop any time. Nobody will be upset.</div><button type="button" class="del" aria-label="Delete this line">&times;</button></div>
+  <div class="row"><div class="sym" aria-hidden="true">💵</div><div>We will pay you <span class="fill" contenteditable="true">amount</span> for your time.</div><button type="button" class="del" aria-label="Delete this line">&times;</button></div>
+  <div class="row"><div class="sym" aria-hidden="true">📞</div><div>To ask questions or to join, contact <span class="fill" contenteditable="true">name, phone for texts, email</span>. Someone can help you contact us.</div><button type="button" class="del" aria-label="Delete this line">&times;</button></div>
+  <div class="row"><div class="sym" aria-hidden="true">📄</div><div>Want this another way? Ask us for large print, read aloud, a video, or another language.</div><button type="button" class="del" aria-label="Delete this line">&times;</button></div>
+</div>
+
+<p class="small">Study approved by <span class="fill" contenteditable="true">IRB name and number</span>.</p>
+
+<div class="actions">
+  <button type="button" onclick="window.print()">Print or save as PDF</button>
+  <button type="button" id="copyText">Copy text for a text message</button>
+  <span id="copied" role="status"></span>
+</div>
+
+<script>
+  document.querySelectorAll(".del").forEach(function (b) {
+    b.addEventListener("click", function () { b.parentElement.remove(); });
+  });
+  document.getElementById("copyText").addEventListener("click", function () {
+    var nl = String.fromCharCode(10);
+    var clean = function (el) { return String(el.innerText !== undefined ? el.innerText : el.textContent).trim(); };
+    var parts = [clean(document.querySelector("h1"))];
+    document.querySelectorAll("#lines .row").forEach(function (r) {
+      parts.push("- " + clean(r.children[1]));
+    });
+    parts.push(clean(document.querySelector(".small")));
+    var text = parts.join(nl);
+    var done = function () { document.getElementById("copied").textContent = "Copied."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { window.prompt("Copy this text:", text); });
+    } else {
+      window.prompt("Copy this text:", text);
+    }
+  });
+<\/script>
+</body>
+</html>
+`;
+  function downloadInvitation() {
+    triggerBlobDownload("PRISM_ACCESS_Study_Invitation_Template.html", INVITATION_HTML, "text/html;charset=utf-8");
+    logEvent("OFFLINE_DOWNLOAD", "Saved PRISM_ACCESS_Study_Invitation_Template.html");
+  }
+
+  /* ===== Ways to choose: one switch, or rest on a button ===== */
+  const ACCESS_NAMES = { touch: "Touch or mouse", scan: "One switch", dwell: "Look or point and rest" };
+  function renderAccess() {
+    document.querySelectorAll("[data-access]").forEach(b => {
+      const on = b.dataset.access === state.access.mode;
+      b.classList.toggle("selected-good", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    document.getElementById("scanSpeed").value = String(state.access.scanMs);
+    document.getElementById("dwellSpeed").value = String(state.access.dwellMs);
+    const btn = document.getElementById("accessBtn");
+    setBtnText(btn, state.access.mode === "touch" ? "🎛️ Ways to choose" : `🎛️ ${ACCESS_NAMES[state.access.mode]}: ON`);
+    btn.classList.toggle("active", state.access.mode !== "touch");
+  }
+  function setAccessMode(mode) {
+    if (state.access.mode === mode) return;
+    state.access.mode = mode;
+    renderAccess();
+    cancelDwell();
+    logEvent("ACCESS_SET", ACCESS_NAMES[mode]);
+    if (mode === "scan") setAnswerHow("Switch");
+    resetScan();
+  }
+  function setAccessTiming() {
+    state.access.scanMs = parseInt(document.getElementById("scanSpeed").value, 10);
+    state.access.dwellMs = parseInt(document.getElementById("dwellSpeed").value, 10);
+    resetScan();
+    saveSession();
+  }
+  function choosable(root) {
+    return [...root.querySelectorAll("button, summary, a[href]")].filter(b =>
+      !b.disabled && b.id !== "exitParticipantBtn" && !b.matches(".skip-link") && b.getClientRects().length && !b.closest("[inert]"));
+  }
+  /* Groups run STOP bar first, then the screen from top to bottom. A pop-up is one group. */
+  function scanGroups() {
+    const top = [...document.querySelectorAll(".modal-backdrop.open")].find(m => !m.inert);
+    if (top) return [{ el: top.querySelector(".modal-box"), items: choosable(top) }].filter(g => g.items.length);
+    const seen = new Set();
+    const groups = [];
+    document.querySelectorAll(".safety-bar, .p-nav, .step-dots, .step-line, .sentence-list, .tile-grid, .somatic-grid, .choice-stack, #step5Choices, .confirm-panel, .learn-row, .measure-answers, .eye-grid, .measure-extra, .step-move, .start-row, .speech-banner, .proc-grid, .download-grid, .nav-tabs, .utility-controls, .answer-source, .free-footer, .restore-banner, .card").forEach(el => {
+      if (el.matches(".card")) return;
+      const items = choosable(el).filter(b => !seen.has(b));
+      items.forEach(b => seen.add(b));
+      if (items.length) groups.push({ el: el, items: items });
+    });
+    document.querySelectorAll("main .card").forEach(el => {
+      const items = choosable(el).filter(b => !seen.has(b));
+      items.forEach(b => seen.add(b));
+      if (items.length) groups.push({ el: el, items: items });
+    });
+    const y = g => (g.el.matches(".safety-bar") ? -1e9 : g.items[0].getBoundingClientRect().top);
+    return groups.sort((a, b) => y(a) - y(b));
+  }
+  const scan = { timer: null, groups: [], stage: "group", g: -1, i: -1, laps: 0 };
+  function clearScanMarks() {
+    document.querySelectorAll(".scan-on").forEach(e => e.classList.remove("scan-on"));
+  }
+  function markScan(el) {
+    clearScanMarks();
+    el.classList.add("scan-on", "scan-target");
+    if (!el.closest(".safety-bar-wrap")) el.scrollIntoView({ block: "nearest" });
+  }
+  function resetScan() {
+    clearInterval(scan.timer);
+    scan.timer = null;
+    clearScanMarks();
+    if (state.access.mode !== "scan") return;
+    scan.stage = "group"; scan.g = -1; scan.i = -1; scan.laps = 0;
+    scan.timer = setInterval(scanTick, state.access.scanMs);
+    scanTick();
+  }
+  function scanTick() {
+    if (document.hidden) return;
+    if (scan.stage === "group") {
+      scan.groups = scanGroups();
+      if (!scan.groups.length) return;
+      if (scan.groups.length === 1) { scan.g = 0; scan.stage = "item"; scan.i = -1; scan.laps = 0; scanTick(); return; }
+      scan.g = (scan.g + 1) % scan.groups.length;
+      markScan(scan.groups[scan.g].el);
+      return;
+    }
+    const items = scan.groups[scan.g].items.filter(b => b.isConnected);
+    if (!items.length) { resetScan(); return; }
+    scan.i++;
+    if (scan.i >= items.length) {
+      scan.i = 0;
+      scan.laps++;
+      if (scan.laps >= 2 && scan.groups.length > 1) { resetScan(); return; } // two passes, then back to groups
+    }
+    markScan(items[scan.i]);
+  }
+  function scanPress() {
+    if (scan.g < 0) return;
+    if (scan.stage === "group") {
+      const items = scan.groups[scan.g].items.filter(b => b.isConnected);
+      if (items.length === 1) { items[0].click(); resetScan(); return; }
+      scan.stage = "item"; scan.i = -1; scan.laps = 0;
+      clearInterval(scan.timer);
+      scan.timer = setInterval(scanTick, state.access.scanMs);
+      scanTick();
+      return;
+    }
+    const items = scan.groups[scan.g].items.filter(b => b.isConnected);
+    const target = items[scan.i];
+    if (target) target.click();
+    resetScan();
+  }
+  let lastSwitchPress = 0;
+  document.addEventListener("keydown", e => {
+    if (state.access.mode !== "scan" || (e.key !== " " && e.key !== "Enter")) return;
+    if (e.target.closest && e.target.closest("input, select, textarea, #exitParticipantBtn")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.repeat || Date.now() - lastSwitchPress < 250) return; // one press, one choice
+    lastSwitchPress = Date.now();
+    scanPress();
+  }, true);
+  document.addEventListener("keyup", e => {
+    if (state.access.mode !== "scan" || (e.key !== " " && e.key !== "Enter")) return;
+    if (e.target.closest && e.target.closest("input, select, textarea, #exitParticipantBtn")) return;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+
+  const dwell = { el: null, start: 0, raf: 0, done: null };
+  function cancelDwell() {
+    cancelAnimationFrame(dwell.raf);
+    dwell.el = null;
+    document.getElementById("dwellBar").classList.remove("on");
+  }
+  function dwellFrame() {
+    const el = dwell.el;
+    if (!el || !el.isConnected || el.disabled) { cancelDwell(); return; }
+    const p = Math.min(1, (Date.now() - dwell.start) / state.access.dwellMs);
+    const r = el.getBoundingClientRect();
+    const bar = document.getElementById("dwellBar");
+    bar.style.left = r.left + "px";
+    bar.style.width = r.width + "px";
+    bar.style.top = (r.bottom - 12) + "px";
+    bar.firstElementChild.style.width = (p * 100) + "%";
+    bar.classList.add("on");
+    if (p >= 1) {
+      cancelDwell();
+      dwell.done = el;      // the pointer must leave this button before it can be chosen again
+      dwell.doneAt = { x: dwell.x, y: dwell.y };
+      el.click();
+      return;
+    }
+    dwell.raf = requestAnimationFrame(dwellFrame);
+  }
+  document.addEventListener("pointermove", e => {
+    if (state.access.mode !== "dwell" || e.pointerType === "touch") return;
+    dwell.x = e.clientX; dwell.y = e.clientY;
+    const el = e.target.closest ? e.target.closest("button, summary, a[href]") : null;
+    if (dwell.doneAt && Math.hypot(e.clientX - dwell.doneAt.x, e.clientY - dwell.doneAt.y) > 40) dwell.doneAt = null;
+    if (el !== dwell.done) dwell.done = null;
+    if (el === dwell.el) return;
+    cancelDwell();
+    // doneAt: a pop-up that opens under a resting pointer must not be chosen until the pointer moves
+    if (!el || el === dwell.done || dwell.doneAt || el.disabled || el.id === "exitParticipantBtn") return;
+    dwell.el = el;
+    dwell.start = Date.now();
+    dwell.raf = requestAnimationFrame(dwellFrame);
+  });
+  document.addEventListener("pointerleave", cancelDwell);
+  document.addEventListener("pointerdown", cancelDwell);
+  document.addEventListener("scroll", cancelDwell, true);
+
+  function restoreV18Ui() {
+    renderAnswerSource();
+    updateMeasureFormatFields();
+    renderMeasureQuestion();
+    if (state.pendingMeasure) {
+      document.getElementById("measureConfirmText").textContent = `You picked: ${state.pendingMeasure}. Is that right?`;
+      document.getElementById("measureConfirm").hidden = false;
+    }
+    renderMeasureTable();
+    updatePrivateUi();
+  }
+
+  setupOfflineApp();
+  const restoredSession = loadSession();
   renderProcedures();
   renderParticipantBoard();
   renderStaffBoard();
-  logEvent("SESSION_STARTED", "PRISM-ACCESS v1.5.0 Offline Clinical Research Companion initialized");
+  applyRestoredUi(restoredSession);
+  updatePassportStrips();
+  updateWaitButton();
+  restoreFinalUi();
+  restoreV18Ui();
+  renderParticipantNav();
+  renderAccess();
+  hideLeadingEmoji(document);
+  if (restoredSession && restoredSession.inProgress) {
+    const when = new Date(restoredSession.savedAt).toLocaleString();
+    hideWelcome();
+    document.getElementById("restoreBannerText").textContent =
+      `Picked up where you left off (last saved ${when}). For a new person, use Start New Participant on tab 4.`;
+    document.getElementById("restoreBanner").hidden = false;
+    logEvent("SESSION_RESTORED", `Session saved ${when} reopened on this device`);
+  } else {
+    logEvent("SESSION_STARTED", `PRISM-ACCESS v${APP_VERSION}`);
+    dirtySinceExport = false;
+    saveSession();
+  }
+  resetScan();
 </script>
 </body>
 </html>
