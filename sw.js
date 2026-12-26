@@ -1,5 +1,5 @@
 // PRISM-ACCESS 1.10.0. Newest page first; the saved copy opens when there is no Wi-Fi.
-const CACHE_NAME = "prism-access-v1.10.0";
+const CACHE_NAME = "prism-access-v1.10.0-handbook";
 const PAGE = "./index.html";
 const FILES = [
   "./",
@@ -9,7 +9,8 @@ const FILES = [
   "./icon-192.png",
   "./icon-512.png",
   "./PRISM_ACCESS_Laminated_Kit_5x7.html",
-  "./PRISM_ACCESS_Large_Print_App_Screens.html"
+  "./PRISM_ACCESS_Large_Print_App_Screens.html",
+  "./PRISM_ACCESS_Reviewer_Handbook.html"
 ];
 
 self.addEventListener("install", event => {
