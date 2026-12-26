@@ -103,7 +103,8 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 48px;font-size:.85rem;color:
   <p>PRISM-ACCESS helps people who use <strong>AAC</strong> take part in research visits. AAC means ways to communicate besides speech, like a tablet, a board or signs.</p>
   <p>The app helps a person:</p>
   <ul><li>learn about a study</li><li>ask questions</li><li>say yes, no or stop</li></ul>
-  <p>It is for people who use AAC, their families, and research staff. It is free. There is no account and there are no ads.</p>
+  <p>It is for people who use AAC, their families, and research staff. There is no account and there are no ads.</p>
+  <p><strong>PRISM-ACCESS is free, and we plan to keep it that way.</strong> If someone charged you for it, you can get it free at <a href="https://leroysprism.github.io/PRISM-ACCESS/">leroysprism.github.io/PRISM-ACCESS</a>.</p>
   <h3>What it is not</h3>
   <ul>
     <li>It is <strong>not a consent form</strong>. The study's own form and rules still count.</li>
@@ -279,7 +280,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 48px;font-size:.85rem;color:
 
 <section id="untested">
   <div class="head"><h2>6. What we have not tested</h2></div>
-  <p>This is version 1.10.0. We checked it in a web browser on a computer, also at the size of a phone screen. We have <strong>not</strong> tested it yet:</p>
+  <p>This is version 1.10.1. It adds a note that the app is free, and it fixes a print size. We checked version 1.10.0 in a web browser on a computer, also at the size of a phone screen. We have <strong>not</strong> tested it yet:</p>
   <ul>
     <li>with people who use AAC</li>
     <li>with a real switch or eye-gaze device</li>
@@ -334,12 +335,12 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 48px;font-size:.85rem;color:
     <li><strong>Simple language, pictures and time for questions in consent:</strong> Dunn and others, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11041578">a review of accessible health care consent for people with intellectual disability</a>, 2024.</li>
     <li><strong>Letting people skip questions and answer in more than one way:</strong> Conroy and others, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8428784">a survey of adults with intellectual disability about research</a>, 2021.</li>
   </ul>
-  <p class="small">This handbook follows that advice, but people who use AAC have not reviewed it yet. The words are our own. The pictures are of our own app, and the small icons in them come from the free Noto Emoji font.</p>
+  <p class="small">This handbook follows that advice, but people who use AAC have not reviewed it yet. The words are our own. The pictures are of our own app, version 1.10.0, and the small icons in them come from the free Noto Emoji font.</p>
 </section>
 </main>
 <footer>
   <p><strong>Thank you for helping.</strong></p>
-  <p>Made by Leroy's Prism Technologies, LLC. For PRISM-ACCESS version 1.10.0. Handbook written December 26, 2026.</p>
+  <p>Made by Leroy's Prism Technologies, LLC. For PRISM-ACCESS version 1.10.1. Handbook written December 26, 2026.</p>
 </footer>
 <script>
 {
@@ -374,7 +375,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 48px;font-size:.85rem;color:
   });
   $("f").addEventListener("submit", e => e.preventDefault());
 
-  const answers = () => "PRISM-ACCESS 1.10.0 feedback\n\n" + Q.map(([q, kind], i) => {
+  const answers = () => "PRISM-ACCESS 1.10.1 feedback\n\n" + Q.map(([q, kind], i) => {
     const n = i + 1;
     let a = kind === "t" ? $("a" + n).value.trim() : fields.filter(e => e.name === "q" + n && e.checked).map(e => e.value).join("; ");
     if (n === 8 && $("q8-1").checked && $("who").value.trim()) a += ": " + $("who").value.trim();

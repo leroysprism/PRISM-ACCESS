@@ -373,6 +373,11 @@
     gap: 10px;
   }
   body.tabloid-mode .std-footer { font-size: 14pt; }
+  .free-line { margin: 3px 0 0; font-size: 10.5pt; line-height: 1.15; text-align: center; color: var(--black); }
+  body.tabloid-mode .free-line { font-size: 14pt; }
+  /* the two fullest pages sit a little closer, so the free line fits on one letter page */
+  body:not(.tabloid-mode) .full .lp-card { padding-top: 8px; padding-bottom: 8px; margin-bottom: 6px; }
+  body:not(.tabloid-mode) .full .lp-card:last-child { margin-bottom: 0; }
 
   @page {
     size: letter portrait;
@@ -391,7 +396,7 @@
 <div class="print-toolbar" role="region" aria-label="Large Print Formatting and Print Controls">
   <div class="toolbar-header">
     <div>
-      <h1>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (Low-Vision Edition, version 1.10.0)</h1>
+      <h1>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (Low-Vision Edition, version 1.10.1)</h1>
       <p>Same words and answer order as the app. A communication aid, not a consent form. Print double-sided and matte-laminate (anti-glare).</p>
     </div>
   </div>
@@ -404,7 +409,7 @@
 
 <!-- SHEET 1 FRONT — SCREEN 1A -->
 <main>
-<article class="screen-sheet" aria-label="Screen 1A: Informed Consent Steps 1 and 2 Large Print">
+<article class="screen-sheet full" aria-label="Screen 1A: Informed Consent Steps 1 and 2 Large Print">
   <div>
     <header class="std-header">
       <h2 class="std-title">PRISM-ACCESS &bull; Tab 1: Consent Check (Steps 1–2)</h2>
@@ -447,14 +452,17 @@
       </div>
     </section>
   </div>
+  <div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Study ID code: ____________</span>
     <span>Matches app screen 1A</span>
   </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
 </article>
 
 <!-- SHEET 1 BACK — SCREEN 1B -->
-<article class="screen-sheet" aria-label="Screen 1B: Informed Consent Steps 3, 4, and 5 Large Print">
+<article class="screen-sheet full" aria-label="Screen 1B: Informed Consent Steps 3, 4, and 5 Large Print">
   <div>
     <header class="std-header">
       <h2 class="std-title">PRISM-ACCESS &bull; Tab 1: Consent Check (Steps 3–5)</h2>
@@ -492,10 +500,13 @@
       </div>
     </section>
   </div>
+  <div>
   <footer class="std-footer">
     <span>A communication aid, not a signed consent form</span>
     <span>Matches app screen 1B</span>
   </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
 </article>
 
 <!-- SHEET 2 FRONT — SCREEN 1C -->
@@ -539,10 +550,13 @@
       </div>
     </section>
   </div>
+  <div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Circle Yes/No With Dry-Erase Marker Before Procedures</span>
     <span>Matches app screen 1C</span>
   </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
 </article>
 
 <!-- SHEET 2 BACK — SCREEN 1D -->
@@ -586,10 +600,13 @@
       </div>
     </section>
   </div>
+  <div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Any "Yes" Answer Requires Clinician Review Before Starting</span>
     <span>Matches app screen 1D</span>
   </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
 </article>
 
 <!-- SHEET 3 FRONT — SCREEN 2A -->
@@ -616,10 +633,13 @@
       <div class="sentence-bar-lp"><span>&#x1F6BB;</span><span>I need the bathroom</span></div>
     </div>
   </div>
+  <div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Wait 10–15 Seconds Silently After Pointing</span>
     <span>Matches app screen 2A</span>
   </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
 </article>
 
 <!-- SHEET 3 BACK — SCREEN 2B -->
@@ -650,10 +670,13 @@
       <div class="core-tile-lp"><div class="core-icon-lp">&#x1F3C1;</div><div class="core-label-lp">All Done</div></div>
     </div>
   </div>
+  <div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Identical Tile Order to Digital App Quick Study Board</span>
     <span>Matches app screen 2B</span>
   </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
 </article>
 
 <!-- SHEET 4 FRONT — SCREEN 2C -->
@@ -707,10 +730,13 @@
       <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F504;</div><div class="core-label-lp">Repeat</div></div>
     </div>
   </div>
+  <div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Wipe Clean With Alcohol Pad Between Visits</span>
     <span>Matches app screen 2C</span>
   </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
 </article>
 
 <!-- SHEET 4 BACK — SCREEN 3 -->
@@ -745,10 +771,13 @@
       <div class="ext-tile-lp"><div class="core-icon-lp">&#x1F3C1;</div><div class="core-label-lp">Step Done</div></div>
     </div>
   </div>
+  <div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Model Here — Never Take Participant's Personal AAC</span>
     <span>Matches app screen 3</span>
   </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
 </article>
 
 <!-- SHEET 5 FRONT — SCREEN 1E (use only if the study has a placebo) -->
@@ -781,10 +810,13 @@
       <div class="lp-choice">&#9744; &#x1F504; Explain again please</div>
     </section>
   </div>
+  <div>
   <footer class="std-footer">
     <span>A communication aid, not a signed consent form</span>
     <span>Matches the app's placebo step</span>
   </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
 </article>
 
 <!-- SCREEN 1F -->
@@ -818,10 +850,13 @@
       <div class="lp-choice">&#9744; &#x1F504; Explain again please</div>
     </section>
   </div>
+  <div>
   <footer class="std-footer">
     <span>A communication aid, not a signed consent form</span>
     <span>Matches the app</span>
   </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
 </article>
 
 <!-- SCREEN 1G -->
@@ -865,10 +900,13 @@
       </div>
     </section>
   </div>
+  <div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Circle Yes/No With Dry-Erase Marker Before Procedures</span>
     <span>Matches the app</span>
   </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
 </article>
 
 <!-- SCREEN 1H -->
@@ -912,10 +950,13 @@
       </div>
     </section>
   </div>
+  <div>
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Any "Yes" Answer Requires Clinician Review Before Starting</span>
     <span>Matches the app</span>
   </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
 </article>
 </main>
 
@@ -933,7 +974,7 @@
       document.head.appendChild(styleTag);
     }
     styleTag.textContent = isTabloid
-      ? "@page { size: 11in 17in portrait; margin: 0; }"
+      ? "@page { size: 11in 17in; margin: 0; }"
       : "@page { size: letter portrait; margin: 0; }";
   }
 </script>
