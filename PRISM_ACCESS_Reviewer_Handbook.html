@@ -281,7 +281,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 48px;font-size:.85rem;color:
 
 <section id="untested">
   <div class="head"><h2>6. What we have not tested</h2></div>
-  <p>This is version 1.10.2. It corrects words about the tests, adds safety questions, and adds a page of studies and sources. We checked version 1.10.0 in a web browser on a computer, also at the size of a phone screen. We have <strong>not</strong> tested it yet:</p>
+  <p>This is version 1.10.3. It makes the printed pages easier to use with a screen reader and gives them the same step numbers as the app. We checked version 1.10.0 in a web browser on a computer, also at the size of a phone screen. We have <strong>not</strong> tested it yet:</p>
   <ul>
     <li>with people who use AAC</li>
     <li>with a real switch or eye-gaze device</li>
@@ -368,7 +368,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 48px;font-size:.85rem;color:
 </main>
 <footer>
   <p><strong>Thank you for helping.</strong></p>
-  <p>Made by Leroy's Prism Technologies, LLC. For PRISM-ACCESS version 1.10.2. Handbook written December 26, 2026.</p>
+  <p>Made by Leroy's Prism Technologies, LLC. For PRISM-ACCESS version 1.10.3. Handbook written December 26, 2026.</p>
 </footer>
 <script>
 {
@@ -403,7 +403,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 48px;font-size:.85rem;color:
   });
   $("f").addEventListener("submit", e => e.preventDefault());
 
-  const answers = () => "PRISM-ACCESS 1.10.2 feedback\n\n" + Q.map(([q, kind], i) => {
+  const answers = () => "PRISM-ACCESS 1.10.3 feedback\n\n" + Q.map(([q, kind], i) => {
     const n = i + 1;
     let a = kind === "t" ? $("a" + n).value.trim() : fields.filter(e => e.name === "q" + n && e.checked).map(e => e.value).join("; ");
     if (n === 8 && $("q8-1").checked && $("who").value.trim()) a += ": " + $("who").value.trim();

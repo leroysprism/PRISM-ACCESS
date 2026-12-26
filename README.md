@@ -4,7 +4,7 @@ A free web app and print kit that helps people who use AAC (augmentative and alt
 
 - **Open it:** https://leroysprism.github.io/PRISM-ACCESS/
 - **Reviewer handbook:** https://leroysprism.github.io/PRISM-ACCESS/PRISM_ACCESS_Reviewer_Handbook.html
-- **Version:** 1.10.2, December 26, 2026
+- **Version:** 1.10.3, December 26, 2026
 - **Cost:** none. No account and no ads. Answers stay on the device.
 - **No Wi-Fi:** the page works offline after the first visit, or use **Save the App** on tab 4.
 

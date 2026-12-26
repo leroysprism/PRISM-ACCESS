@@ -259,7 +259,7 @@
     color: var(--navy);
     border-bottom: 2px solid var(--black);
     padding-bottom: 3px;
-    margin-bottom: 4px;
+    margin: 0 0 4px;
   }
   body.tabloid-mode .test-block-header { font-size: 19pt; }
   .test-detail-row {
@@ -413,13 +413,13 @@
 <div class="print-toolbar" role="region" aria-label="Large Print Formatting and Print Controls">
   <div class="toolbar-header">
     <div>
-      <h1>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (Low-Vision Edition, version 1.10.2)</h1>
+      <h1>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (Low-Vision Edition, version 1.10.3)</h1>
       <p>Same words and answer order as the app. A communication aid, not a consent form. Print double-sided and matte-laminate (anti-glare).</p>
     </div>
   </div>
   <div class="toolbar-controls">
-    <button type="button" class="btn-tool active" id="btnLetter" onclick="setPaperSize('letter')">8.5"&times;11" Letter Large Print</button>
-    <button type="button" class="btn-tool" id="btnTabloid" onclick="setPaperSize('tabloid')">11"&times;17" Tabloid Extra-Large Print</button>
+    <button type="button" class="btn-tool active" id="btnLetter" aria-pressed="true" onclick="setPaperSize('letter')">8.5"&times;11" Letter Large Print</button>
+    <button type="button" class="btn-tool" id="btnTabloid" aria-pressed="false" onclick="setPaperSize('tabloid')">11"&times;17" Tabloid Extra-Large Print</button>
     <button type="button" class="btn-tool btn-print" onclick="window.print()">Print / Save PDF</button>
   </div>
 </div>
@@ -439,7 +439,7 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="lp-card" aria-labelledby="s1-title">
-      <h3 class="lp-step-title" id="s1-title">Step 1 of 5: Why We Are Doing This Study</h3>
+      <h3 class="lp-step-title" id="s1-title">Step 1 of 6: Why We Are Doing This Study</h3>
       <p class="lp-body">Doctors and scientists want to learn how to help people like you. This is a science study, not a regular doctor checkup.</p>
       <div class="lp-question">Check Understanding: Is this a regular doctor checkup, or a science study to help learn?</div>
       <div class="lp-choice-list">
@@ -452,7 +452,7 @@
       </div>
     </section>
     <section class="lp-card" aria-labelledby="s2-title">
-      <h3 class="lp-step-title" id="s2-title">Step 2 of 5: What Will Happen Today (See Screens 1C &amp; 1D for Details)</h3>
+      <h3 class="lp-step-title" id="s2-title">Step 2 of 6: What Will Happen Today (See Screens 1C &amp; 1D for Details)</h3>
       <div class="proc-check-grid">
         <div>&#9744; &#x1F4F1; Tablet Games</div>
         <div>&#9744; &#x1FA7A; Vital Signs</div>
@@ -479,10 +479,10 @@
 </article>
 
 <!-- SHEET 1 BACK — SCREEN 1B -->
-<article class="screen-sheet full" aria-label="Screen 1B: Informed Consent Steps 3, 4, and 5 Large Print">
+<article class="screen-sheet full" aria-label="Screen 1B: Informed Consent Steps 3, 5, and 6 Large Print">
   <div>
     <header class="std-header">
-      <h2 class="std-title">PRISM-ACCESS &bull; Tab 1: Consent Check (Steps 3–5)</h2>
+      <h2 class="std-title">PRISM-ACCESS &bull; Tab 1: Consent Check (Steps 3, 5, 6)</h2>
       <span class="std-badge">SCREEN 1B &bull; LARGE PRINT</span>
     </header>
     <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
@@ -492,7 +492,7 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="lp-card" aria-labelledby="s3-title">
-      <h3 class="lp-step-title" id="s3-title">Step 3 of 5: Good Things &amp; Hard Things</h3>
+      <h3 class="lp-step-title" id="s3-title">Step 3 of 6: Good Things &amp; Hard Things</h3>
       <p class="lp-body">Being in this study might not help your body directly. Some parts might feel uncomfortable, loud, or take extra time.</p>
       <div class="lp-question">Check Understanding: Could part of this study feel uncomfortable or take extra time?</div>
       <div class="lp-choice-list">
@@ -500,7 +500,7 @@
       </div>
     </section>
     <section class="lp-card" aria-labelledby="s4-title">
-      <h3 class="lp-step-title" id="s4-title">Step 4 of 5: You Are the Boss of Your Body</h3>
+      <h3 class="lp-step-title" id="s4-title">Step 5 of 6: You Are the Boss of Your Body</h3>
       <p class="lp-body">You get to choose. You can say NO right now. Even if you say YES today, you can say STOP anytime and nobody will be mad.</p>
       <div class="lp-question">Check Understanding: If you say YES now, what happens if you want to stop later?</div>
       <div class="lp-choice-list">
@@ -508,7 +508,7 @@
       </div>
     </section>
     <section class="lp-card" aria-labelledby="s5-title">
-      <h3 class="lp-step-title" id="s5-title">Step 5 of 5: Your Choice (Pick What You Want Right Now)</h3>
+      <h3 class="lp-step-title" id="s5-title">Step 6 of 6: Your Choice (Pick What You Want Right Now)</h3>
       <div class="lp-choice-list">
         <div class="lp-choice">&#9744; &#x2705; YES — I want to join this study</div>
         <div class="lp-choice">&#9744; &#x1F914; THINK ABOUT IT — I want more time</div>
@@ -520,7 +520,7 @@
   <div>
   <footer class="std-footer">
     <span>A communication aid, not a signed consent form</span>
-    <span>Matches app screen 1B</span>
+    <span>Step 4, Good to Know, is Screen 1F</span>
   </footer>
   <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
   </div>
@@ -540,7 +540,7 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1F4F1; 1. Tablet or Picture Games</div>
+      <h3 class="test-block-header">&#x1F4F1; 1. Tablet or Picture Games</h3>
       <div class="test-detail-row"><strong>What Happens:</strong> Look at pictures, listen to sounds, or tap choices on a tablet screen. Breaks anytime.</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> No physical pain or touching; eyes or brain may feel tired from paying attention.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Saved under a secret study code (without your name) to study thinking and problem solving.</div>
@@ -549,7 +549,7 @@
       </div>
     </section>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1FA7A; 2. Vital Signs — Cuff Squeeze &amp; Temperature (A Few Minutes)</div>
+      <h3 class="test-block-header">&#x1FA7A; 2. Vital Signs — Cuff Squeeze &amp; Temperature (A Few Minutes)</h3>
       <div class="test-detail-row"><strong>What Happens:</strong> Soft cuff puffs up on upper arm for a short time; thermometer touches forehead or ear (shown first).</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> Tight squeeze on upper arm for a short time (may be uncomfortable), soft machine hum, and cool quick touch.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Recorded under a secret code to make sure heart rate, blood pressure, and temperature stay safe.</div>
@@ -558,7 +558,7 @@
       </div>
     </section>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1FA79; 3. Finger Poke or Blood Draw (Usually Less Than 5 Minutes)</div>
+      <h3 class="test-block-header">&#x1FA79; 3. Finger Poke or Blood Draw (Usually Less Than 5 Minutes)</h3>
       <div class="test-detail-row"><strong>What Happens:</strong> Clean skin with cool wipe, tiny sterile poke or thin tube collects a small blood sample, then bandage.</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> Cold wet wipe, a pinch or sting when the needle goes in or out, then gentle pressure; a bruise can take about 2 weeks to go away.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Coded (not your name) for health markers or DNA; separate choice if leftovers are discarded or banked.</div>
@@ -590,7 +590,7 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1F9EA; 4. Saliva Cheek Swab (A Few Minutes)</div>
+      <h3 class="test-block-header">&#x1F9EA; 4. Saliva Cheek Swab (A Few Minutes)</h3>
       <div class="test-detail-row"><strong>What Happens:</strong> After 30 minutes without food, drink, smoking or gum, gently rub a soft sponge stick inside cheek.</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> No needle; it should not hurt; soft sponge feels dry, tickly, or funny against cheek and gums.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Coded without your name for stress markers or DNA (a U.S. law, GINA, limits how health insurers and most employers can use gene results, but not life, disability or long-term care insurance); you choose if leftovers are kept.</div>
@@ -599,7 +599,7 @@
       </div>
     </section>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1F9F2; 5. MRI / Brain Scan Camera (Often 30–60 Minutes)</div>
+      <h3 class="test-block-header">&#x1F9F2; 5. MRI / Brain Scan Camera (Often 30–60 Minutes)</h3>
       <div class="test-detail-row"><strong>What Happens:</strong> Remove all metal, wear earplugs/headphones, lie still on padded bed inside open magnet tunnel; staff can hear you; ask for the call button.</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> No X-rays. It should not hurt. You may feel warm or a small twitch. Loud knocking and beeping, a snug tunnel, and stiffness from lying still. Tell us if you feel hot.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Saved under a secret code to learn how the brain works (research scan, not medical checkup).</div>
@@ -608,7 +608,7 @@
       </div>
     </section>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1F3A7; 6. EEG Head Sensor Cap (Often About 1 Hour)</div>
+      <h3 class="test-block-header">&#x1F3A7; 6. EEG Head Sensor Cap (Often About 1 Hour)</h3>
       <div class="test-detail-row"><strong>What Happens:</strong> Soft stretchy cap or button stickers with salt-water sponges or gel placed on head while watching/resting.</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> Snug swim cap with cool, wet sponges or gel on scalp; it only listens and should not hurt.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Records brain's natural electrical waves under a secret code to see responses to sights and sounds.</div>
@@ -811,7 +811,7 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="test-block-lp">
-      <div class="test-block-header">Use this page only if the study has a placebo and people are not told their group</div>
+      <h3 class="test-block-header">Use this page only if the study has a placebo and people are not told their group</h3>
       <div class="test-detail-row"><strong>&#x1F465; Two groups:</strong> One group gets the study treatment. The other group gets a placebo.</div>
       <div class="test-detail-row"><strong>&#x26AA; Placebo:</strong> It looks the same as the treatment, but it has no treatment in it.</div>
       <div class="test-detail-row"><strong>&#x2696;&#xFE0F; Why:</strong> We look at both groups. That helps us learn if the treatment works.</div>
@@ -837,10 +837,10 @@
 </article>
 
 <!-- SCREEN 1F -->
-<article class="screen-sheet" aria-label="Screen 1F: Good to Know Large Print">
+<article class="screen-sheet" aria-label="Screen 1F: Informed Consent Step 4, Good to Know, Large Print">
   <div>
     <header class="std-header">
-      <h2 class="std-title">PRISM-ACCESS &bull; Good to Know</h2>
+      <h2 class="std-title">PRISM-ACCESS &bull; Step 4 of 6: Good to Know</h2>
       <span class="std-badge">SCREEN 1F &bull; LARGE PRINT</span>
     </header>
     <div class="safety-strip" role="group" aria-label="Persistent Procedural Autonomy Bar">
@@ -850,7 +850,7 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="test-block-lp">
-      <div class="test-block-header">Staff: fill in the blanks from your consent form</div>
+      <h3 class="test-block-header">Staff: fill in the blanks from your consent form</h3>
       <div class="test-detail-row"><strong>&#x23F1;&#xFE0F; How long it takes:</strong> ________________________________________________________</div>
       <div class="test-detail-row"><strong>&#x1F6AA; If you want to leave:</strong> You can leave any time. You keep the regular care you already get. ____________________________</div>
       <div class="test-detail-row"><strong>&#x1F512; Your privacy:</strong> ________________________________________________________</div>
@@ -890,7 +890,7 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1F48A; 7. Study Medicine</div>
+      <h3 class="test-block-header">&#x1F48A; 7. Study Medicine</h3>
       <div class="test-detail-row"><strong>What Happens:</strong> A pill, liquid, patch or shot. Staff show it first and say how much, how often and why.</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> It may taste bad or pinch. You may feel sick, sleepy or dizzy. Some effects may not be known yet.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> We write down what you took and how you felt, under a secret code.</div>
@@ -899,7 +899,7 @@
       </div>
     </section>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1F4DD; 8. Questions (Survey or Interview)</div>
+      <h3 class="test-block-header">&#x1F4DD; 8. Questions (Survey or Interview)</h3>
       <div class="test-detail-row"><strong>What Happens:</strong> Someone asks you questions, or you answer on a screen or paper. You can skip any question.</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> Nothing touches you. Some questions may feel personal, sad or tiring.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Saved under a secret code, not your name.</div>
@@ -908,7 +908,7 @@
       </div>
     </section>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1F3A5; 9. Photo or Video</div>
+      <h3 class="test-block-header">&#x1F3A5; 9. Photo or Video</h3>
       <div class="test-detail-row"><strong>What Happens:</strong> We take photos, or record sound or video. We show you the camera first and say when it starts and stops.</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> Nothing touches you. It may feel strange.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> People can know you from your face or voice. Ask who sees it and if it can be erased.</div>
@@ -940,7 +940,7 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1F9EB; 10. Pee Sample</div>
+      <h3 class="test-block-header">&#x1F9EB; 10. Pee Sample</h3>
       <div class="test-detail-row"><strong>What Happens:</strong> You pee in a clean cup in a bathroom with the door closed. You can bring a person who helps you.</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> It should not hurt. Tell us if it does. It may feel private.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> The cup has a secret code, not your name. Ask what it is tested for.</div>
@@ -949,7 +949,7 @@
       </div>
     </section>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1F4A7; 11. IV Tube</div>
+      <h3 class="test-block-header">&#x1F4A7; 11. IV Tube</h3>
       <div class="test-detail-row"><strong>What Happens:</strong> A needle puts a tiny soft tube in a vein. The needle comes out. The tube stays, held by tape.</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> Cold wipe, sharp pinch, cool fluid. Maybe a bruise. Tell us if it burns or swells.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> It gives medicine or fluid, or takes blood without a new poke each time.</div>
@@ -958,7 +958,7 @@
       </div>
     </section>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1FA7A; 12. Body Check-Up</div>
+      <h3 class="test-block-header">&#x1FA7A; 12. Body Check-Up</h3>
       <div class="test-detail-row"><strong>What Happens:</strong> A doctor or nurse looks at you, listens to your heart and lungs, and may press on your belly. They tell you before each touch.</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> Tools can feel cold. Pressing can tickle or feel strange.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> It checks that the study is safe for you. It does not take the place of your regular doctor.</div>
@@ -1082,6 +1082,8 @@
     document.body.classList.toggle("tabloid-mode", isTabloid);
     document.getElementById("btnLetter").classList.toggle("active", !isTabloid);
     document.getElementById("btnTabloid").classList.toggle("active", isTabloid);
+    document.getElementById("btnLetter").setAttribute("aria-pressed", String(!isTabloid));
+    document.getElementById("btnTabloid").setAttribute("aria-pressed", String(isTabloid));
 
     let styleTag = document.getElementById("dynamicPageRule");
     if (!styleTag) {

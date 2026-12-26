@@ -77,7 +77,7 @@
 <div class="print-toolbar" role="region" aria-label="Print and QR Code Setup">
   <div class="toolbar-top">
     <div>
-      <h1>PRISM-ACCESS — 5"&times;7" Laminated Clinical Inclusion Kit (Print Packet, version 1.10.2)</h1>
+      <h1>PRISM-ACCESS — 5"&times;7" Laminated Clinical Inclusion Kit (Print Packet, version 1.10.3)</h1>
       <p>Print double-sided (flip on long edge) on cardstock, then matte-laminate (anti-glare) for dry-erase clinic use.</p>
     </div>
     <button type="button" class="print-btn" onclick="window.print()">Print / Save as 5"&times;7" PDF</button>
@@ -226,7 +226,7 @@
       for (let i = 0; i < 15; i++) { mod[coords1[i][0]][coords1[i][1]] = fBits[i]; mod[coords2[i][0]][coords2[i][1]] = fBits[i]; }
       const qz = 4; const dim = size + qz * 2; let rects = "";
       for (let r = 0; r < size; r++) { for (let c = 0; c < size; c++) { if (mod[r][c]) rects += `<rect x="${c + qz}" y="${r + qz}" width="1" height="1"/>`; } }
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges"><rect width="${dim}" height="${dim}" fill="#ffffff"/><g fill="#0f172a">${rects}</g></svg>`;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="${dim}" height="${dim}" fill="#ffffff"/><g fill="#0f172a">${rects}</g></svg>`;
     }
     return { toSvg: encodeBytes };
   })();
