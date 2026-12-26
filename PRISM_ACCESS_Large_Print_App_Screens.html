@@ -360,6 +360,16 @@
   body.tabloid-mode .ext-tile-lp .core-icon-lp { font-size: 30pt; }
   body.tabloid-mode .ext-tile-lp .core-label-lp { font-size: 18pt; }
 
+  /* Last pages: studies and sources */
+  .src-note-lp { font-size: 14pt; margin: 0 0 10px; }
+  .src-list-lp { margin: 0; padding-left: 44px; font-size: 14pt; line-height: 1.3; }
+  .src-list-lp li { margin-bottom: 12px; }
+  .src-list-lp a { color: var(--navy); font-weight: 700; overflow-wrap: anywhere; }
+  body.tabloid-mode .src-note-lp { font-size: 19.5pt; }
+  body.tabloid-mode .src-list-lp { font-size: 19.5pt; padding-left: 60px; }
+
+  /* the test page with the most words sits a little closer, so it fits on one letter page */
+  body:not(.tabloid-mode) .tight .test-block-lp { padding: 5px 10px; margin-bottom: 5px; }
   /* Footer */
   .std-footer {
     border-top: 2.5px solid var(--black);
@@ -376,7 +386,14 @@
   .free-line { margin: 3px 0 0; font-size: 10.5pt; line-height: 1.15; text-align: center; color: var(--black); }
   body.tabloid-mode .free-line { font-size: 14pt; }
   /* the two fullest pages sit a little closer, so the free line fits on one letter page */
-  body:not(.tabloid-mode) .full .lp-card { padding-top: 8px; padding-bottom: 8px; margin-bottom: 6px; }
+  body:not(.tabloid-mode) .full, body:not(.tabloid-mode) .tight { padding-top: 0.2in; padding-bottom: 0.2in; }
+  body:not(.tabloid-mode) .full .std-title, body:not(.tabloid-mode) .tight .std-title { font-size: 12.5pt; }
+  body:not(.tabloid-mode) .full .safety-cell, body:not(.tabloid-mode) .tight .safety-cell { font-size: 10pt; }
+  body:not(.tabloid-mode) .full .lp-choice { padding-top: 5px; padding-bottom: 5px; }
+  body:not(.tabloid-mode) .full .lp-step-title { margin-bottom: 5px; padding-bottom: 2px; }
+  body:not(.tabloid-mode) .full .lp-body { margin-bottom: 5px; }
+  body:not(.tabloid-mode) .full .lp-question { margin: 5px 0; }
+  body:not(.tabloid-mode) .full .lp-card { padding-top: 5px; padding-bottom: 6px; margin-bottom: 6px; }
   body:not(.tabloid-mode) .full .lp-card:last-child { margin-bottom: 0; }
 
   @page {
@@ -396,7 +413,7 @@
 <div class="print-toolbar" role="region" aria-label="Large Print Formatting and Print Controls">
   <div class="toolbar-header">
     <div>
-      <h1>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (Low-Vision Edition, version 1.10.1)</h1>
+      <h1>PRISM-ACCESS — Large-Print Laminated App Screen Replicas (Low-Vision Edition, version 1.10.2)</h1>
       <p>Same words and answer order as the app. A communication aid, not a consent form. Print double-sided and matte-laminate (anti-glare).</p>
     </div>
   </div>
@@ -487,7 +504,7 @@
       <p class="lp-body">You get to choose. You can say NO right now. Even if you say YES today, you can say STOP anytime and nobody will be mad.</p>
       <div class="lp-question">Check Understanding: If you say YES now, what happens if you want to stop later?</div>
       <div class="lp-choice-list">
-        <div class="lp-choice">&#9744; &#x1F512; Have to finish &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F6D1; We stop right away &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F504; Tell me more</div>
+        <div class="lp-choice">&#9744; &#x1F512; Have to finish &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F6D1; We stop safely &nbsp;&nbsp;|&nbsp;&nbsp; &#9744; &#x1F504; Tell me more</div>
       </div>
     </section>
     <section class="lp-card" aria-labelledby="s5-title">
@@ -523,7 +540,7 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1F4F1; 1. Tablet or Picture Games (10–20 Minutes)</div>
+      <div class="test-block-header">&#x1F4F1; 1. Tablet or Picture Games</div>
       <div class="test-detail-row"><strong>What Happens:</strong> Look at pictures, listen to sounds, or tap choices on a tablet screen. Breaks anytime.</div>
       <div class="test-detail-row"><strong>What You Feel:</strong> No physical pain or touching; eyes or brain may feel tired from paying attention.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Saved under a secret study code (without your name) to study thinking and problem solving.</div>
@@ -532,19 +549,19 @@
       </div>
     </section>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1FA7A; 2. Vital Signs — Cuff Squeeze &amp; Temperature (2–3 Minutes)</div>
-      <div class="test-detail-row"><strong>What Happens:</strong> Soft cuff puffs up on upper arm for 30 seconds; thermometer touches forehead or ear (shown first).</div>
-      <div class="test-detail-row"><strong>What You Feel:</strong> Tight, firm squeeze on upper arm for 30 seconds, soft machine hum, and cool quick touch.</div>
+      <div class="test-block-header">&#x1FA7A; 2. Vital Signs — Cuff Squeeze &amp; Temperature (A Few Minutes)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> Soft cuff puffs up on upper arm for a short time; thermometer touches forehead or ear (shown first).</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> Tight squeeze on upper arm for a short time (may be uncomfortable), soft machine hum, and cool quick touch.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Recorded under a secret code to make sure heart rate, blood pressure, and temperature stay safe.</div>
       <div class="screen-box-lp">
         Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Arm we must NOT squeeze (port/injury)? &nbsp;|&nbsp; &#9744; Yes &#9744; No Prefer forehead scan over ear thermometer?
       </div>
     </section>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1FA79; 3. Finger Poke or Blood Draw (3–5 Minutes)</div>
+      <div class="test-block-header">&#x1FA79; 3. Finger Poke or Blood Draw (Usually Less Than 5 Minutes)</div>
       <div class="test-detail-row"><strong>What Happens:</strong> Clean skin with cool wipe, tiny sterile poke or thin tube collects a small blood sample, then bandage.</div>
-      <div class="test-detail-row"><strong>What You Feel:</strong> Cold wet wipe, quick sharp pinch for 1–2 seconds, then gentle pressure; mild bruise may last a day.</div>
-      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Coded (never your name) for health markers or DNA; separate choice if leftovers are discarded or banked.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> Cold wet wipe, a pinch or sting when the needle goes in or out, then gentle pressure; a bruise can take about 2 weeks to go away.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Coded (not your name) for health markers or DNA; separate choice if leftovers are discarded or banked.</div>
       <div class="screen-box-lp">
         Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Blood thinners / bleeding disorder? &nbsp;|&nbsp; &#9744; Yes &#9744; No Latex/tape/wipe allergy? &nbsp;|&nbsp; &#9744; Yes &#9744; No Past fainting or restricted arm?
       </div>
@@ -560,7 +577,7 @@
 </article>
 
 <!-- SHEET 2 BACK — SCREEN 1D -->
-<article class="screen-sheet" aria-label="Screen 1D: Test Explanations and Screenings 4 to 6 Large Print">
+<article class="screen-sheet tight" aria-label="Screen 1D: Test Explanations and Screenings 4 to 6 Large Print">
   <div>
     <header class="std-header">
       <h2 class="std-title">PRISM-ACCESS &bull; Study Test Guide &amp; Screenings (4–6)</h2>
@@ -573,30 +590,30 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1F9EA; 4. Saliva Cheek Swab (1–2 Minutes)</div>
-      <div class="test-detail-row"><strong>What Happens:</strong> After 15–30 minutes without food or drink, gently rub a soft sponge stick inside cheek for 15–30 seconds.</div>
-      <div class="test-detail-row"><strong>What You Feel:</strong> No poke or pain; soft sponge feels dry, tickly, or funny against cheek and gums.</div>
-      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Coded without your name for stress markers or DNA (a U.S. law, GINA, limits how health insurers and most employers can use gene results); you choose if leftovers are kept.</div>
+      <div class="test-block-header">&#x1F9EA; 4. Saliva Cheek Swab (A Few Minutes)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> After 30 minutes without food, drink, smoking or gum, gently rub a soft sponge stick inside cheek.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> No needle; it should not hurt; soft sponge feels dry, tickly, or funny against cheek and gums.</div>
+      <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Coded without your name for stress markers or DNA (a U.S. law, GINA, limits how health insurers and most employers can use gene results, but not life, disability or long-term care insurance); you choose if leftovers are kept.</div>
       <div class="screen-box-lp">
-        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Food, drink (except water), gum, or toothbrushing in past 30 min? &nbsp;|&nbsp; &#9744; Yes &#9744; No Mouth sores or sponge allergy?
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Food, drink, smoking, gum or toothbrushing in past 30 min? &nbsp;|&nbsp; &#9744; Yes &#9744; No Mouth sores or sponge allergy?
       </div>
     </section>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1F9F2; 5. MRI / Brain Scan Camera (15–30 Minutes — ACR Implant Screen)</div>
-      <div class="test-detail-row"><strong>What Happens:</strong> Remove all metal, wear earplugs/headphones, lie still on padded bed inside open magnet tunnel; two-way mic on.</div>
-      <div class="test-detail-row"><strong>What You Feel:</strong> No X-rays or pain, but loud knocking/beeping sounds, snug tunnel space, and stiffness from lying still.</div>
+      <div class="test-block-header">&#x1F9F2; 5. MRI / Brain Scan Camera (Often 30–60 Minutes)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> Remove all metal, wear earplugs/headphones, lie still on padded bed inside open magnet tunnel; staff can hear you; ask for the call button.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> No X-rays. It should not hurt. You may feel warm or a small twitch. Loud knocking and beeping, a snug tunnel, and stiffness from lying still. Tell us if you feel hot.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Saved under a secret code to learn how the brain works (research scan, not medical checkup).</div>
       <div class="screen-box-lp">
-        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Pacemaker, cochlear implant, neurostimulator, or shunt? &nbsp;|&nbsp; &#9744; Yes &#9744; No Surgery clips, plates, screws, stents, wires, braces, or eye metal? &nbsp;|&nbsp; &#9744; Yes &#9744; No Med patch, piercings, claustrophobia, or chance of pregnancy?
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Pacemaker, cochlear implant, hearing aid, neurostimulator, shunt, or insulin/medicine pump? &nbsp;|&nbsp; &#9744; Yes &#9744; No Surgery clips, heart valve, joint, plates, screws, stents, wires, braces, or metal in eyes? &nbsp;|&nbsp; &#9744; Yes &#9744; No Medicine patch, tattoo, piercings, fear of tight spaces, or chance of pregnancy? &nbsp;|&nbsp; &#9744; Yes &#9744; No If MRI dye: kidney disease?
       </div>
     </section>
     <section class="test-block-lp">
-      <div class="test-block-header">&#x1F3A7; 6. EEG Head Sensor Cap (15–30 Minutes)</div>
-      <div class="test-detail-row"><strong>What Happens:</strong> Soft stretchy cap or button stickers with warm salt-water sponges or gel placed on head while watching/resting.</div>
-      <div class="test-detail-row"><strong>What You Feel:</strong> Snug swim cap with cool, wet sponges or gel on scalp; zero shock or pain.</div>
+      <div class="test-block-header">&#x1F3A7; 6. EEG Head Sensor Cap (Often About 1 Hour)</div>
+      <div class="test-detail-row"><strong>What Happens:</strong> Soft stretchy cap or button stickers with salt-water sponges or gel placed on head while watching/resting.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> Snug swim cap with cool, wet sponges or gel on scalp; it only listens and should not hurt.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> Records brain's natural electrical waves under a secret code to see responses to sights and sounds.</div>
       <div class="screen-box-lp">
-        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Scalp cuts/sores or allergy to saline, gel, or latex/elastic? &nbsp;|&nbsp; &#9744; Yes &#9744; No Braids, hair clips, or hearing aids needing care?
+        Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Scalp cuts/sores or allergy to saline, gel, or latex/elastic? &nbsp;|&nbsp; &#9744; Yes &#9744; No Braids, hair clips, or hearing aids needing care? &nbsp;|&nbsp; &#9744; Yes &#9744; No If flashing lights: ever had a seizure?
       </div>
     </section>
   </div>
@@ -635,7 +652,7 @@
   </div>
   <div>
   <footer class="std-footer">
-    <span>PRISM-ACCESS &bull; Wait 10–15 Seconds Silently After Pointing</span>
+    <span>PRISM-ACCESS &bull; Wait Quietly, About 10 Seconds or Longer</span>
     <span>Matches app screen 2A</span>
   </footer>
   <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
@@ -794,7 +811,7 @@
       <div class="safety-cell s-break">&#x1F3A7; SENSORY BREAK</div>
     </div>
     <section class="test-block-lp">
-      <div class="test-block-header">Use this page only if the study has a placebo</div>
+      <div class="test-block-header">Use this page only if the study has a placebo and people are not told their group</div>
       <div class="test-detail-row"><strong>&#x1F465; Two groups:</strong> One group gets the study treatment. The other group gets a placebo.</div>
       <div class="test-detail-row"><strong>&#x26AA; Placebo:</strong> It looks the same as the treatment, but it has no treatment in it.</div>
       <div class="test-detail-row"><strong>&#x2696;&#xFE0F; Why:</strong> We look at both groups. That helps us learn if the treatment works.</div>
@@ -925,7 +942,7 @@
     <section class="test-block-lp">
       <div class="test-block-header">&#x1F9EB; 10. Pee Sample</div>
       <div class="test-detail-row"><strong>What Happens:</strong> You pee in a clean cup in a bathroom with the door closed. You can bring a person who helps you.</div>
-      <div class="test-detail-row"><strong>What You Feel:</strong> It does not hurt. It may feel private.</div>
+      <div class="test-detail-row"><strong>What You Feel:</strong> It should not hurt. Tell us if it does. It may feel private.</div>
       <div class="test-detail-row"><strong>How Used (If Allowed):</strong> The cup has a secret code, not your name. Ask what it is tested for.</div>
       <div class="screen-box-lp">
         Needed Safety Screen: &nbsp;&#9744; Yes &#9744; No Need help in the bathroom? &nbsp;|&nbsp; &#9744; Yes &#9744; No Hurts to pee, or period today?
@@ -954,6 +971,105 @@
   <footer class="std-footer">
     <span>PRISM-ACCESS &bull; Any "Yes" Answer Requires Clinician Review Before Starting</span>
     <span>Matches the app</span>
+  </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
+</article>
+
+<!-- STUDIES AND SOURCES 1 -->
+<article class="screen-sheet" aria-label="Studies and Sources, page 1 of 4, Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Studies and Sources</h2>
+      <span class="std-badge">PAGE 1 OF 4</span>
+    </header>
+    <p class="src-note-lp">Studies and official pages we used. These support the methods and facts on these pages. The pages have not been tested in a study yet.</p>
+    <ol class="src-list-lp" start="1">
+      <li><strong>Autistic people who don't speak, or speak very little, are often left out of autism studies.</strong> Russell, G., Mandy, W., Elliott, D., White, R., Pittwood, T., &amp; Ford, T. (2019). <em>Selection bias on intellectual ability in autism research: A cross-sectional review and meta-analysis.</em> Molecular Autism, 10, 9. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6397505/">pmc.ncbi.nlm.nih.gov/articles/PMC6397505/</a></li>
+      <li><strong>People with aphasia are often left out of stroke studies.</strong> Vaughan, E., &amp; Manning, M. X. (2023). <em>Are people with aphasia included in stroke trials? A systematic review and narrative synthesis.</em> Clinical Rehabilitation, 37(10), 1375-1385. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10426244/">pmc.ncbi.nlm.nih.gov/articles/PMC10426244/</a></li>
+      <li><strong>Short steps, "you" words, pictures, checking the words were clear, time to decide.</strong> Beck, K. B., MacKenzie, K. T., Kirby, A. V., McDonald, K., Moura, I., Breitenfeldt, K., Rutenberg, E., Kumar, T., Mancino, J., Sabatello, M., Roth, S., Nicolaidis, C., &amp; the WIRE Consortium. (2025). <em>Guidelines for the creation of accessible consent materials and procedures: Lessons from research with autistic people and people with intellectual disability.</em> Autism in Adulthood. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12448064/">pmc.ncbi.nlm.nih.gov/articles/PMC12448064/</a></li>
+      <li><strong>Simple words, pictures and a chance to ask questions.</strong> Dunn, M., Strnadová, I., Scully, J. L., Hansen, J., Loblinzk, J., Sarfaraz, S., Molnar, C., &amp; Palmer, E. E. (2024). <em>Equitable and accessible informed healthcare consent process for people with intellectual disability: A systematic literature review.</em> BMJ Quality &amp; Safety, 33(5), 328-339. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11041578/">pmc.ncbi.nlm.nih.gov/articles/PMC11041578/</a></li>
+      <li><strong>With support, most of the 10 older adults with intellectual disability in this small study could give consent.</strong> Wark, S., MacPhail, C., McKay, K., &amp; Müeller, A. (2017). <em>Informed consent in a vulnerable population group: Supporting individuals aging with intellectual disability to participate in developing their own health and support programs.</em> Australian Health Review, 41(4), 436-442. <a href="https://www.publish.csiro.au/ah/AH15235">www.publish.csiro.au/ah/AH15235</a></li>
+    </ol>
+  </div>
+  <div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; For staff and families</span>
+    <span>Same list as the app</span>
+  </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
+</article>
+
+<!-- STUDIES AND SOURCES 2 -->
+<article class="screen-sheet" aria-label="Studies and Sources, page 2 of 4, Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Studies and Sources</h2>
+      <span class="std-badge">PAGE 2 OF 4</span>
+    </header>
+    <ol class="src-list-lp" start="6">
+      <li><strong>Choices with pictures, because "wh" and negative questions can be harder.</strong> Courchesne, V., Tesfaye, R., Mirenda, P., Nicholas, D., Mitchell, W., Singh, I., Zwaigenbaum, L., &amp; Elsabbagh, M. (2022). <em>Autism Voices: A novel method to access first-person perspective of autistic youth.</em> Autism, 26(5), 1123-1136 (online September 2021). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9340132/">pmc.ncbi.nlm.nih.gov/articles/PMC9340132/</a></li>
+      <li><strong>The quiet wait (a study of 8 young people who use AAC).</strong> Mathis, H., Sutherland, D., &amp; McAuliffe, M. (2011). <em>The effect of pause time upon the communicative interactions of young people who use augmentative and alternative communication.</em> International Journal of Speech-Language Pathology, 13(5), 411-421. <a href="https://doi.org/10.3109/17549507.2011.524709">doi.org/10.3109/17549507.2011.524709</a></li>
+      <li><strong>Family and staff modeling words with AAC.</strong> Biggs, E. E., Carter, E. W., &amp; Gilson, C. B. (2018). <em>Systematic review of interventions involving aided AAC modeling for children with complex communication needs.</em> American Journal on Intellectual and Developmental Disabilities, 123(5), 443-473. <a href="https://pubmed.ncbi.nlm.nih.gov/30198767/">pubmed.ncbi.nlm.nih.gov/30198767/</a></li>
+      <li><strong>Keeping the person's own AAC device with them.</strong> Yau, S. H., Choo, K., Tan, J., Monson, O., &amp; Bovell, S. (2024). <em>Comparing and contrasting barriers in augmentative alternative communication use in nonspeaking autism and complex communication needs: Multi-stakeholder perspectives.</em> Frontiers in Psychiatry, 15, 1385947. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11197385/">pmc.ncbi.nlm.nih.gov/articles/PMC11197385/</a></li>
+      <li><strong>Body check: ask the person first; no tool is perfect.</strong> MacNeil, M., Benoit, B., Disher, T., Newman, A. J., &amp; Campbell-Yeo, M. (2025). <em>Pain measurement in infants and children with and at risk for intellectual disabilities.</em> Paediatric &amp; Neonatal Pain, 7(4), e70015. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12514732/">pmc.ncbi.nlm.nih.gov/articles/PMC12514732/</a></li>
+    </ol>
+  </div>
+  <div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; For staff and families</span>
+    <span>Same list as the app</span>
+  </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
+</article>
+
+<!-- STUDIES AND SOURCES 3 -->
+<article class="screen-sheet" aria-label="Studies and Sources, page 3 of 4, Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Studies and Sources</h2>
+      <span class="std-badge">PAGE 3 OF 4</span>
+    </header>
+    <ol class="src-list-lp" start="11">
+      <li><strong>Leaving any time, keeping regular care, the Good to Know topics.</strong> Office for Human Research Protections. <em>Informed consent FAQs.</em>  <a href="https://www.hhs.gov/ohrp/regulations-and-policy/guidance/faq/informed-consent/index.html">www.hhs.gov/ohrp/regulations-and-policy/guidance/faq/informed-consent/index.html</a></li>
+      <li><strong>What a child's no means, and when both parents must agree.</strong> Office for Human Research Protections. <em>Research with children FAQs.</em>  <a href="https://www.hhs.gov/ohrp/regulations-and-policy/guidance/faq/children-research/index.html">www.hhs.gov/ohrp/regulations-and-policy/guidance/faq/children-research/index.html</a> 45 CFR 46.408 (the U.S. rule): <a href="https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46/subpart-D/section-46.408">www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46/subpart-D/section-46.408</a></li>
+      <li><strong>Consent when a person can't speak or write.</strong> National Institutes of Health. <em>NIH Policy Manual 3014-301: Informed consent.</em>  <a href="https://policymanual.nih.gov/3014-301">policymanual.nih.gov/3014-301</a></li>
+      <li><strong>Stopping in a safe way.</strong> U.S. Food and Drug Administration. (2023). <em>Informed consent: Guidance for IRBs, clinical investigators, and sponsors.</em>  <a href="https://www.fda.gov/media/88915/download">www.fda.gov/media/88915/download</a></li>
+      <li><strong>Placebo, chance and not being told your group.</strong> National Institutes of Health. <em>Glossary of common terms (NIH clinical research trials and you).</em>  <a href="https://www.nih.gov/health-information/nih-clinical-research-trials-you/glossary-common-terms">www.nih.gov/health-information/nih-clinical-research-trials-you/glossary-common-terms</a></li>
+      <li><strong>Doctors can find out the group in an emergency.</strong> International Council for Harmonisation. (2025). <em>E6(R3) Guideline for good clinical practice, section 2.11.</em>  <a href="https://database.ich.org/sites/default/files/ICH_E6(R3)_Step4_FinalGuideline_2025_0106_ErrorCorrections_2025_1024.pdf">database.ich.org/sites/default/files/ICH_E6(R3)_Step4_FinalGuideline_2025_0106_ErrorCorrections_2025_1024.pdf</a></li>
+    </ol>
+  </div>
+  <div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; For staff and families</span>
+    <span>Same list as the app</span>
+  </footer>
+  <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
+  </div>
+</article>
+
+<!-- STUDIES AND SOURCES 4 -->
+<article class="screen-sheet" aria-label="Studies and Sources, page 4 of 4, Large Print">
+  <div>
+    <header class="std-header">
+      <h2 class="std-title">PRISM-ACCESS &bull; Studies and Sources</h2>
+      <span class="std-badge">PAGE 4 OF 4</span>
+    </header>
+    <ol class="src-list-lp" start="17">
+      <li><strong>Blood draw and blood pressure.</strong> MedlinePlus. <em>What you need to know about blood testing.</em>  <a href="https://medlineplus.gov/lab-tests/what-you-need-to-know-about-blood-testing/">medlineplus.gov/lab-tests/what-you-need-to-know-about-blood-testing/</a> Measuring blood pressure (MedlinePlus): <a href="https://medlineplus.gov/lab-tests/measuring-blood-pressure/">medlineplus.gov/lab-tests/measuring-blood-pressure/</a> Bruise healing (MedlinePlus): <a href="https://medlineplus.gov/ency/presentations/100207_3.htm">medlineplus.gov/ency/presentations/100207_3.htm</a></li>
+      <li><strong>Saliva or cheek swab (30 minutes with no food or drink).</strong> MedlinePlus. <em>Pharmacogenetic tests.</em>  <a href="https://medlineplus.gov/lab-tests/pharmacogenetic-tests/">medlineplus.gov/lab-tests/pharmacogenetic-tests/</a></li>
+      <li><strong>Gene results and the GINA law.</strong> National Human Genome Research Institute. <em>Genetic discrimination.</em>  <a href="https://www.genome.gov/about-genomics/policy-issues/Genetic-Discrimination">www.genome.gov/about-genomics/policy-issues/Genetic-Discrimination</a></li>
+      <li><strong>MRI: noise, warmth, twitching, metal and implants.</strong> U.S. Food and Drug Administration. <em>Benefits and risks (MRI).</em>  <a href="https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks">www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks</a> What patients should know before having an MRI exam (FDA): <a href="https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/what-patients-should-know-having-mri-exam">www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/what-patients-should-know-having-mri-exam</a> MRI (MedlinePlus): <a href="https://medlineplus.gov/ency/article/003335.htm">medlineplus.gov/ency/article/003335.htm</a></li>
+      <li><strong>EEG: what it is like and how long it takes.</strong> National Institute of Neurological Disorders and Stroke. <em>Neurological diagnostic tests and procedures.</em>  <a href="https://www.ninds.nih.gov/health-information/disorders/neurological-diagnostic-tests-and-procedures">www.ninds.nih.gov/health-information/disorders/neurological-diagnostic-tests-and-procedures</a> EEG, with the flashing lights risk (MedlinePlus): <a href="https://medlineplus.gov/ency/article/003931.htm">medlineplus.gov/ency/article/003931.htm</a></li>
+      <li><strong>Faces and voices can identify a person.</strong> U.S. Department of Health and Human Services. <em>Guidance regarding methods for de-identification of protected health information.</em>  <a href="https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html">www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html</a></li>
+    </ol>
+  </div>
+  <div>
+  <footer class="std-footer">
+    <span>PRISM-ACCESS &bull; For staff and families</span>
+    <span>Same list as the app</span>
   </footer>
   <p class="free-line">PRISM-ACCESS is free. If someone charged you for it, get it free at leroysprism.github.io/PRISM-ACCESS</p>
   </div>

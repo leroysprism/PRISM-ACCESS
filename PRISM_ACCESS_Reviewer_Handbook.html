@@ -54,10 +54,10 @@ input[type=checkbox],input[type=radio]{width:26px;height:26px;flex:none;accent-c
 textarea,input[type=text]{width:100%;font:inherit;border:2px solid var(--line);border-radius:8px;padding:10px;background:#fff;color:var(--ink)}
 .small{font-size:.85rem;color:var(--muted)}
 #msg{font-weight:800;min-height:1.6em}
-.src li{font-size:.85rem;overflow-wrap:anywhere}
+.src li{overflow-wrap:anywhere}
 footer{max-width:900px;margin:0 auto;padding:0 16px 48px;font-size:.85rem;color:var(--muted)}
 @media(max-width:760px){html{font-size:19px}.area{grid-template-columns:1fr}section{padding:16px}}
-@media print{html{font-size:14pt}body,header{background:#fff;color:#000}header{padding:0 0 12px}header a{color:#000}.badge{display:none}main{padding:0;max-width:none}section{border:0;border-top:2px solid #000;border-radius:0;padding:12px 0;margin:0}.listen,.skip,.noprint{display:none!important}figure,fieldset,.look,.note,.phases>div{break-inside:avoid}h2,h3{break-after:avoid}.area{grid-template-columns:1fr 1fr}header .btn.main{border:0;padding:0}textarea{height:4em}.shot{max-width:4.4in}label.o{min-height:30px;padding:0}input[type=checkbox],input[type=radio]{width:18px;height:18px}footer{padding:0}}
+@media print{html{font-size:14pt}#sources{break-before:page}body,header{background:#fff;color:#000}header{padding:0 0 12px}header a{color:#000}.badge{display:none}main{padding:0;max-width:none}section{border:0;border-top:2px solid #000;border-radius:0;padding:12px 0;margin:0}.listen,.skip,.noprint{display:none!important}figure,fieldset,.look,.note,.phases>div{break-inside:avoid}h2,h3{break-after:avoid}.area{grid-template-columns:1fr 1fr}header .btn.main{border:0;padding:0}textarea{height:4em}.shot{max-width:4.4in}label.o{min-height:30px;padding:0}input[type=checkbox],input[type=radio]{width:18px;height:18px}footer{padding:0}}
 </style>
 </head>
 <body>
@@ -95,6 +95,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 48px;font-size:.85rem;color:
     <li><a href="#untested">What we have not tested</a></li>
     <li><a href="#questions">Your feedback</a></li>
     <li><a href="#words">Words to know</a></li>
+    <li><a href="#sources">Studies and sources</a></li>
   </ol>
 </section></nav>
 
@@ -280,7 +281,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 48px;font-size:.85rem;color:
 
 <section id="untested">
   <div class="head"><h2>6. What we have not tested</h2></div>
-  <p>This is version 1.10.1. It adds a note that the app is free, and it fixes a print size. We checked version 1.10.0 in a web browser on a computer, also at the size of a phone screen. We have <strong>not</strong> tested it yet:</p>
+  <p>This is version 1.10.2. It corrects words about the tests, adds safety questions, and adds a page of studies and sources. We checked version 1.10.0 in a web browser on a computer, also at the size of a phone screen. We have <strong>not</strong> tested it yet:</p>
   <ul>
     <li>with people who use AAC</li>
     <li>with a real switch or eye-gaze device</li>
@@ -325,22 +326,49 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 48px;font-size:.85rem;color:
 </section>
 
 <section id="sources">
-  <div class="head"><h2>How this handbook was made</h2></div>
+  <div class="head"><h2>Studies and sources</h2></div>
+  <h3>For this handbook</h3>
   <p>We used published advice to choose the words and the layout.</p>
   <ul class="src">
-    <li><strong>Main point first, short sections, headings and lists:</strong> Centers for Disease Control and Prevention, <a href="https://stacks.cdc.gov/view/cdc/21459">Clear Communication Index user guide</a>, 2013.</li>
+    <li><strong>Main point first, short sections, headings and lists:</strong> Centers for Disease Control and Prevention, <a href="https://www.cdc.gov/ccindex/pdf/clear-communication-user-guide.pdf">Clear Communication Index user guide</a>, 2019.</li>
     <li><strong>One idea at a time, short sentences, pictures, and hard words explained:</strong> Autistic Self Advocacy Network, <a href="https://selfadvocacyinfo.org/wp-content/uploads/2021/08/How-to-make-Easy-Read-resources.pdf">How to make Easy Read resources</a>.</li>
-    <li><strong>Small chunks, white space and easy ways to send feedback:</strong> World Wide Web Consortium, <a href="https://www.w3.org/TR/coga-usable">Making Content Usable for People with Cognitive and Learning Disabilities</a>.</li>
-    <li><strong>Pictures of the whole screen:</strong> Gellevij and van der Meij, <a href="https://ris.utwente.nl/ws/files/249702237/Gellevij2002screen.pdf">Screen Captures to Support Switching Attention</a>, 2002. Manuals with screen pictures helped people look back and forth between the manual and the screen better than text alone.</li>
+    <li><strong>Small chunks, white space and easy ways to send feedback:</strong> World Wide Web Consortium, <a href="https://www.w3.org/TR/coga-usable">Making Content Usable for People with Cognitive and Learning Disabilities</a>, 2021.</li>
+    <li><strong>Pictures of the screen:</strong> Gellevij and van der Meij, <a href="https://ris.utwente.nl/ws/files/249702237/Gellevij2002screen.pdf">Screen Captures to Support Switching Attention</a>, 2002. In this study of 37 college students, people with screen pictures looked between the manual and the screen a little more often. They did not learn faster.</li>
     <li><strong>Simple language, pictures and time for questions in consent:</strong> Dunn and others, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11041578">a review of accessible health care consent for people with intellectual disability</a>, 2024.</li>
     <li><strong>Letting people skip questions and answer in more than one way:</strong> Conroy and others, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8428784">a survey of adults with intellectual disability about research</a>, 2021.</li>
   </ul>
-  <p class="small">This handbook follows that advice, but people who use AAC have not reviewed it yet. The words are our own. The pictures are of our own app, version 1.10.0, and the small icons in them come from the free Noto Emoji font.</p>
+  <p class="small">This handbook follows that advice, but people who use AAC have not reviewed it yet. The words are our own. The pictures are of our own app, version 1.10.0. Some words have changed since then. The small icons in the pictures come from the free Noto Emoji font.</p>
+  <h3>For the app and the print cards</h3>
+  <p>These support the methods and facts in the app. The app itself has not been tested in a study yet. The same list is in the app. Tap <strong>Studies and sources</strong> at the bottom of any tab.</p>
+  <ol class="src">
+    <li><strong>Autistic people who don't speak, or speak very little, are often left out of autism studies.</strong> Russell, G., Mandy, W., Elliott, D., White, R., Pittwood, T., &amp; Ford, T. (2019). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6397505/">Selection bias on intellectual ability in autism research: A cross-sectional review and meta-analysis</a>. Molecular Autism, 10, 9.</li>
+    <li><strong>People with aphasia are often left out of stroke studies.</strong> Vaughan, E., &amp; Manning, M. X. (2023). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10426244/">Are people with aphasia included in stroke trials? A systematic review and narrative synthesis</a>. Clinical Rehabilitation, 37(10), 1375-1385.</li>
+    <li><strong>Short steps, "you" words, pictures, checking the words were clear, time to decide.</strong> Beck, K. B., MacKenzie, K. T., Kirby, A. V., McDonald, K., Moura, I., Breitenfeldt, K., Rutenberg, E., Kumar, T., Mancino, J., Sabatello, M., Roth, S., Nicolaidis, C., &amp; the WIRE Consortium. (2025). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12448064/">Guidelines for the creation of accessible consent materials and procedures: Lessons from research with autistic people and people with intellectual disability</a>. Autism in Adulthood.</li>
+    <li><strong>Simple words, pictures and a chance to ask questions.</strong> Dunn, M., Strnadová, I., Scully, J. L., Hansen, J., Loblinzk, J., Sarfaraz, S., Molnar, C., &amp; Palmer, E. E. (2024). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11041578/">Equitable and accessible informed healthcare consent process for people with intellectual disability: A systematic literature review</a>. BMJ Quality &amp; Safety, 33(5), 328-339.</li>
+    <li><strong>With support, most of the 10 older adults with intellectual disability in this small study could give consent.</strong> Wark, S., MacPhail, C., McKay, K., &amp; Müeller, A. (2017). <a href="https://www.publish.csiro.au/ah/AH15235">Informed consent in a vulnerable population group: Supporting individuals aging with intellectual disability to participate in developing their own health and support programs</a>. Australian Health Review, 41(4), 436-442.</li>
+    <li><strong>Choices with pictures, because "wh" and negative questions can be harder.</strong> Courchesne, V., Tesfaye, R., Mirenda, P., Nicholas, D., Mitchell, W., Singh, I., Zwaigenbaum, L., &amp; Elsabbagh, M. (2022). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9340132/">Autism Voices: A novel method to access first-person perspective of autistic youth</a>. Autism, 26(5), 1123-1136 (online September 2021).</li>
+    <li><strong>The quiet wait (a study of 8 young people who use AAC).</strong> Mathis, H., Sutherland, D., &amp; McAuliffe, M. (2011). <a href="https://doi.org/10.3109/17549507.2011.524709">The effect of pause time upon the communicative interactions of young people who use augmentative and alternative communication</a>. International Journal of Speech-Language Pathology, 13(5), 411-421.</li>
+    <li><strong>Family and staff modeling words with AAC.</strong> Biggs, E. E., Carter, E. W., &amp; Gilson, C. B. (2018). <a href="https://pubmed.ncbi.nlm.nih.gov/30198767/">Systematic review of interventions involving aided AAC modeling for children with complex communication needs</a>. American Journal on Intellectual and Developmental Disabilities, 123(5), 443-473.</li>
+    <li><strong>Keeping the person's own AAC device with them.</strong> Yau, S. H., Choo, K., Tan, J., Monson, O., &amp; Bovell, S. (2024). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11197385/">Comparing and contrasting barriers in augmentative alternative communication use in nonspeaking autism and complex communication needs: Multi-stakeholder perspectives</a>. Frontiers in Psychiatry, 15, 1385947.</li>
+    <li><strong>Body check: ask the person first; no tool is perfect.</strong> MacNeil, M., Benoit, B., Disher, T., Newman, A. J., &amp; Campbell-Yeo, M. (2025). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12514732/">Pain measurement in infants and children with and at risk for intellectual disabilities</a>. Paediatric &amp; Neonatal Pain, 7(4), e70015.</li>
+    <li><strong>Leaving any time, keeping regular care, the Good to Know topics.</strong> Office for Human Research Protections. <a href="https://www.hhs.gov/ohrp/regulations-and-policy/guidance/faq/informed-consent/index.html">Informed consent FAQs</a>.</li>
+    <li><strong>What a child's no means, and when both parents must agree.</strong> Office for Human Research Protections. <a href="https://www.hhs.gov/ohrp/regulations-and-policy/guidance/faq/children-research/index.html">Research with children FAQs</a>. See also <a href="https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46/subpart-D/section-46.408">45 CFR 46.408 (the U.S. rule)</a>.</li>
+    <li><strong>Consent when a person can't speak or write.</strong> National Institutes of Health. <a href="https://policymanual.nih.gov/3014-301">NIH Policy Manual 3014-301: Informed consent</a>.</li>
+    <li><strong>Stopping in a safe way.</strong> U.S. Food and Drug Administration. (2023). <a href="https://www.fda.gov/media/88915/download">Informed consent: Guidance for IRBs, clinical investigators, and sponsors</a>.</li>
+    <li><strong>Placebo, chance and not being told your group.</strong> National Institutes of Health. <a href="https://www.nih.gov/health-information/nih-clinical-research-trials-you/glossary-common-terms">Glossary of common terms (NIH clinical research trials and you)</a>.</li>
+    <li><strong>Doctors can find out the group in an emergency.</strong> International Council for Harmonisation. (2025). <a href="https://database.ich.org/sites/default/files/ICH_E6(R3)_Step4_FinalGuideline_2025_0106_ErrorCorrections_2025_1024.pdf">E6(R3) Guideline for good clinical practice, section 2.11</a>.</li>
+    <li><strong>Blood draw and blood pressure.</strong> MedlinePlus. <a href="https://medlineplus.gov/lab-tests/what-you-need-to-know-about-blood-testing/">What you need to know about blood testing</a>. See also <a href="https://medlineplus.gov/lab-tests/measuring-blood-pressure/">Measuring blood pressure (MedlinePlus)</a>. See also <a href="https://medlineplus.gov/ency/presentations/100207_3.htm">Bruise healing (MedlinePlus)</a>.</li>
+    <li><strong>Saliva or cheek swab (30 minutes with no food or drink).</strong> MedlinePlus. <a href="https://medlineplus.gov/lab-tests/pharmacogenetic-tests/">Pharmacogenetic tests</a>.</li>
+    <li><strong>Gene results and the GINA law.</strong> National Human Genome Research Institute. <a href="https://www.genome.gov/about-genomics/policy-issues/Genetic-Discrimination">Genetic discrimination</a>.</li>
+    <li><strong>MRI: noise, warmth, twitching, metal and implants.</strong> U.S. Food and Drug Administration. <a href="https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks">Benefits and risks (MRI)</a>. See also <a href="https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/what-patients-should-know-having-mri-exam">What patients should know before having an MRI exam (FDA)</a>. See also <a href="https://medlineplus.gov/ency/article/003335.htm">MRI (MedlinePlus)</a>.</li>
+    <li><strong>EEG: what it is like and how long it takes.</strong> National Institute of Neurological Disorders and Stroke. <a href="https://www.ninds.nih.gov/health-information/disorders/neurological-diagnostic-tests-and-procedures">Neurological diagnostic tests and procedures</a>. See also <a href="https://medlineplus.gov/ency/article/003931.htm">EEG, with the flashing lights risk (MedlinePlus)</a>.</li>
+    <li><strong>Faces and voices can identify a person.</strong> U.S. Department of Health and Human Services. <a href="https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html">Guidance regarding methods for de-identification of protected health information</a>.</li>
+  </ol>
 </section>
 </main>
 <footer>
   <p><strong>Thank you for helping.</strong></p>
-  <p>Made by Leroy's Prism Technologies, LLC. For PRISM-ACCESS version 1.10.1. Handbook written December 26, 2026.</p>
+  <p>Made by Leroy's Prism Technologies, LLC. For PRISM-ACCESS version 1.10.2. Handbook written December 26, 2026.</p>
 </footer>
 <script>
 {
@@ -375,7 +403,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 48px;font-size:.85rem;color:
   });
   $("f").addEventListener("submit", e => e.preventDefault());
 
-  const answers = () => "PRISM-ACCESS 1.10.1 feedback\n\n" + Q.map(([q, kind], i) => {
+  const answers = () => "PRISM-ACCESS 1.10.2 feedback\n\n" + Q.map(([q, kind], i) => {
     const n = i + 1;
     let a = kind === "t" ? $("a" + n).value.trim() : fields.filter(e => e.name === "q" + n && e.checked).map(e => e.value).join("; ");
     if (n === 8 && $("q8-1").checked && $("who").value.trim()) a += ": " + $("who").value.trim();

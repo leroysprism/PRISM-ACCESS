@@ -1,5 +1,5 @@
-// PRISM-ACCESS 1.10.1. Newest page first; the saved copy opens when there is no Wi-Fi.
-const CACHE_NAME = "prism-access-v1.10.1";
+// PRISM-ACCESS 1.10.2. Newest page first; the saved copy opens when there is no Wi-Fi.
+const CACHE_NAME = "prism-access-v1.10.2";
 const PAGE = "./index.html";
 const FILES = [
   "./",
