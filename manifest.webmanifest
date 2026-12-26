@@ -1,12 +1,17 @@
 {
   "id": "./index.html",
-  "name": "PRISM-ACCESS Clinical Research Companion",
+  "name": "PRISM-ACCESS: research visit communication aid",
   "short_name": "PRISM-ACCESS",
-  "description": "Closed-loop offline AAC and accessible informed consent companion for clinical research.",
+  "description": "A free app that helps people who use AAC understand a research visit, ask questions, and say yes, no or stop.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0f294a",
-  "theme_color": "#0f294a"
+  "theme_color": "#0f294a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
