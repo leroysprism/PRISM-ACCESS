@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRISM-ACCESS Setup and Accessibility Guide</title>
+<meta name="description" content="How a clinic or study team sets up PRISM-ACCESS, uses it at a visit, and which access features it has.">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--navy:#0f294a;--teal:#0b5e56;--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--line:#94a3b8}
+*{box-sizing:border-box;min-width:0}
+html{font-size:20px;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:#1e3a8a;text-underline-offset:3px;overflow-wrap:anywhere}
+:focus-visible{outline:4px solid #f59e0b;outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#fff;padding:10px;z-index:9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+header{background:var(--navy);color:#fff;padding:28px 16px 32px}
+.in,main{max-width:900px;margin:0 auto}
+h1{font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.15;margin:0 0 12px}
+header p{margin:0;max-width:36em}
+main{padding:20px 16px 40px}
+section{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:20px 22px 14px;margin:0 0 22px}
+h2{font-size:1.35rem;line-height:1.25;margin:0 0 12px;color:var(--teal)}
+p{margin:0 0 12px;max-width:37em}
+ul,ol{margin:0 0 12px;padding-left:1.5em}li{margin:0 0 10px;max-width:36em}
+li:target{background:#fef3c7}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45;margin:0 0 12px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+thead th{background:var(--navy);color:#fff}
+@media(max-width:640px){html{font-size:18px}section{padding:16px 14px 10px}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ table,tbody,tr,th[scope=row],td{display:block;width:100%}
+ tr{border:1px solid var(--line);border-radius:8px;margin:0 0 12px;overflow:hidden}
+ th[scope=row],td{border:0}
+ th[scope=row]{background:#eff6ff}
+ td+td{border-top:1px solid #e2e8f0}
+ td::before{display:block;font-weight:800;color:var(--navy)}td:nth-of-type(1)::before{content:"What is built in"}td:nth-of-type(2)::before{content:"Checked so far"}}
+@media print{html{font-size:12pt}body,header{background:#fff;color:#000}header{padding:0 0 10px}main{padding:0;max-width:none}.skip{display:none}section{border:0;border-top:2px solid #000;border-radius:0;padding:10px 0;margin:0}h2{break-after:avoid}li,tr{break-inside:avoid}thead th{background:#fff;color:#000}#sources{break-before:page}}
+</style>
+</head>
+<body>
+<a class="skip" href="#guide">Skip to the guide</a>
+<header><div class="in">
+<h1>PRISM-ACCESS Setup and Accessibility Guide</h1>
+<p>For research clinics and study teams. Made by Leroy’s Prism Technologies, LLC. Matches version 1.10.4, December 27, 2026.</p>
+</div></header>
+<main id="guide" tabindex="-1">
+<section id="at-a-glance" aria-labelledby="h-at-a-glance">
+<h2 id="h-at-a-glance">At a glance</h2>
+<ul>
+<li><strong>Purpose:</strong> PRISM-ACCESS helps people who use augmentative and alternative communication (AAC) understand a research visit, ask questions, and say yes, no or stop.</li>
+<li><strong>Who uses it:</strong> Children, teens and adults who are nonspeaking or minimally speaking, their families, and research staff.</li>
+<li><strong>Cost:</strong> The app and print kit are free, with no account, license fee or server. You supply a phone, tablet or computer, and any printing and laminating.</li>
+<li><strong>What it is not:</strong> It is not a consent form, a full safety screen, an alarm or medical advice.</li>
+<li><strong>Where it stands:</strong> We have checked it in web browsers on a computer. People who use AAC have not tested it yet, and it has not been used at a research visit.</li>
+</ul>
+</section>
+<section id="set-it-up-once" aria-labelledby="h-set-it-up-once">
+<h2 id="h-set-it-up-once">Set it up once</h2>
+<ol>
+<li><strong>Open the app</strong> at <a href="https://leroysprism.github.io/PRISM-ACCESS/">leroysprism.github.io/PRISM-ACCESS</a> on a clinic device. Leave the person’s own AAC device for them to use.</li>
+<li><strong>Ask your ethics board (IRB).</strong> Show them the app, the cards and your study’s words. Ask how to record agreement from a person who can’t speak or write. NIH’s policy for its own studies says the board must approve other ways of agreeing ahead of time [<a href="#source-1" aria-label="Source 1">1</a>]. Ask your privacy and computer teams too.</li>
+<li><strong>Add your study.</strong> On tab 1, open “Staff: set up today’s visit.” Turn on only the steps you will do. There are 12 to pick from. Fill in the Good to Know facts in plain words from your consent form, and add the placebo step if your study has one.</li>
+<li><strong>Get a backup ready.</strong> On tab 4, tap “Save the App” for a copy that opens without Wi-Fi. Download and print the 5"×7" cards and the large-print pages.</li>
+<li><strong>Practice with made-up answers.</strong> One person plays the participant. Card 1A is a short guide for staff, card 1B is for families, and the <a href="https://leroysprism.github.io/PRISM-ACCESS/PRISM_ACCESS_Reviewer_Handbook.html">reviewer handbook</a> shows every tab. There is no course or certificate. When you finish, tap “Start New Participant” to clear the answers. Your study setup stays.</li>
+</ol>
+</section>
+<section id="use-it-at-a-visit" aria-labelledby="h-use-it-at-a-visit">
+<h2 id="h-use-it-at-a-visit">Use it at a visit</h2>
+<ol>
+<li><strong>Before:</strong> On tab 4, fill in how the person says yes, no and stop, and how long they need to answer. Use a study ID code, not a name. You can also send home the Take-Home Visit Preview.</li>
+<li><strong>Hand it over:</strong> Tap “Ways to choose” and pick touch, one switch, or look and rest. Then tap “Participant Mode.” The settings and staff tabs are hidden. To get out, hold the staff button for 2 seconds.</li>
+<li><strong>Keep the person’s own AAC with them.</strong> In one interview study, families, educators and clinicians described devices being kept from the people who use them [<a href="#source-2" aria-label="Source 2">2</a>]. Staff and family can show words on tab 3, on a second device [<a href="#source-3" aria-label="Source 3">3</a>].</li>
+<li><strong>Ask once, then wait quietly.</strong> The timer runs for 10, 15 or 30 seconds. In a study of 8 young people who use AAC, they were more likely to answer when their partner paused longer [<a href="#source-4" aria-label="Source 4">4</a>].</li>
+<li><strong>Stop when the person says stop.</strong> The STOP button shows a message and, with the voice on, says it. It does not stop equipment or call anyone, so staff must act. If a child says no, U.S. rules generally let the child’s no decide, even when a parent said yes [<a href="#source-5" aria-label="Source 5">5</a>].</li>
+<li><strong>After:</strong> Write how the person showed their answer. Download the session record and store it by your study’s rules. Then tap “Start New Participant,” which erases the answers from the device.</li>
+</ol>
+</section>
+<section id="make-it-fit-your-site" aria-labelledby="h-make-it-fit-your-site">
+<h2 id="h-make-it-fit-your-site">Make it fit your site</h2>
+<ul>
+<li><strong>Start small.</strong> You can use only the printed cards, with no device.</li>
+<li><strong>Keep one version for your study.</strong> The public link moves to each new version as it comes out. If your ethics board approved a certain one, use your saved copy. It does not change, and it shows its version number at the top.</li>
+<li><strong>Change or translate it.</strong> The software is under the MIT License and the print kit is under CC BY 4.0, so you may adapt and share both if you keep the credit and license notes. The app’s words are in English only today. A translation means editing the file.</li>
+</ul>
+</section>
+<section id="open-each-part" aria-labelledby="h-open-each-part">
+<h2 id="h-open-each-part">Open each part</h2>
+<ul>
+<li><a href="https://leroysprism.github.io/PRISM-ACCESS/">PRISM-ACCESS app</a></li>
+<li><a href="https://leroysprism.github.io/PRISM-ACCESS/PRISM_ACCESS_Reviewer_Handbook.html">Reviewer handbook, with 8 short questions</a></li>
+<li><a href="https://leroysprism.github.io/PRISM-ACCESS/PRISM_ACCESS_Laminated_Kit_5x7.html">5"×7" cards to print</a></li>
+<li><a href="https://leroysprism.github.io/PRISM-ACCESS/PRISM_ACCESS_Large_Print_App_Screens.html">Large-print pages, 8.5"×11" and 11"×17"</a></li>
+<li><a href="https://github.com/leroysprism/PRISM-ACCESS">Code and past versions on GitHub</a></li>
+</ul>
+<p><strong>Is something hard to use or not working?</strong> Write to <a href="mailto:leroysprism@gmail.com?subject=PRISM-ACCESS%20feedback">leroysprism@gmail.com</a>. Please leave out names and medical details.</p>
+</section>
+<section id="accessibility-what-is-built-in" aria-labelledby="h-accessibility-what-is-built-in">
+<h2 id="h-accessibility-what-is-built-in">Accessibility: what is built in and what has been checked</h2>
+<p>“Checked” means a test on a computer. It does not mean that people with disabilities have tested it.</p>
+<table role="table">
+<caption class="sr">Access needs, features and checks</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Access need</th><th scope="col" role="columnheader">What is built in</th><th scope="col" role="columnheader">Checked so far</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">Seeing</th><td role="cell">Large Text and High Contrast buttons. Large-print pages in 8.5"×11" and 11"×17".</td><td role="cell">No low-contrast text found by script. Text on color blends was not measured. Not yet printed on paper.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Using a screen reader</th><td role="cell">Headings, button and field labels, a skip link, and messages written for screen readers.</td><td role="cell">0 errors from an automatic checker. Not yet tried with a screen reader.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Moving or touching</th><td role="cell">Works by touch, mouse or keyboard. One-switch scanning moves every 1 to 6 seconds. Resting a pointer for 0.8 to 3 seconds chooses a button, for eye-gaze or head-mouse devices that move the pointer.</td><td role="cell">Keyboard tried by hand. Not yet tried with a real switch or eye-gaze device.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Understanding</th><td role="cell">One small step at a time, “you” words, pictures and a Listen button. If an answer doesn’t match, the app explains again. These follow published advice on accessible consent [<a href="#source-6" aria-label="Source 6">6</a>, <a href="#source-7" aria-label="Source 7">7</a>].</td><td role="cell">Buttons pressed in a simulated browser with no app errors. Not yet tried by people the app is for.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Speaking</th><td role="cell">Boards with words and sentences that the app says out loud. Picture answers and an eye-pointing board. Staff can note partner pointing, gesture or sign. In one study, pictures with written words helped autistic youth answer questions [<a href="#source-8" aria-label="Source 8">8</a>].</td><td role="cell">Buttons pressed in a simulated browser with no app errors. Not yet tried by people who use AAC.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Hearing</th><td role="cell">The words that the app speaks also show on the screen.</td><td role="cell">Spoken words compared with the page by script.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Sound, light and movement</th><td role="cell">Voice can be turned off. A SENSORY BREAK button stays on screen. The app cuts its own motion if the device is set that way.</td><td role="cell">Buttons pressed in a simulated browser. The motion setting was checked in the code only.</td></tr>
+<tr role="row"><th scope="row" role="rowheader">No Wi-Fi or no device</th><td role="cell">A saved copy, and paper cards and pages with the app’s words.</td><td role="cell">Opened with no connection in a simulated browser. Not yet used on paper.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="how-it-was-checked" aria-labelledby="h-how-it-was-checked">
+<h2 id="h-how-it-was-checked">How it was checked</h2>
+<ul>
+<li><strong>Automatic checker (axe):</strong> 0 rule errors on the five tabs, the sources page, the pop-up boxes we opened, the handbook and the print pages.</li>
+<li><strong>Keyboard, by hand:</strong> The skip link, top buttons, STOP and “Ways to choose” worked. The outline that shows where you are was easy to see.</li>
+<li><strong>The standard:</strong> Section 508 uses the Web Content Accessibility Guidelines (WCAG) 2.0, Levels A and AA [<a href="#source-9" aria-label="Source 9">9</a>]. Tools can’t check everything, and people have to judge the rest [<a href="#source-10" aria-label="Source 10">10</a>]. So this is a list of checks, not a full conformance report.</li>
+</ul>
+</section>
+<section id="not-tested-yet" aria-labelledby="h-not-tested-yet">
+<h2 id="h-not-tested-yet">Not tested yet</h2>
+<p>A real phone or tablet, a screen reader, a real switch, a real eye-gaze device, printing on paper, a real research visit, and people who use AAC. We are asking for reviewers now. Try the app in your own setting before you count on it.</p>
+</section>
+<section id="sources" aria-labelledby="h-sources">
+<h2 id="h-sources">Studies and sources</h2>
+<p>These support the methods. PRISM-ACCESS itself has not been tested in a study yet. Select a link to open one. The numbers match this guide only.</p>
+<ol>
+<li id="source-1"><strong>Agreeing without speech or writing.</strong> National Institutes of Health. NIH Policy Manual 3014-301: Informed consent. It covers NIH’s own clinical studies. <a href="https://policymanual.nih.gov/3014-301">policymanual.nih.gov/3014-301</a></li>
+<li id="source-2"><strong>Keeping a person’s AAC with them.</strong> Yau, S. H., et al. (2024). Frontiers in Psychiatry, 15, 1385947. Interviews with 30 parent-carers, educators and clinicians in Western Australia. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11197385/">pmc.ncbi.nlm.nih.gov/articles/PMC11197385</a></li>
+<li id="source-3"><strong>Showing words on AAC.</strong> Biggs, E. E., Carter, E. W., &amp; Gilson, C. B. (2018). American Journal on Intellectual and Developmental Disabilities, 123, 443-473. In 48 studies with 267 children and youth, it generally helped them express themselves. <a href="https://pubmed.ncbi.nlm.nih.gov/30198767/">pubmed.ncbi.nlm.nih.gov/30198767</a></li>
+<li id="source-4"><strong>The quiet wait.</strong> Mathis, H., Sutherland, D., &amp; McAuliffe, M. (2011). International Journal of Speech-Language Pathology, 13, 411-421. Eight young people, about 9 to 20 years old, with pauses of 2, 10 and 45 seconds. <a href="https://ir.canterbury.ac.nz/handle/10092/3878">ir.canterbury.ac.nz/handle/10092/3878</a></li>
+<li id="source-5"><strong>A child’s no.</strong> Office for Human Research Protections. Research with children FAQs. An ethics board can make an exception in some studies. <a href="https://www.hhs.gov/ohrp/regulations-and-policy/guidance/faq/children-research/index.html">hhs.gov: Research with children FAQs</a></li>
+<li id="source-6"><strong>Accessible consent.</strong> Beck, K. B., et al. (2025). Autism in Adulthood. Guidelines that include one thought per sentence, “you” words, pictures and time to decide. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12448064/">pmc.ncbi.nlm.nih.gov/articles/PMC12448064</a></li>
+<li id="source-7"><strong>Accessible health care consent.</strong> Dunn, M., et al. (2024). BMJ Quality &amp; Safety, 33, 328-339. A review of 23 studies on people with intellectual disability. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11041578/">pmc.ncbi.nlm.nih.gov/articles/PMC11041578</a></li>
+<li id="source-8"><strong>Pictures with written words.</strong> Courchesne, V., et al. (2022). Autism, 26, 1123-1136. Interviews with autistic youth, ages 11 to 18. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9340132/">pmc.ncbi.nlm.nih.gov/articles/PMC9340132</a></li>
+<li id="source-9"><strong>The accessibility standard.</strong> Section508.gov. <a href="https://www.section508.gov/develop/applicability-conformance/">Applicability and conformance</a></li>
+<li id="source-10"><strong>What tools can’t check.</strong> World Wide Web Consortium (W3C). <a href="https://www.w3.org/WAI/test-evaluate/tools/selecting/">Selecting web accessibility evaluation tools</a></li>
+</ol>
+</section>
+</main>
+</body>
+</html>
