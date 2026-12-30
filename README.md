@@ -8,7 +8,7 @@ A free web app and print kit that helps people who use AAC (augmentative and alt
 - **Cost:** none. No account and no ads. Answers stay on the device.
 - **No Wi-Fi:** the page works offline after the first visit, or use **Save the App** on tab 4.
 
-PRISM-ACCESS supports communication. It is not a consent form, a full safety screen or medical advice. It has not yet been tested with people who use AAC.
+PRISM-ACCESS supports communication. It is not a consent form, a full safety screen or medical advice. One person who uses AAC has tried an earlier version on a phone. It has not been tested in a study.
 
 PRISM-ACCESS is free, and we plan to keep it that way. If someone charged you for it, you can get it free at https://leroysprism.github.io/PRISM-ACCESS/
 
